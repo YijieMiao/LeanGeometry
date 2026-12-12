@@ -1,0 +1,44 @@
+Qin verification record, 2026-12-13
+Qin v1.0.0, Mathlib v4.36.0
+SHA256SUMS digest 5abbecc6d77583aec54964577cc37f0d9cc3a0262e265961bd576e91230f6ae6
+Release archive integrity passed on all four SHA-256 checks.
+
+Portable driver, independent full closure audit
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Unique safe names 30815. Identical duplicate theorem records 163.
+Checked 30978 roots, 115297 transitive constants, axioms [Quot.sound, Classical.choice, propext]
+Inventory: 1383 modules, 30996 entries, 30978 safe, 25427 theorems, 4 unsafe, 14 partial.
+Matched 1383 source files against 260d78bde1734eea2c25ed8b015c254d680f481f.
+
+Original run, combined results from the recorded kernel and source checks
+The multi-root leanchecker command exited with SIGSEGV during loading.
+The unbounded replay was stopped after the successful checkpoint at 760.
+The remaining ranges used a limit of 35000000 raw heartbeats per declaration.
+kernel verification: 1375 modules, 30628 safe declarations including 25125 theorems, 4 unsafe, 14 partial.
+source verification: 8 modules, 350 safe declarations including 302 theorems, 0 unsafe, 0 partial.
+Every source fallback passed a clean kernel compilation and compared equal to the cached ConstantInfo, including theorem values.
+
+Timed out on replay, passed isolated source check and ConstantInfo comparison
+index  entries  theorems  module  timed-out-declaration
+770  21  11  DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedWeakPartial  DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_cons_eq_chosenWeakPartial_ae
+817  71  64  DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative  DifferentialGeometry.Geometry.Connection.MetricTrace.nablaRealizes_metricTraceFirstTwo
+905  87  68  DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection  DifferentialGeometry.Geometry.Connection.gammaDerivOfLower
+1003  61  59  DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann  DifferentialGeometry.Geometry.Connection.chartRiemannCLM._proof_5
+1054  4  4  DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LocalODE  DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.parallel_local_existence_on_Icc
+1179  3  3  DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold  DifferentialGeometry.Analysis.ODE.global_flow_jointContMDiffOn_on_closed_manifold
+1268  51  46  DifferentialGeometry.Geometry.CenterOfMass.Basic  DifferentialGeometry.Geometry.CenterOfMass.exists_global_min
+1358  52  47  DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds  DifferentialGeometry.Analysis.Heat.Semigroup.heatPower_apply_basis_pos
+
+Separate full-type import checks
+'DifferentialGeometry.Analysis.Elliptic.Poisson.existsUnique_meanZero_smooth_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.integral_divergence_eq_zero_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Portable driver, interval test including the source fallback
+OK 769 DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.TensorNonSmoothDiffQuot
+Rechecking module 770 from source after uncaught exception: while replaying declaration 'DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_cons_eq_chosenWeakPartial_ae':
+(kernel) deterministic timeout
+MATCH DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedWeakPartial 21
+OK 771 DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.Support
+Kernel replay: 2 modules, 41 entries, 41 safe, 32 theorems, 0 unsafe, 0 partial.
+Source compile and ConstantInfo comparison: 1 modules, 21 entries, 21 safe, 11 theorems, 0 unsafe, 0 partial.
+Verified inclusive range 769..771.

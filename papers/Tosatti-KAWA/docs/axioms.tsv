@@ -288,6 +288,14 @@ LeanWorkspace.KAWA.ChernSymmetry	_private.LeanWorkspace.KAWA.ChernSymmetry.0.KAW
 LeanWorkspace.KAWA.ChernSymmetry	_private.LeanWorkspace.KAWA.ChernSymmetry.0.KAWA.metricMatrix_wirtinger_symm._simp_1_1	private	propext
 LeanWorkspace.KAWA.ChernSymmetry	_private.LeanWorkspace.KAWA.ChernSymmetry.0.KAWA.rotated	private	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ChernSymmetry	_private.LeanWorkspace.KAWA.ChernSymmetry.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.ClosedFormCompactness	KAWA.closedForms_smooth_subsequence	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ClosedFormCompactness	KAWA.exists_pointwise_sequence_of_chart_limit	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ClosedFormCompactness	_private.LeanWorkspace.KAWA.ClosedFormCompactness.0.KAWA._aux_LeanWorkspace_KAWA_ClosedFormCompactness___macroRules__private_LeanWorkspace_KAWA_ClosedFormCompactness_0_KAWA_termAlt_1	private	[]
+LeanWorkspace.KAWA.ClosedFormCompactness	_private.LeanWorkspace.KAWA.ClosedFormCompactness.0.KAWA._aux_LeanWorkspace_KAWA_ClosedFormCompactness___macroRules__private_LeanWorkspace_KAWA_ClosedFormCompactness_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.ClosedFormCompactness	_private.LeanWorkspace.KAWA.ClosedFormCompactness.0.KAWA.closedForm_coordChange	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ClosedFormCompactness	_private.LeanWorkspace.KAWA.ClosedFormCompactness.0.KAWA.closedForms_smooth_limit_of_pointwise	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ClosedFormCompactness	_private.LeanWorkspace.KAWA.ClosedFormCompactness.0.KAWA.termAlt	private	[]
+LeanWorkspace.KAWA.ClosedFormCompactness	_private.LeanWorkspace.KAWA.ClosedFormCompactness.0.KAWA.termV	private	[]
 LeanWorkspace.KAWA.ClosedForms	KAWA.Chart	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ClosedForms	KAWA.RawForm	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ClosedForms	KAWA.closedForms	public	propext, Classical.choice, Quot.sound
@@ -939,6 +947,18 @@ LeanWorkspace.KAWA.Irreducible	KAWA.IsIrreducibleAnalyticSubvariety	public	prope
 LeanWorkspace.KAWA.JacobiDet	KAWA.fderiv_det_adjugate_apply	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.JacobiDet	KAWA.fderiv_det_apply	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.JacobiDet	_private.LeanWorkspace.KAWA.JacobiDet.0.KAWA.fderiv_det_adjugate_apply._simp_1_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	KAWA.closedForms_limit_of_local_bounds	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	KAWA.smooth_limit_of_local_bounds	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA._aux_LeanWorkspace_KAWA_JetCompactness___macroRules__private_LeanWorkspace_KAWA_JetCompactness_0_KAWA_termAlt_1	private	[]
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA._aux_LeanWorkspace_KAWA_JetCompactness___macroRules__private_LeanWorkspace_KAWA_JetCompactness_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA.closed_form_of_jet_limit	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA.form_finiteDimensional	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA.jet_exterior_limit	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA.jet_finiteDimensional	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA.jet_local_uniform	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA.jet_point_limit	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA.termAlt	private	[]
+LeanWorkspace.KAWA.JetCompactness	_private.LeanWorkspace.KAWA.JetCompactness.0.KAWA.termV	private	[]
 LeanWorkspace.KAWA.KahlerClass	KAWA.H11	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.KahlerClass	KAWA.H11._proof_1	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.KahlerClass	KAWA.H11._proof_2	public	propext, Classical.choice, Quot.sound
@@ -1660,6 +1680,8 @@ LeanWorkspace.KAWA.PositiveForms	_private.LeanWorkspace.KAWA.PositiveForms.0.KAW
 LeanWorkspace.KAWA.PositiveForms	_private.LeanWorkspace.KAWA.PositiveForms.0.KAWA.termV	private	[]
 LeanWorkspace.KAWA.PositiveOpen	KAWA.isOpen_positive_of_cover	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.PositiveOpen	_private.LeanWorkspace.KAWA.PositiveOpen.0.KAWA.isOpen_forall_compact	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.PositivePolynomial	KAWA.VolumeGrowth.positive_polynomial_bounds	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.PositivePolynomial	KAWA.VolumeGrowth.ratio_tendsto_leading	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.PotentialBound	KAWA.kahlerLog_le_at_max	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.PotentialBound	KAWA.parabolic_linear_bound	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.PotentialBound	KAWA.potential_bound	public	propext, Classical.choice, Quot.sound
@@ -1984,6 +2006,49 @@ LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAW
 LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAWA.termFunR	private	[]
 LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAWA.«_aux_LeanWorkspace_KAWA_ScalarLogFlow___macroRules__private_LeanWorkspace_KAWA_ScalarLogFlow_0_KAWA_termV(_)_1»	private	[]
 LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.ShiftJets	KAWA.LocallySmoothOnProduct.chartMixed_shift	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.LocallySmoothOnProduct.chartParabolicSize_finite	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.LocallySmoothOnProduct.chartParabolicSize_shift_tendsto	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.LocallySmoothOnProduct.shift_regularity	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.SmoothScalarFamily.chartParabolic_shift	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.chartDerivativeSize	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.chartDerivativeSize._proof_1	public	propext
+LeanWorkspace.KAWA.ShiftJets	KAWA.chartMixed	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.chartParabolicSize	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.chartShift	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.contDiffOn_rightTimeShift	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.exists_compact_chart_cover	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	KAWA.exists_trial_potential_with_chart_shift	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.LocallySmoothOnProduct.chartParabolicSize_finite._proof_1_1	private	propext, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.LocallySmoothOnProduct.chartParabolicSize_shift_tendsto._proof_1_1	private	propext, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA._aux_LeanWorkspace_KAWA_ShiftJets___macroRules__private_LeanWorkspace_KAWA_ShiftJets_0_KAWA_termFunR_1	private	[]
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA._aux_LeanWorkspace_KAWA_ShiftJets___macroRules__private_LeanWorkspace_KAWA_ShiftJets_0_KAWA_termJ_1	private	[]
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA._aux_LeanWorkspace_KAWA_ShiftJets___unexpand_Set_Icc_1	private	[]
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.delay	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.delay.eq_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.delay_dist	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.delay_dist_self	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.delay_increment	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.delay_mem	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.delay_uniform	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.derivativeSize_bound	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.derivativeSize_delay	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.derivativeSize_finite	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.exists_trial_potential_with_chart_shift._proof_1_1	private	propext, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.interpolate_increment	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.mixed_lipschitz	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.parabolicSize_finite	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.product_parabolic	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.shift_deriv	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.shift_deriv._simp_1_1	private	propext, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.shift_mem	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.shifted_jet	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.small_power	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.tendsto_sum_zero	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.termJ	private	[]
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.«_aux_LeanWorkspace_KAWA_ShiftJets___macroRules__private_LeanWorkspace_KAWA_ShiftJets_0_KAWA_termV(_)_1»	private	[]
+LeanWorkspace.KAWA.ShiftJets	_private.LeanWorkspace.KAWA.ShiftJets.0.KAWA.«termV(_)»	private	[]
 LeanWorkspace.KAWA.SingularApplication	KAWA.scalar_singular_potential	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.SingularApplication	KAWA.scalar_singular_speed_volume	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.SingularApplication	KAWA.scalar_singular_trace	public	propext, Classical.choice, Quot.sound
@@ -2126,6 +2191,21 @@ LeanWorkspace.KAWA.Symmetric	_private.LeanWorkspace.KAWA.Symmetric.0.KAWA.sum_sq
 LeanWorkspace.KAWA.Symmetric	_private.LeanWorkspace.KAWA.Symmetric.0.KAWA.sum_sq_sub_one_eq_normalizedESymm._simp_1_7	private	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.Symmetric	_private.LeanWorkspace.KAWA.Symmetric.0.KAWA.sum_sq_sub_one_eq_normalizedESymm._simp_1_8	private	propext
 LeanWorkspace.KAWA.Symmetric	_private.LeanWorkspace.KAWA.Symmetric.0.KAWA.sum_sq_sub_one_eq_normalizedESymm._simp_1_9	private	propext, Quot.sound
+LeanWorkspace.KAWA.TerminalJets	KAWA.initial_terminal_potential_smooth	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TerminalJets	KAWA.smooth_limit_of_pointwise_local_bounds	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TerminalJets	KAWA.smooth_potential_of_pointwise	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TerminalJets	_private.LeanWorkspace.KAWA.TerminalJets.0.KAWA._aux_LeanWorkspace_KAWA_TerminalJets___macroRules__private_LeanWorkspace_KAWA_TerminalJets_0_KAWA_termFunR_1	private	[]
+LeanWorkspace.KAWA.TerminalJets	_private.LeanWorkspace.KAWA.TerminalJets.0.KAWA._aux_LeanWorkspace_KAWA_TerminalJets___macroRules__private_LeanWorkspace_KAWA_TerminalJets_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.TerminalJets	_private.LeanWorkspace.KAWA.TerminalJets.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.TerminalJets	_private.LeanWorkspace.KAWA.TerminalJets.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.TerminalMetric	KAWA.flowPotential.congr_simp	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TerminalMetric	KAWA.initial_terminal_form_isKahler	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TerminalMetric	KAWA.initial_terminal_solution_of_bounds	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TerminalMetric	KAWA.terminal_form_limit	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TerminalMetric	_private.LeanWorkspace.KAWA.TerminalMetric.0.KAWA._aux_LeanWorkspace_KAWA_TerminalMetric___macroRules__private_LeanWorkspace_KAWA_TerminalMetric_0_KAWA_termFunR_1	private	[]
+LeanWorkspace.KAWA.TerminalMetric	_private.LeanWorkspace.KAWA.TerminalMetric.0.KAWA._aux_LeanWorkspace_KAWA_TerminalMetric___macroRules__private_LeanWorkspace_KAWA_TerminalMetric_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.TerminalMetric	_private.LeanWorkspace.KAWA.TerminalMetric.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.TerminalMetric	_private.LeanWorkspace.KAWA.TerminalMetric.0.KAWA.termV	private	[]
 LeanWorkspace.KAWA.TerminalPotential	KAWA.initial_terminal_potential	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TerminalPotential	KAWA.singular_terminal_potential	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TerminalPotential	KAWA.terminal_potential_of_speed	public	propext, Classical.choice, Quot.sound

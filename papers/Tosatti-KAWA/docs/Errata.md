@@ -56,7 +56,7 @@ $$
 * [第 77–78 页，第 2558–2565 行](https://arxiv.org/pdf/1508.04823v5#page=77)。$\omega(t)/t$ 在 $t=0$ 没有定义。即使只取 $t>0$，[例 3.13，第 24 页](https://arxiv.org/pdf/1508.04823v5#page=24)的平坦椭圆曲线上有静态长期解，缩放后直径为 $t^{-1/2}D$，$D>0$，不存在统一上界。**Lean 范围**为未完成。
 * [第 78 页，式 (6.1)，第 2571–2587 行](https://arxiv.org/pdf/1508.04823v5#page=78)。$\kappa>0$ 时 $V(0)>0$ 已与上界 $Ct^\kappa$ 矛盾。具体取[例 3.14，第 24 页](https://arxiv.org/pdf/1508.04823v5#page=24)的亏格 $g\ge2$ 曲线。由 Riemann–Roch，$\ell\ge2$ 时 $h^0(K^\ell)=(2\ell-1)(g-1)$，故 $\kappa=1$。因 $\operatorname{Ric}(\omega_{\rm hyp})=-2\omega_{\rm hyp}$，$\omega(t)=(1+2t)\omega_{\rm hyp}$ 是长期解，$V(t)/t$ 在 $t\downarrow0$ 也无界。
 * **订正。** 两者均可改为 $t\ge1$，或在所有 $t\ge0$ 将缩放和增长式中的 $t$ 换成 $1+t$。后两种写法的大时间部分由 $t\le1+t\le2t$ 互推，小时间部分用紧区间上度量光滑正定。讲义第 2582–2586 行的渐近论证只支持大时间解释。此处未解决一般丰沛猜想。
-* **Lean 范围。** [not_upper_bound_at_zero](../LeanWorkspace/KAWA/VolumeGrowth.lean#L79)否定任意零时正值函数的该上界。[two_sided_growth](../LeanWorkspace/KAWA/VolumeGrowth.lean#L129)给出系数非负且常数项与最高次项为正的任意多项式在两种订正下的双边界。[first_mixed_eq_zero](../LeanWorkspace/KAWA/VolumeGrowth.lean#L51)处理命题 6.4 的有界多项式推论。几何例子、体积多项式的几何来源与丰沛性的联系均未形式化完成。
+* **Lean 范围。** [not_upper_bound_at_zero](../LeanWorkspace/KAWA/VolumeGrowth.lean#L79)否定任意零时正值函数的该上界。[two_sided_growth](../LeanWorkspace/KAWA/VolumeGrowth.lean#L129)给出系数非负且常数项与最高次项为正的任意多项式在两种订正下的双边界。[first_mixed_eq_zero](../LeanWorkspace/KAWA/VolumeGrowth.lean#L51)处理命题 6.4 的有界多项式推论。后续已证明[实际流的体积多项式及其全部混合交数系数](../QinBridge/KawaQin/Growth.lean)，[正指数的零时矛盾与首项余项](../QinBridge/KawaQin/CanonicalGrowth.lean)，还有[两种订正下的数值维数判据](../QinBridge/KawaQin/NumericalDimension.lean)。这些是自行订正与数学推论。具体曲线的 Kodaira 维数、几何反例的构造及一般丰沛性尚未在 Lean 中给出，详见[审阅范围](NewResults.md)。
 
 ## 三、证明漏洞与公式笔误
 

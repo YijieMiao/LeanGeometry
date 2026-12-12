@@ -1,0 +1,29 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA
+open scoped Manifold ContDiff
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w a : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (a : ↥(closedForms n X)) {S T : Finset (Fin n)} (h : S.card = T.card) :
+    mixedPowerIntegral hw a S = mixedPowerIntegral hw a T :=
+  mixedPowerIntegral_card hw a h
+
+example (hw : IsKahler w) (ha : classOf n X a = 0) (S : Finset (Fin n)) (hS : S.Nonempty) :
+    mixedPowerIntegral hw a S = 0 :=
+  mixedPowerIntegral_zero_of_class_zero hw ha S hS
+
+example (hn : 0 < n) (hw : IsKahler w)
+    (ha : IsNef n X (classOf n X a)) (hz : firstMixedIntegral hn hw a = 0) :
+    (∀ S : Finset (Fin n), S.Nonempty → mixedPowerIntegral hw a S = 0) ∧ classOf n X a = 0 :=
+  nef_mixed_vanishing hn hw ha hz
+
+example (hn : 2 ≤ n) (hw : IsKahler w) (ha : IsNef n X (classOf n X a))
+    (hz : firstMixedIntegral (by omega) hw a = 0) (S : Finset (Fin n)) (hS : S.card = 2) :
+    mixedPowerIntegral hw a S = 0 ∧ classOf n X a = 0 := by
+  obtain ⟨hv,h⟩ := nef_mixed_vanishing (by omega) hw ha hz
+  exact ⟨hv S (Finset.card_pos.mp (by omega)),h⟩
+
+assert_no_sorry KAWA.nef_mixed_vanishing
+#print axioms KAWA.nef_mixed_vanishing

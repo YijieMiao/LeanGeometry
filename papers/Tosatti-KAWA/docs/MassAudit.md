@@ -22,12 +22,18 @@
 
 `negative_rescaled_convergence_of_subsequences` 的附加条件是任意趋向无穷的时间序列都有空间局部光滑收敛到某一光滑闭实 (1,1) 形式的子列。该条件未要求极限正定、相同或满足 Einstein 方程，三项结论都由证明推出。
 
+## 局部导数界与光滑收敛
+
+`closedForms_limit_of_local_bounds` 在任一超滤子上抽取各阶局部极限并证明所得张量的换图相容性、光滑性、Hermitian 对称性和闭性。`closedForms_smooth_subsequence` 对紧流形给出同一严格递增子列，沿它在所有图所有紧子集上各阶导数一致收敛。先通过有限图覆盖抽取零阶收敛，再用逐点极限的唯一性统一各阶极限。仅要求对每个图、每个导数阶数及图像内的每个紧集存在最终成立的界，常数和开始时间均可依赖这三项。
+
+`negative_normalized_smooth_limit_of_bounds` 证明归一化流在上述界下收敛为唯一负 Kähler–Einstein 度量。`negative_rescaled_convergence_iff_bounds` 和 `negative_rescaled_convergence_iff_rescaled_bounds` 在给定负类长时间解后，将原文 ω(t)/t 的全流光滑收敛及极限唯一性分别化归于归一化流和直接重标度流的各阶局部界。这些判据中没有候选极限或子列紧性假设。
+
 ## 仍须保留的边界
 
 - 可以记录 U5.limitMass 在给定流和第 39 页屏障条件下的完整积分推导。未证明仅由 nef 且正自交构造该屏障，也未在此识别极点集为几何定义的 Null。Collins–Tosatti 定理 1.1 识别非 Kähler 轨迹与 Null，另需正闭流及其解析奇性构造。4.9 和 U5.barrier 的一般情形仍待证明。
-- 尚未从初始数据证明长期流存在。度量的高阶局部估计及光滑子列的存在仍须证明。一般奇异情形的正则集上仍须证明光滑收敛及 Einstein 方程。不能据此将 5.2、5.3、U5.localEstimates 或 U5.localKE 整项标为已证。
+- 尚未从初始数据证明长期流存在。尚须从流方程证明度量的高阶局部估计，才能应用上述紧性结论。一般奇异情形的正则集上仍须证明光滑收敛及 Einstein 方程。不能据此将 5.2、5.3、U5.localEstimates 或 U5.localKE 整项标为已证。
 - 同一极限类的质量相等不能单独推出势或张量相等。不同初始度量的极限识别需另外使用比较原理等论证。
 
 ## 局部验证
 
-`NegativeMass`、`GeneralMass` 的 8 项和 4 项公开结果均通过完整类型的独立调用。临时独立模块分别对 19 个和 15 个常量执行了 `assert_no_sorry`、`#print axioms` 和传递公理白名单检查，均通过，独立内核重放返回 0。正式包的构建与审计应以其自身日志为准。
+`NegativeMass`、`GeneralMass` 的 8 项和 4 项公开结果均通过完整类型的独立调用。临时独立模块分别对 19 个和 15 个常量执行了 `assert_no_sorry`、`#print axioms` 和传递公理白名单检查，均通过，独立内核重放返回 0。`JetCompactness`、`ClosedFormCompactness` 和 `FlowCompactness` 共 8 项公开结果通过独立调用，分别检查了 12、8、8 个常量，三个模块内核重放均返回 0。正式包的构建与审计应以其自身日志为准。

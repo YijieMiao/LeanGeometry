@@ -1,0 +1,30 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA Filter Asymptotics
+open scoped Manifold ContDiff
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X] [Nonempty X]
+  {w₀ a : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (h₀ : IsKahler w₀) {k : ℕ} (hk : 0 < k) :
+    ¬ ∃ C : ℝ, ∀ t : ℝ, 0 ≤ t → topPowerIntegral h₀ (w t) ≤ C * t^k :=
+  hw.no_positive_power_from_zero h₀ hk
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤)
+    (h₀ : IsKahler w₀) (ha : classOf n X a = -firstChernClass w₀ h₀) :
+    ∃ S : Finset (Fin n), 0 < mixedPowerIntegral h₀ a S ∧
+      (∀ T : Finset (Fin n), S.card < T.card → mixedPowerIntegral h₀ a T = 0) ∧
+      ((fun t : ℝ ↦ topPowerIntegral h₀ (w t) -
+        (n.choose S.card : ℝ) * (2*Real.pi)^S.card * mixedPowerIntegral h₀ a S * t^S.card)
+        =O[atTop] (fun t ↦ t ^ ((S.card : ℤ) - 1))) ∧
+      ∀ k : ℕ, (∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t →
+        C⁻¹ * (t+1)^k ≤ topPowerIntegral h₀ (w t) ∧
+        topPowerIntegral h₀ (w t) ≤ C * (t+1)^k) ↔ k = S.card :=
+  hw.canonical_growth h₀ ha
+
+assert_no_sorry KAWA.VolumeGrowth.le_of_power_bounds
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.canonical_growth
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.no_positive_power_from_zero
+#print axioms KAWA.VolumeGrowth.le_of_power_bounds
+#print axioms KAWA.IsKahlerRicciFlowOn.canonical_growth
+#print axioms KAWA.IsKahlerRicciFlowOn.no_positive_power_from_zero

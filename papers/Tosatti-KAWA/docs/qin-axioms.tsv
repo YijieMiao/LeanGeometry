@@ -17,6 +17,11 @@ KawaQin.CalabiYau	KAWA.IsKahlerRicciFlowOn.bounded_topPower_iff_deRham_firstCher
 KawaQin.CalabiYau	KAWA.IsKahlerRicciFlowOn.bounded_volume_iff_deRham_firstChern_zero	public	propext, Classical.choice, Quot.sound
 KawaQin.CalabiYau	KAWA.IsKahlerRicciFlowOn.bounded_volume_iff_firstChern_zero	public	propext, Classical.choice, Quot.sound
 KawaQin.CalabiYau	KAWA.class_zero_of_bounded_kahler_ray	public	propext, Classical.choice, Quot.sound
+KawaQin.CanonicalGrowth	KAWA.IsKahlerRicciFlowOn.canonical_growth	public	propext, Classical.choice, Quot.sound
+KawaQin.CanonicalGrowth	KAWA.IsKahlerRicciFlowOn.no_positive_power_from_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.CanonicalGrowth	KAWA.VolumeGrowth.le_of_power_bounds	public	propext, Classical.choice, Quot.sound
+KawaQin.CanonicalGrowth	_private.KawaQin.CanonicalGrowth.0.KAWA.remainder_atTop	private	propext, Classical.choice, Quot.sound
+KawaQin.CanonicalGrowth	_private.KawaQin.CanonicalGrowth.0.KAWA.remainder_atTop._proof_1_1	private	propext, Classical.choice, Quot.sound
 KawaQin.Coefficient	KAWA.integral_coeff_eq_zero_of_constant	public	propext, Classical.choice, Quot.sound
 KawaQin.ComponentTrace	KAWA.exists_componentwise_constant_trace	public	propext, Classical.choice, Quot.sound
 KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA._aux_KawaQin_ComponentTrace___macroRules__private_KawaQin_ComponentTrace_0_KAWA_termJ_1	private	[]
@@ -57,6 +62,14 @@ KawaQin.DualField	_private.KawaQin.DualField.0.KAWA._aux_KawaQin_DualField___mac
 KawaQin.DualField	_private.KawaQin.DualField.0.KAWA._aux_KawaQin_DualField___unexpand_KAWA_realEuclideanModel_1	private	[]
 KawaQin.DualField	_private.KawaQin.DualField.0.KAWA.termJ	private	[]
 KawaQin.DualField	_private.KawaQin.DualField.0.KAWA.termV	private	[]
+KawaQin.FlowCompactness	KAWA.SmoothLimitOn.local_bounds	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowCompactness	KAWA.negative_normalized_smooth_limit_of_bounds	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowCompactness	KAWA.negative_rescaled_convergence_iff_bounds	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowCompactness	KAWA.negative_rescaled_convergence_iff_rescaled_bounds	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowCompactness	_private.KawaQin.FlowCompactness.0.KAWA._aux_KawaQin_FlowCompactness___macroRules__private_KawaQin_FlowCompactness_0_KAWA_termAlt_1	private	[]
+KawaQin.FlowCompactness	_private.KawaQin.FlowCompactness.0.KAWA._aux_KawaQin_FlowCompactness___macroRules__private_KawaQin_FlowCompactness_0_KAWA_termV_1	private	[]
+KawaQin.FlowCompactness	_private.KawaQin.FlowCompactness.0.KAWA.termAlt	private	[]
+KawaQin.FlowCompactness	_private.KawaQin.FlowCompactness.0.KAWA.termV	private	[]
 KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.class_eq_ray	public	propext, Classical.choice, Quot.sound
 KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.integral_slope_zero_of_bounded_volume	public	propext, Classical.choice, Quot.sound
 KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.kahler_at_time	public	propext, Classical.choice, Quot.sound
@@ -89,6 +102,53 @@ KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA._aux_KawaQin_Gradient___macroR
 KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA._aux_KawaQin_Gradient___unexpand_KAWA_realEuclideanModel_1	private	[]
 KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA.termFunR	private	[]
 KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA.termJ	private	[]
+KawaQin.Growth	KAWA.IsKahlerRicciFlowOn.canonical_second_mixed_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.Growth	KAWA.IsKahlerRicciFlowOn.topPower_growth	public	propext, Classical.choice, Quot.sound
+KawaQin.Growth	KAWA.coeff_topPower_polynomial	public	propext, Classical.choice, Quot.sound
+KawaQin.Growth	KAWA.mixedPowerIntegral_eq_of_class_eq	public	propext, Classical.choice, Quot.sound
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA.IsKahlerRicciFlowOn.canonical_second_mixed_zero._proof_1_1	private	propext, Quot.sound
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA.IsKahlerRicciFlowOn.canonical_second_mixed_zero._proof_1_2	private	propext, Quot.sound
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA._aux_KawaQin_Growth___macroRules__private_KawaQin_Growth_0_KAWA_termV_1	private	[]
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA._aux_KawaQin_Growth___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA.termV	private	[]
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA.«_aux_KawaQin_Growth___macroRules__private_KawaQin_Growth_0_KAWA_termμ(_)_1»	private	[]
+KawaQin.Growth	_private.KawaQin.Growth.0.KAWA.«termμ(_)»	private	[]
+KawaQin.Intersections	KAWA.continuous_mixedDetRatio	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedDetRatio	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedDetRatio.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedDetRatio_interpolation	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedPowerIntegral	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedPowerIntegral._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedPowerIntegral._proof_2	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedPowerIntegral._proof_3	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedPowerIntegral._proof_4	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedPowerIntegral_card	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.mixedPowerIntegral_zero_of_class_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	KAWA.nef_mixed_vanishing	public	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA._aux_KawaQin_Intersections___macroRules__private_KawaQin_Intersections_0_KAWA_termMat_1	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA._aux_KawaQin_Intersections___macroRules__private_KawaQin_Intersections_0_KAWA_termV_1	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA._aux_KawaQin_Intersections___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA._aux_KawaQin_Intersections___unexpand_Matrix_1	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.termMat	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.termV	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly	private	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly.eq_1	private	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly_coeff	private	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly_coeff._simp_1_2	private	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly_coeff._simp_1_3	private	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly_degree	private	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly_degree._proof_1_2	private	propext, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly_eval	private	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.wedgePoly_eval._simp_1_1	private	propext, Classical.choice, Quot.sound
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.«_aux_KawaQin_Intersections___macroRules__private_KawaQin_Intersections_0_KAWA_termμ(_)_1»	private	[]
+KawaQin.Intersections	_private.KawaQin.Intersections.0.KAWA.«termμ(_)»	private	[]
+KawaQin.Midpoint	KAWA.negative_smooth_convergence_of_interior_estimate	public	propext, Classical.choice, Quot.sound
+KawaQin.Midpoint	_private.KawaQin.Midpoint.0.KAWA._aux_KawaQin_Midpoint___macroRules__private_KawaQin_Midpoint_0_KAWA_termV_1	private	[]
+KawaQin.Midpoint	_private.KawaQin.Midpoint.0.KAWA.termV	private	[]
 KawaQin.Mixed	KAWA.IsKahlerRicciFlowOn.firstMixed_zero_of_bounded_volume	public	propext, Classical.choice, Quot.sound
 KawaQin.Mixed	KAWA.firstMixedIntegral	public	propext, Classical.choice, Quot.sound
 KawaQin.Mixed	KAWA.firstMixedIntegral.eq_1	public	propext, Classical.choice, Quot.sound
@@ -104,6 +164,17 @@ KawaQin.Mixed	_private.KawaQin.Mixed.0.KAWA._aux_KawaQin_Mixed___macroRules__pri
 KawaQin.Mixed	_private.KawaQin.Mixed.0.KAWA.instBorelSpace_kawaQin	private	[]
 KawaQin.Mixed	_private.KawaQin.Mixed.0.KAWA.instMeasurableSpace_kawaQin	private	[]
 KawaQin.Mixed	_private.KawaQin.Mixed.0.KAWA.termV	private	[]
+KawaQin.Monotonicity	KAWA.topPowerIntegral_le_add	public	propext, Classical.choice, Quot.sound
+KawaQin.Monotonicity	KAWA.topPowerIntegral_nef_ray_le	public	propext, Classical.choice, Quot.sound
+KawaQin.Monotonicity	KAWA.topPowerIntegral_smul	public	propext, Classical.choice, Quot.sound
+KawaQin.Monotonicity	KAWA.topPowerIntegral_uniform_nef_ray_le	public	propext, Classical.choice, Quot.sound
+KawaQin.Monotonicity	_private.KawaQin.Monotonicity.0.KAWA._aux_KawaQin_Monotonicity___macroRules__private_KawaQin_Monotonicity_0_KAWA_termV_1	private	[]
+KawaQin.Monotonicity	_private.KawaQin.Monotonicity.0.KAWA._aux_KawaQin_Monotonicity___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
+KawaQin.Monotonicity	_private.KawaQin.Monotonicity.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.Monotonicity	_private.KawaQin.Monotonicity.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.Monotonicity	_private.KawaQin.Monotonicity.0.KAWA.termV	private	[]
+KawaQin.Monotonicity	_private.KawaQin.Monotonicity.0.KAWA.«_aux_KawaQin_Monotonicity___macroRules__private_KawaQin_Monotonicity_0_KAWA_termμ(_)_1»	private	[]
+KawaQin.Monotonicity	_private.KawaQin.Monotonicity.0.KAWA.«termμ(_)»	private	[]
 KawaQin.NefRigidity	KAWA.firstMixed_eq_zero_iff_of_nef	public	propext, Classical.choice, Quot.sound
 KawaQin.NefRigidity	KAWA.nef_class_zero_of_trace_integral_zero	public	propext, Classical.choice, Quot.sound
 KawaQin.NefRigidity	_private.KawaQin.NefRigidity.0.KAWA._aux_KawaQin_NefRigidity___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
@@ -146,6 +217,23 @@ KawaQin.Noncollapse	KAWA.IsKahlerRicciFlow.collapsed_iff_topPower_zero	public	pr
 KawaQin.Noncollapse	KAWA.IsKahlerRicciFlow.continuous_volume_extension	public	propext, Classical.choice, Quot.sound
 KawaQin.Noncollapse	KAWA.IsKahlerRicciFlow.noncollapsed_iff_topPower_pos	public	propext, Classical.choice, Quot.sound
 KawaQin.Noncollapse	_private.KawaQin.Noncollapse.0.KAWA.endpoint_pos_iff	private	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.IsKahlerRicciFlowOn.large_time_growth_iff_numericalDimension	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.IsKahlerRicciFlowOn.same_volume_exponents	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.IsKahlerRicciFlowOn.volume_growth_iff_numericalDimension	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.mixedPowerIntegral_univ	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension._proof_2	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension._proof_3	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension._proof_4	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension_eq	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension_full_iff	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension_independent	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nefNumericalDimension_zero_iff	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	KAWA.nef_ray_growth	public	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	_private.KawaQin.NumericalDimension.0.KAWA.dim_le	private	propext, Classical.choice, Quot.sound
+KawaQin.NumericalDimension	_private.KawaQin.NumericalDimension.0.KAWA.mixedPowerIntegral_univ._simp_1_1	private	propext, Classical.choice, Quot.sound
 KawaQin.Potential	KAWA.connected_exact_potential	public	propext, Classical.choice, Quot.sound
 KawaQin.Potential	KAWA.ddbar_lemma	public	propext, Classical.choice, Quot.sound
 KawaQin.Potential	KAWA.ddbar_lemma_iff_preconnected	public	propext, Classical.choice, Quot.sound
@@ -227,6 +315,26 @@ KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.trace_bound_of_metric_bo
 KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.zero_of_tracePairings	private	propext, Classical.choice, Quot.sound
 KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.«_aux_KawaQin_TensorLimit___macroRules__private_KawaQin_TensorLimit_0_KAWA_termμ(_)_1»	private	[]
 KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.«termμ(_)»	private	[]
+KawaQin.TimeSlab	KAWA.IsKahlerRicciFlowOn.timeSlab_isFlow	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.chartNorm_le_of_metric_upper	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.negative_normalized_chart_bound_of_midpoint	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.negative_normalized_chart_zero_bound	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.negative_normalized_jet_bounds_of_midpoint	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.negative_timeSlab_comparison	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.normalizeFlow_eq_timeSlab_midpoint	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.timeSlab	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.timeSlab._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.timeSlab._proof_2	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.timeSlab._proof_3	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.timeSlab._proof_4	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.timeSlab.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	KAWA.timeSlab_eq_normalizeFlow	public	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	_private.KawaQin.TimeSlab.0.KAWA._aux_KawaQin_TimeSlab___macroRules__private_KawaQin_TimeSlab_0_KAWA_termV_1	private	[]
+KawaQin.TimeSlab	_private.KawaQin.TimeSlab.0.KAWA.chartNorm_le_of_metric_upper._simp_1_1	private	propext
+KawaQin.TimeSlab	_private.KawaQin.TimeSlab.0.KAWA.slab_nonneg	private	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	_private.KawaQin.TimeSlab.0.KAWA.slab_pair_bound	private	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	_private.KawaQin.TimeSlab.0.KAWA.slab_pair_upper	private	propext, Classical.choice, Quot.sound
+KawaQin.TimeSlab	_private.KawaQin.TimeSlab.0.KAWA.termV	private	[]
 KawaQin.TopPower	KAWA.integral_kahlerVolume_one	public	propext, Classical.choice, Quot.sound
 KawaQin.TopPower	KAWA.relativeDet.congr_simp	public	propext, Classical.choice, Quot.sound
 KawaQin.TopPower	KAWA.topPowerIntegral	public	propext, Classical.choice, Quot.sound

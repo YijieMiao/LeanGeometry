@@ -1,0 +1,41 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open scoped Manifold ContDiff
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w v a b c : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (ha : classOf n X a ∈ kahlerCone n X)
+    (hb : classOf n X b ∈ kahlerCone n X) :
+    topPowerIntegral hw a ≤ topPowerIntegral hw (a + b) :=
+  topPowerIntegral_le_add hw ha hb
+
+example (hw : IsKahler w) (a : ↥(closedForms n X)) (r : ℝ) :
+    topPowerIntegral hw (r • a) = r ^ n * topPowerIntegral hw a :=
+  topPowerIntegral_smul hw a r
+
+example (hw : IsKahler w) (hv : IsKahler v) :
+    ∃ C : ℝ, 0 < C ∧ ∀ c : ↥(closedForms n X), IsNef n X (classOf n X c) →
+      ∀ t : ℝ, 0 ≤ t →
+        topPowerIntegral hw (w + t • c) ≤ C * topPowerIntegral hv (v + t • c) :=
+  topPowerIntegral_uniform_nef_ray_le hw hv
+
+example (hw : IsKahler w) (hv : IsKahler v) (hc : IsNef n X (classOf n X c)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t →
+      topPowerIntegral hw (w + t • c) ≤ C * topPowerIntegral hv (v + t • c) :=
+  topPowerIntegral_nef_ray_le hw hv hc
+
+assert_no_sorry KAWA.topPowerIntegral_le_add
+#print axioms KAWA.topPowerIntegral_le_add
+
+assert_no_sorry KAWA.topPowerIntegral_smul
+#print axioms KAWA.topPowerIntegral_smul
+
+assert_no_sorry KAWA.topPowerIntegral_uniform_nef_ray_le
+#print axioms KAWA.topPowerIntegral_uniform_nef_ray_le
+
+assert_no_sorry KAWA.topPowerIntegral_nef_ray_le
+#print axioms KAWA.topPowerIntegral_nef_ray_le

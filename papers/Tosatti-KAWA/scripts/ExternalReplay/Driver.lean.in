@@ -1,0 +1,109 @@
+/-
+verify.py inserts the shared ImportAudit helpers and a heartbeat-limited
+copy of the installed kernel replay driver before this fragment.
+-/
+open Lean ImportAudit
+
+namespace QinAudit
+
+def roots : Array Name := #[
+  `DifferentialGeometry.Analysis.Elliptic.Poisson,
+  `DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport,
+  `DifferentialGeometry.Analysis.Calculus.Trace]
+
+def inventory (plan : Modules) (checkAxioms : Bool) : IO Unit := do
+  let mut seen : Std.HashMap Name ConstantInfo := {}
+  let mut safe := #[]
+  let mut index := 0
+  for (m, data) in plan.ordered do
+    index := index + 1
+    let mut thms := 0
+    let mut unsafes := 0
+    let mut partials := 0
+    let before := safe.size
+    for n in data.constNames, ci in data.constants do
+      if n != ci.name || ci.isAxiom then
+        throw (IO.userError s!"Unexpected name or axiom {m} / {n}")
+      if ci.isUnsafe then
+        IO.println s!"Excluded unsafe {m} / {n}"
+        unsafes := unsafes + 1
+      else if ci.isPartial then
+        IO.println s!"Excluded partial {m} / {n}"
+        partials := partials + 1
+      else
+        if let some prev := seen[n]? then
+          unless ci.isTheorem && ci == prev do
+            throw (IO.userError s!"Inconsistent duplicate {m} / {n}")
+        seen := seen.insert n ci
+        safe := safe.push n
+        if ci.isTheorem then thms := thms + 1
+    IO.println s!"MODULE {index} {m} {safe.size - before} {thms} {unsafes} {partials}"
+  IO.println s!"Unique safe names {seen.size}. Identical duplicate theorem records {safe.size - seen.size}."
+  (← IO.getStdout).flush
+  if checkAxioms then
+    let base ← importModules (roots.map (fun n ↦ ({module := n} : Import))) {} 0
+    checkClosure base.toKernelEnv safe
+
+def runRange (plan : Modules) (lo hi : Nat) : IO Unit := do
+  unless 1 ≤ lo && lo ≤ hi && hi ≤ plan.ordered.size do
+    throw (IO.userError "Invalid inclusive range")
+  let targets := plan.ordered.extract (lo - 1) hi
+  let names := targets.map Prod.fst
+  let mut deps : Std.HashSet Name := {}
+  for (_, data) in targets do
+    for dep in data.imports do
+      if !names.contains dep.module then deps := deps.insert dep.module
+  let base ← importModules (deps.toArray.map (fun n ↦ ({module := n} : Import))) {} 0
+  let mut kernel := base.toKernelEnv
+  let mut index := lo
+  for (m, data) in targets do
+    if base.header.moduleNames.contains m then
+      throw (IO.userError s!"Base environment already contains {m}")
+    let mut consts : Std.HashMap Name ConstantInfo := {}
+    for n in data.constNames, ci in data.constants do
+      if n != ci.name || ci.isAxiom then
+        throw (IO.userError s!"Unexpected name or axiom {m} / {n}")
+      consts := consts.insert n ci
+    IO.println s!"CHECK {index} {m}"
+    (← IO.getStdout).flush
+    kernel ← kernel.probeReplay consts
+    IO.println s!"OK {index} {m}"
+    (← IO.getStdout).flush
+    index := index + 1
+
+def loadFresh (file : System.FilePath) : IO ModuleData := do
+  let parts ← readModuleDataParts #[file, OLeanLevel.server.adjustFileName file,
+    OLeanLevel.private.adjustFileName file]
+  let some (data, _) := parts.back? | throw (IO.userError "No fresh data")
+  unless data.constNames.size == data.constants.size do
+    throw (IO.userError "Fresh declaration arrays differ in size")
+  return data
+
+def compareSource (m : Name) (file : System.FilePath) : IO Unit := do
+  let cached ← ImportAudit.readFullModule m
+  let fresh ← loadFresh file
+  let mut table : Std.HashMap Name ConstantInfo := {}
+  for ci in cached.constants do
+    if ci.isAxiom || table.contains ci.name then
+      throw (IO.userError s!"Unexpected cached entry {ci.name}")
+    table := table.insert ci.name ci
+  for ci in fresh.constants do
+    unless table[ci.name]? == some ci do
+      throw (IO.userError s!"Different declaration in {m} / {ci.name}")
+    table := table.erase ci.name
+  unless table.isEmpty && cached.constants.size == fresh.constants.size do
+    throw (IO.userError s!"Different declaration set in {m}")
+  IO.println s!"MATCH {m} {fresh.constants.size}"
+
+end QinAudit
+
+def main (args : List String) : IO Unit := do
+  initSearchPath (← findSysroot)
+  if let ["compare", m, path] := args then
+    return ← QinAudit.compareSource m.toName path
+  let plan ← QinAudit.roots.foldlM (fun s m ↦ visit true QinAudit.roots m s) ({} : Modules)
+  match args with
+  | ["inventory"] => QinAudit.inventory plan false
+  | ["axioms"] => QinAudit.inventory plan true
+  | ["replay", lo, hi] => QinAudit.runRange plan lo.toNat! hi.toNat!
+  | _ => throw (IO.userError "Invalid audit arguments")

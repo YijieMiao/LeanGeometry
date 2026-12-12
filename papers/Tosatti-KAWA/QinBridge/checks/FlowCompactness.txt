@@ -1,0 +1,58 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter Metric
+open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+local notation "V" => (Fin n → ℂ)
+
+example {U : TopologicalSpace.Opens X} {f : ℝ → ↥(closedForms n X)}
+    {L : RawForm n X} (h : SmoothLimitOn U f L) (e : Chart n X) (m : ℕ) (K : Set V)
+    (hK : IsCompact K) (hs : K ⊆ e.val.target ∩ e.val.symm ⁻¹' (U : Set X)) :
+    ∃ C : ℝ, ∀ᶠ t in atTop, ∀ z ∈ K, ‖iteratedFDeriv ℝ m ((f t).val e) z‖ ≤ C :=
+  h.local_bounds e m K hK hs
+
+variable [CompactSpace X] [T2Space X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+  {w₀ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (hw : IsNormalizedFlow w₀ w)
+    (hb : ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+      ∃ C : ℝ, ∀ᶠ t in atTop, ∀ z ∈ K, ‖iteratedFDeriv ℝ m ((w t).val e) z‖ ≤ C) :
+    ∃ (b : ↥(closedForms n X)) (hp : IsKahler b), ricciForm b hp = -b ∧
+      SmoothLimitOn ⊤ w b.val ∧
+      ∀ (a : ↥(closedForms n X)) (ha : IsKahler a), ricciForm a ha = -a → a = b :=
+  negative_normalized_smooth_limit_of_bounds h₀ hneg hw hb
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (hw : IsKahlerRicciFlowOn w₀ w ⊤) :
+    (∃ (b : ↥(closedForms n X)) (hp : IsKahler b), ricciForm b hp = -b ∧
+      SmoothLimitOn ⊤ (fun s ↦ (1 / s) • w s) b.val ∧
+      ∀ (a : ↥(closedForms n X)) (ha : IsKahler a), ricciForm a ha = -a → a = b) ↔
+    ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+      ∃ C : ℝ, ∀ᶠ t in atTop, ∀ z ∈ K,
+        ‖iteratedFDeriv ℝ m ((normalizeFlow w t).val e) z‖ ≤ C :=
+  negative_rescaled_convergence_iff_bounds h₀ hneg hw
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (hw : IsKahlerRicciFlowOn w₀ w ⊤) :
+    (∃ (b : ↥(closedForms n X)) (hp : IsKahler b), ricciForm b hp = -b ∧
+      SmoothLimitOn ⊤ (fun s ↦ (1 / s) • w s) b.val ∧
+      ∀ (a : ↥(closedForms n X)) (ha : IsKahler a), ricciForm a ha = -a → a = b) ↔
+    ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+      ∃ C : ℝ, ∀ᶠ t in atTop, ∀ z ∈ K,
+        ‖iteratedFDeriv ℝ m (((1 / t) • w t).val e) z‖ ≤ C :=
+  negative_rescaled_convergence_iff_rescaled_bounds h₀ hneg hw
+
+assert_no_sorry KAWA.SmoothLimitOn.local_bounds
+#print axioms KAWA.SmoothLimitOn.local_bounds
+
+assert_no_sorry KAWA.negative_normalized_smooth_limit_of_bounds
+#print axioms KAWA.negative_normalized_smooth_limit_of_bounds
+
+assert_no_sorry KAWA.negative_rescaled_convergence_iff_bounds
+#print axioms KAWA.negative_rescaled_convergence_iff_bounds
+
+assert_no_sorry KAWA.negative_rescaled_convergence_iff_rescaled_bounds
+#print axioms KAWA.negative_rescaled_convergence_iff_rescaled_bounds

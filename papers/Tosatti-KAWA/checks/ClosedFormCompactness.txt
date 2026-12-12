@@ -1,0 +1,31 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter Metric
+open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X] [CompactSpace X]
+local notation "V" => (Fin n → ℂ)
+
+example (w : ℝ → ↥(closedForms n X)) (b : ↥(closedForms n X))
+    (u : Ultrafilter ℝ) (hu : (u : Filter ℝ) ≤ atTop)
+    (h : ∀ (e : Chart n X) (K : Set V), IsCompact K → K ⊆ e.val.target →
+      TendstoUniformlyOn (fun t ↦ (w t).val e) (b.val e) u K) :
+    ∃ τ : ℕ → ℝ, Tendsto τ atTop atTop ∧
+      ∀ (e : Chart n X) z, z ∈ e.val.target →
+        Tendsto (fun k ↦ (w (τ k)).val e z) atTop (𝓝 (b.val e z)) :=
+  exists_pointwise_sequence_of_chart_limit w b u hu h
+
+example (w : ℕ → ↥(closedForms n X))
+    (hb : ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+      ∃ C : ℝ, ∀ᶠ k in atTop, ∀ z ∈ K, ‖iteratedFDeriv ℝ m ((w k).val e) z‖ ≤ C) :
+    ∃ (σ : ℕ → ℕ) (b : ↥(closedForms n X)), StrictMono σ ∧
+      ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+        TendstoUniformlyOn (fun k ↦ iteratedFDeriv ℝ m ((w (σ k)).val e))
+          (iteratedFDeriv ℝ m (b.val e)) atTop K :=
+  closedForms_smooth_subsequence w hb
+
+assert_no_sorry KAWA.exists_pointwise_sequence_of_chart_limit
+#print axioms KAWA.exists_pointwise_sequence_of_chart_limit
+assert_no_sorry KAWA.closedForms_smooth_subsequence
+#print axioms KAWA.closedForms_smooth_subsequence

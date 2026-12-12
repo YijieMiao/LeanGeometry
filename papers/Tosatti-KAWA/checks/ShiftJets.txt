@@ -1,0 +1,155 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Filter Set
+open scoped Manifold ContDiff Topology ENNReal
+local notation "J" => Icc (0 : ℝ) 1
+
+section
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} {α ε : ℝ}
+
+example {g : ℝ → F} (hg : ContDiffOn ℝ ∞ g J)
+    (hz : ∀ m ≤ k, iteratedDerivWithin m g J 0 = 0) (he : 0 ≤ ε) :
+    ContDiffOn ℝ k (rightTimeShift ε g) J :=
+  contDiffOn_rightTimeShift hg hz he
+
+example (i j : ℕ) (g : ℝ → E → F) (p : ℝ × E) :
+    chartMixed i j g p =
+      iteratedFDeriv ℝ i (fun z ↦ iteratedDerivWithin j (fun t ↦ g t z) J p.1) p.2 := rfl
+
+example {Y : Type*} (g : ℝ → Y → F) (t : ℝ) (z : Y) :
+    chartShift ε g t z = if t ≤ ε then 0 else g (t - ε) z := rfl
+
+variable {f : ℝ → E → F} {U K : Set E}
+    (hf : LocallySmoothOnProduct J U f) (ho : IsOpen U)
+include hf ho
+
+example (h0 : ∀ j ≤ k, ∀ z ∈ U, iteratedDerivWithin j (fun t ↦ f t z) J 0 = 0)
+    (he : 0 ≤ ε) :
+    (∀ z ∈ U, ContDiffOn ℝ k (fun t ↦ chartShift ε f t z) J ∧
+      ContDiffOn ℝ k (fun t ↦ (chartShift ε f - f) t z) J) ∧
+    ∀ j ≤ k, ∀ t ∈ J,
+      ContDiffOn ℝ ∞ (fun z ↦ iteratedDerivWithin j (fun r ↦ chartShift ε f r z) J t) U ∧
+      ContDiffOn ℝ ∞ (fun z ↦ iteratedDerivWithin j (fun r ↦ (chartShift ε f - f) r z) J t) U :=
+  hf.shift_regularity ho h0 he
+
+example (h0 : ∀ j ≤ k, ∀ z ∈ U, iteratedDerivWithin j (fun t ↦ f t z) J 0 = 0)
+    (he : 0 ≤ ε) (i j : ℕ) (hj : j ≤ k) {p : ℝ × E} (hp : p ∈ J ×ˢ U) :
+    chartMixed i j (chartShift ε f) p = chartMixed i j f (max (p.1 - ε) 0,p.2) ∧
+    chartMixed i j (chartShift ε f - f) p =
+      chartMixed i j f (max (p.1 - ε) 0,p.2) - chartMixed i j f p :=
+  hf.chartMixed_shift ho h0 he i j hj hp
+
+omit hf ho
+example (top : Bool) (A : ℝ × E → F) :
+    chartDerivativeSize K α top A =
+      (⨆ p : J ×ˢ K, ENNReal.ofReal ‖A p‖) +
+        if top then ⨆ p : J ×ˢ K, ⨆ q : J ×ˢ K,
+          ENNReal.ofReal (‖A p - A q‖ / (dist p.val.2 q.val.2 ^ 2 + |p.val.1 - q.val.1|) ^ (α / 2))
+        else 0 := rfl
+
+example : chartParabolicSize K k α f =
+    ∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range (k+1),
+      if i + 2*j ≤ k then chartDerivativeSize K α (decide (i + 2*j = k)) (chartMixed i j f)
+      else 0 := rfl
+
+include hf ho
+example (hc : IsCompact K) (hu : K ⊆ U)
+    (h0 : ∀ j ≤ k / 2, ∀ z ∈ U, iteratedDerivWithin j (fun t ↦ f t z) J 0 = 0)
+    (hα : 0 < α) (ha : α < 1) :
+    chartParabolicSize K k α f < ⊤ ∧
+      ∀ ε, 0 ≤ ε → chartParabolicSize K k α (chartShift ε f) < ⊤ :=
+  hf.chartParabolicSize_finite ho hc hu h0 hα ha
+
+example (hc : IsCompact K) (hu : K ⊆ U)
+    (h0 : ∀ j ≤ k / 2, ∀ z ∈ U, iteratedDerivWithin j (fun t ↦ f t z) J 0 = 0)
+    (hα : 0 < α) (ha : α < 1) :
+    Tendsto (fun ε ↦ chartParabolicSize K k α (chartShift ε f - f)) (𝓝[>] 0) (𝓝 0) :=
+  hf.chartParabolicSize_shift_tendsto ho hc hu h0 hα ha
+
+end
+
+section
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+
+example {S α : ℝ} {k : ℕ} {H : X × ℝ → ℝ} (hH : SmoothScalarFamily (n := n) H S)
+    (hS : 1 < S)
+    (h0 : ∀ j ≤ k / 2, ∀ x, iteratedDerivWithin j (fun t ↦ H (x,t)) (Ico 0 S) 0 = 0)
+    (hα : 0 < α) (ha : α < 1) (e : Chart n X) {K : Set V(n)}
+    (hc : IsCompact K) (hu : K ⊆ e.val.target) :
+    let f := fun t z ↦ H (e.val.symm z,t)
+    chartParabolicSize K k α f < ⊤ ∧
+      (∀ ε, 0 ≤ ε → chartParabolicSize K k α (chartShift ε f) < ⊤) ∧
+      Tendsto (fun ε ↦ chartParabolicSize K k α (chartShift ε f - f)) (𝓝[>] 0) (𝓝 0) :=
+  hH.chartParabolic_shift hS h0 hα ha e hc hu
+
+variable [CompactSpace X]
+example :
+    ∃ (s : Finset X) (e : X → Chart n X) (K : X → Set V(n)),
+      (∀ x, IsCompact (K x) ∧ K x ⊆ (e x).val.target) ∧
+      ∀ y, ∃ x ∈ s, y ∈ (e x).val.source ∧ (e x).val y ∈ interior (K x) :=
+  exists_compact_chart_cover n X
+
+variable [T2Space X] [IsManifold 𝓘(ℂ, V(n)) ω X] {w₀ χ : ↥(closedForms n X)}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (hb : ∀ t ∈ Icc (0 : ℝ) 1, IsKahler (w₀ + t • χ))
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) :
+    ∃ (s : Finset X) (e : X → Chart n X) (K : X → Set V(n)),
+      (∀ x, IsCompact (K x) ∧ K x ⊆ (e x).val.target) ∧
+      (∀ y, ∃ x ∈ s, y ∈ (e x).val.source ∧ (e x).val y ∈ interior (K x)) ∧
+      ∃ S : ℝ, 1 < S ∧ ∀ k : ℕ, ∃ ψ : ℝ → FunR,
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ ψ p.2 p.1) S ∧
+        ψ 0 = 0 ∧ (∀ t ∈ Ico 0 S, IsKahler (w₀ + t • χ + ddC n X (ψ t))) ∧
+        let H : X × ℝ → ℝ := fun p ↦ derivWithin (fun r ↦ ψ r p.1) (Ico 0 S) p.2 -
+          kahlerLog (w₀ + p.2 • χ + ddC n X (ψ p.2)) Ω p.1
+        SmoothScalarFamily (n := n) H S ∧
+        (∀ j ≤ k / 2, ∀ y : X, iteratedDerivWithin j (fun t ↦ H (y,t)) (Ico 0 S) 0 = 0) ∧
+        ∀ α : ℝ, 0 < α → α < 1 →
+          let f := fun x t z ↦ H ((e x).val.symm z,t)
+          (∑ x ∈ s, chartParabolicSize (K x) (k-2) α (f x)) < ⊤ ∧
+          (∀ ε, 0 ≤ ε → (∑ x ∈ s,
+            chartParabolicSize (K x) (k-2) α (chartShift ε (f x))) < ⊤) ∧
+          Tendsto (fun ε ↦ ∑ x ∈ s, chartParabolicSize (K x) (k-2) α (chartShift ε (f x) - f x))
+            (𝓝[>] 0) (𝓝 0) :=
+  exists_trial_potential_with_chart_shift hb Ω hχ
+
+end
+
+assert_no_sorry KAWA.contDiffOn_rightTimeShift
+#print axioms KAWA.contDiffOn_rightTimeShift
+
+assert_no_sorry KAWA.chartMixed
+#print axioms KAWA.chartMixed
+
+assert_no_sorry KAWA.chartShift
+#print axioms KAWA.chartShift
+
+assert_no_sorry KAWA.LocallySmoothOnProduct.shift_regularity
+#print axioms KAWA.LocallySmoothOnProduct.shift_regularity
+
+assert_no_sorry KAWA.LocallySmoothOnProduct.chartMixed_shift
+#print axioms KAWA.LocallySmoothOnProduct.chartMixed_shift
+
+assert_no_sorry KAWA.chartDerivativeSize
+#print axioms KAWA.chartDerivativeSize
+
+assert_no_sorry KAWA.chartParabolicSize
+#print axioms KAWA.chartParabolicSize
+
+assert_no_sorry KAWA.LocallySmoothOnProduct.chartParabolicSize_finite
+#print axioms KAWA.LocallySmoothOnProduct.chartParabolicSize_finite
+
+assert_no_sorry KAWA.LocallySmoothOnProduct.chartParabolicSize_shift_tendsto
+#print axioms KAWA.LocallySmoothOnProduct.chartParabolicSize_shift_tendsto
+
+assert_no_sorry KAWA.SmoothScalarFamily.chartParabolic_shift
+#print axioms KAWA.SmoothScalarFamily.chartParabolic_shift
+
+assert_no_sorry KAWA.exists_compact_chart_cover
+#print axioms KAWA.exists_compact_chart_cover
+
+assert_no_sorry KAWA.exists_trial_potential_with_chart_shift
+#print axioms KAWA.exists_trial_potential_with_chart_shift

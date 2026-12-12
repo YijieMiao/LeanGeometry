@@ -1,0 +1,223 @@
+Lean validation record for Tosatti-KAWA
+Local kernel replay and third-party replay have separate reports.
+
+Directory .
+PASS lake build --wfail (3322 jobs)
+PASS lake test --wfail
+PASS lake test
+OK: 12 skills; metadata, Python resources, and local links verified
+
+Directory papers/Tosatti-KAWA
+PASS lake build --wfail (6916 jobs)
+PASS lake test --wfail
+PASS lake test
+PASS independent public entry checks
+2628 declarations in 186 modules, 12164 edges, 163 test files.
+  checks/Analytic.txt
+  checks/ApproxBarrier.txt
+  checks/AsymptoticComparison.txt
+  checks/BackgroundCurvature.txt
+  checks/BarrierHessian.txt
+  checks/BarrierWeight.txt
+  checks/Bisectional.txt
+  checks/BisectionalChange.txt
+  checks/Boundary.txt
+  checks/BoundedPotential.txt
+  checks/CalabiControl.txt
+  checks/CalabiInvariant.txt
+  checks/CanonicalLine.txt
+  checks/Cartan.txt
+  checks/ChartJacobian.txt
+  checks/ChernCurvature.txt
+  checks/ChernSymmetry.txt
+  checks/ClassRay.txt
+  checks/ClosedFormCompactness.txt
+  checks/Collapse.txt
+  checks/ComponentPotential.txt
+  checks/Corollary310.txt
+  checks/CurvatureChange.txt
+  checks/CurvatureContinuity.txt
+  checks/CurvatureNorm.txt
+  checks/CurvatureScale.txt
+  checks/DifferencePotential.txt
+  checks/DualField.txt
+  checks/Eigen.txt
+  checks/EndpointApprox.txt
+  checks/ExactForms.txt
+  checks/ExteriorWedge.txt
+  checks/FiberAdjunction.txt
+  checks/FiberAtlas.txt
+  checks/FiberJacobian.txt
+  checks/FiniteBackground.txt
+  checks/FirstChern.txt
+  checks/FlowClass.txt
+  checks/FlowEquation.txt
+  checks/FlowEvolution.txt
+  checks/FlowHeat.txt
+  checks/FlowInterval.txt
+  checks/FlowJets.txt
+  checks/FlowMaximal.txt
+  checks/GH.txt
+  checks/HolderShift.txt
+  checks/HolomorphicSubmersion.txt
+  checks/Independent.txt
+  checks/InitialJets.txt
+  checks/IntervalPotential.txt
+  checks/JacobiDet.txt
+  checks/JetCompactness.txt
+  checks/KahlerCoordinates.txt
+  checks/KahlerDual.txt
+  checks/KahlerVolume.txt
+  checks/Lemma33.txt
+  checks/Lemma37.txt
+  checks/Lemma38.txt
+  checks/Lemma410.txt
+  checks/Lemma411.txt
+  checks/Lemma46.txt
+  checks/LocalBound.txt
+  checks/LocalMetric.txt
+  checks/LogJacobian.txt
+  checks/LogTraceLaplacian.txt
+  checks/LongPotential.txt
+  checks/LoweredCurvature.txt
+  checks/Maclaurin.txt
+  checks/Matrix518.txt
+  checks/Maximum.txt
+  checks/MetricConjugate.txt
+  checks/MetricDensity.txt
+  checks/MetricEquivalence.txt
+  checks/MetricGradient.txt
+  checks/MetricLogDerivative.txt
+  checks/MetricOrder.txt
+  checks/MetricTrace.txt
+  checks/MetricTraceDet.txt
+  checks/MetricTracePositive.txt
+  checks/Nef.txt
+  checks/NegativeEinstein.txt
+  checks/Normalization.txt
+  checks/NormalizedComparison.txt
+  checks/NormalizedConvergence.txt
+  checks/NormalizedFlow.txt
+  checks/NormalizedIndependence.txt
+  checks/NormalizedLimit.txt
+  checks/NormalizedLower.txt
+  checks/NormalizedMaximum.txt
+  checks/NormalizedMetric.txt
+  checks/NormalizedMix.txt
+  checks/NormalizedOrder.txt
+  checks/NormalizedPotential.txt
+  checks/NormalizedRegular.txt
+  checks/NormalizedReverse.txt
+  checks/NormalizedSpeed.txt
+  checks/NormalizedTrace.txt
+  checks/NormalizedUpper.txt
+  checks/ParabolicSymbol.txt
+  checks/ParameterIntegral.txt
+  checks/Pluriharmonic.txt
+  checks/PolynomialIntegral.txt
+  checks/PositivePolynomial.txt
+  checks/PotentialBound.txt
+  checks/PotentialComparison.txt
+  checks/PrimitiveForms.txt
+  checks/Proposition415.txt
+  checks/RealGradient.txt
+  checks/RealGram.txt
+  checks/RealMetric.txt
+  checks/RealModel.txt
+  checks/RelativeDet.txt
+  checks/RescaledLimit.txt
+  checks/RicciContraction.txt
+  checks/RicciScale.txt
+  checks/ScalarApplication.txt
+  checks/ScalarBlowup.txt
+  checks/ScalarEvolution.txt
+  checks/ScalarLogFlow.txt
+  checks/ShiftJets.txt
+  checks/SingularApplication.txt
+  checks/SingularComparison.txt
+  checks/SingularMaximum.txt
+  checks/SingularMetric.txt
+  checks/SingularNormalization.txt
+  checks/SingularPotential.txt
+  checks/SingularSpeed.txt
+  checks/SingularTrace.txt
+  checks/SingularitySet.txt
+  checks/SingularityTypes.txt
+  checks/SmoothFamily.txt
+  checks/SpeedBarrier.txt
+  checks/SpeedVolume.txt
+  checks/TerminalJets.txt
+  checks/TerminalMetric.txt
+  checks/TerminalPotential.txt
+  checks/Theorem34.txt
+  checks/Theorem39.txt
+  checks/TimePrimitive.txt
+  checks/TraceBarrier.txt
+  checks/TraceContraction.txt
+  checks/TraceDerivatives.txt
+  checks/TraceDet.txt
+  checks/TraceDivergence.txt
+  checks/TraceEstimate.txt
+  checks/TraceEvolution.txt
+  checks/TraceIdentity.txt
+  checks/TraceRigidity.txt
+  checks/TraceSpatial.txt
+  checks/TraceSquare.txt
+  checks/TraceTime.txt
+  checks/UniformComparison.txt
+  checks/UniformEstimates.txt
+  checks/Volume.txt
+  checks/VolumeFrame.txt
+  checks/VolumeRicci.txt
+  checks/VolumeWedge.txt
+  checks/WeightedBarrier.txt
+  checks/Wirtinger.txt
+  review/negative-exports.txt
+  review/normalized-uniqueness.txt
+  review/numbered-exports.txt
+  review/trace-application.txt
+
+Directory papers/Tosatti-KAWA/QinBridge
+PASS lake build --wfail (12638 jobs)
+PASS lake test --wfail
+PASS lake test
+PASS independent public entry checks
+432 declarations in 35 modules, 3102 edges, 33 test files.
+  checks/Big.txt
+  checks/CalabiYau.txt
+  checks/CanonicalGrowth.txt
+  checks/Coefficient.txt
+  checks/ComponentTrace.txt
+  checks/Disconnected.txt
+  checks/Divergence.txt
+  checks/DualField.txt
+  checks/FlowCompactness.txt
+  checks/FlowVolume.txt
+  checks/GeneralMass.txt
+  checks/Gradient.txt
+  checks/Growth.txt
+  checks/Intersections.txt
+  checks/Midpoint.txt
+  checks/Mixed.txt
+  checks/Monotonicity.txt
+  checks/NefRigidity.txt
+  checks/NefTrace.txt
+  checks/NegativeBarrier.txt
+  checks/NegativeMass.txt
+  checks/Noncollapse.txt
+  checks/NumericalDimension.txt
+  checks/PoissonPublic.txt
+  checks/Scalar.txt
+  checks/Stokes.txt
+  checks/TensorLimit.txt
+  checks/TimeSlab.txt
+  checks/TopPower.txt
+  checks/VolumeNormalization.txt
+  checks/VolumeRatio.txt
+  checks/WedgeExpansion.txt
+  checks/WedgeSymmetry.txt
+
+Replayed 221/221 through KawaQin
+3060 safe declarations including 2203 theorems.
+Excluded by Lean replay semantics: unsafe 0, partial 0.
+Checked 3060 roots, 84435 transitive constants, axioms [Quot.sound, Classical.choice, propext]

@@ -11,11 +11,12 @@ lake exe cache get
 lake build --wfail
 lake test --wfail
 lake test
-lake env python3 ../scripts/check.py --jobs 1 --kernel
-LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true --run ../scripts/ReplayImports.lean LeanWorkspace.KAWA KAWANegative KawaQin
+lake env python3 ../scripts/check.py --jobs 1
+LEAN_NUM_THREADS=1 lake env lean -j1 -s65536 -DwarningAsError=true --run ../scripts/ReplayImports.lean --project-only LeanWorkspace.KAWA KAWANegative KawaQin
+lake env python3 ../scripts/ExternalReplay/verify.py
 ```
 
-[公共入口](KawaQin.lean)使用 `import KawaQin`。参见[完整类型调用](checks/)、[逐声明公理](../docs/qin-axioms.tsv)与[依赖边](../docs/qin-edges.tsv)。其中 `inspect.txt` 逐项执行 `assert_no_sorry`、`#print axioms` 和传递公理白名单检查。`edges.txt` 记录本包内部和指向 KAWA 的直接依赖。另用 [ReplayImports](../scripts/ReplayImports.lean) 读取第三方模块的完整导入闭包，逐模块交给 Lean 内核重放。这个命令行工具与证明库相互独立。
+[公共入口](KawaQin.lean)使用 `import KawaQin`。参见[完整类型调用](checks/)、[逐声明公理](../docs/qin-axioms.tsv)与[依赖边](../docs/qin-edges.tsv)。其中 `inspect.txt` 逐项执行 `assert_no_sorry`、`#print axioms` 和传递公理白名单检查。`edges.txt` 记录本包内部和指向 KAWA 的直接依赖。[本地内核重放](../scripts/ReplayImports.lean)检查两个包的声明，并遍历包括外部依赖的传递公理。[外部复核](../scripts/ExternalReplay/)对导入的 Qin 模块分段重放，明确区分直接重放和超限后的源码编译核验。两种工具均独立于证明库。
 
 ## 阅读顺序
 
@@ -26,3 +27,5 @@ LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true --run ../scripts/Repl
 5. [负类](KawaQin/NegativeMass.lean)给出速度衰减与质量收敛。[一般质量](KawaQin/GeneralMass.lean)还给出不要求类严格负的极限等式。适用条件见[逐项复核](../docs/MassAudit.md)。
 
 [势的存在性与唯一性](KawaQin/Potential.lean)将上述标量归约接到光滑 Poisson 定理，涵盖零维、空流形和不连通情形。另有[具体反例](KawaQin/Disconnected.lean)。[逐分支常迹代表](KawaQin/ComponentTrace.lean)允许对任意实闭 (1,1) 形式求出同调代表。[命题 6.4](KawaQin/CalabiYau.lean)的证明不依赖 Khovanskii–Teissier 不等式或未证的 Hodge–Riemann 引理。
+
+[长期体积增长](KawaQin/CanonicalGrowth.lean)与[数值维数的判据](KawaQin/NumericalDimension.lean)给出第 6 节的混合交数计算。[光滑收敛判据](KawaQin/FlowCompactness.lean)和[时间重标度](KawaQin/TimeSlab.lean)把第 5 节的一项主要缺口明确为[正阶内部估计](KawaQin/Midpoint.lean)。两者的适用范围见[数学核对记录](../docs/NewResults.md)。

@@ -1,30 +1,32 @@
 Roots #[LeanWorkspace.KAWA, KAWANegative, KawaQin]
-Selected modules 207
-LeanWorkspace.KAWA modules 179
+Selected modules 221
+LeanWorkspace.KAWA modules 185
 KAWANegative modules 1
-KawaQin modules 27
+KawaQin modules 35
 DifferentialGeometry modules 0
-Replayed 10/207 through LeanWorkspace.KAWA.ParameterIntegral
-Replayed 20/207 through LeanWorkspace.KAWA.VolumeRicci
-Replayed 30/207 through LeanWorkspace.KAWA.FlowEquation
-Replayed 40/207 through LeanWorkspace.KAWA.SpeedBarrier
-Replayed 50/207 through LeanWorkspace.KAWA.ChernSymmetry
-Replayed 60/207 through LeanWorkspace.KAWA.FlowJets
-Replayed 70/207 through LeanWorkspace.KAWA.MetricOrder
-Replayed 80/207 through LeanWorkspace.KAWA.SingularPotential
-Replayed 90/207 through LeanWorkspace.KAWA.BackgroundCurvature
-Replayed 100/207 through LeanWorkspace.KAWA.ScalarBlowup
-Replayed 110/207 through LeanWorkspace.KAWA.FiberJacobian
-Replayed 120/207 through LeanWorkspace.KAWA.VolumeFrame
-Replayed 130/207 through LeanWorkspace.KAWA.GromovHausdorff
-Replayed 140/207 through LeanWorkspace.KAWA.Maclaurin
-Replayed 150/207 through LeanWorkspace.KAWA.NormalizedSpeed
-Replayed 160/207 through LeanWorkspace.KAWA.PolynomialIntegral
-Replayed 170/207 through LeanWorkspace.KAWA.TraceDivergence
-Replayed 180/207 through KAWANegative
-Replayed 190/207 through KawaQin.VolumeNormalization
-Replayed 200/207 through KawaQin.Mixed
-Replayed 207/207 through KawaQin
-2872 safe declarations including 2077 theorems.
+Replayed 10/221 through LeanWorkspace.KAWA.ParameterIntegral
+Replayed 20/221 through LeanWorkspace.KAWA.VolumeRicci
+Replayed 30/221 through LeanWorkspace.KAWA.FlowEquation
+Replayed 40/221 through LeanWorkspace.KAWA.SpeedBarrier
+Replayed 50/221 through LeanWorkspace.KAWA.ChernSymmetry
+Replayed 60/221 through LeanWorkspace.KAWA.FlowJets
+Replayed 70/221 through LeanWorkspace.KAWA.MetricOrder
+Replayed 80/221 through LeanWorkspace.KAWA.SingularPotential
+Replayed 90/221 through LeanWorkspace.KAWA.BackgroundCurvature
+Replayed 100/221 through LeanWorkspace.KAWA.ScalarBlowup
+Replayed 110/221 through LeanWorkspace.KAWA.FiberJacobian
+Replayed 120/221 through LeanWorkspace.KAWA.KahlerDual
+Replayed 130/221 through LeanWorkspace.KAWA.GHClose
+Replayed 140/221 through LeanWorkspace.KAWA.Lemma518
+Replayed 150/221 through LeanWorkspace.KAWA.NormalizedConvergence
+Replayed 160/221 through LeanWorkspace.KAWA.NormalizedRegular
+Replayed 170/221 through LeanWorkspace.KAWA.ShiftJets
+Replayed 180/221 through LeanWorkspace.KAWA.VerticalBlock
+Replayed 190/221 through KawaQin.VolumeRatio
+Replayed 200/221 through KawaQin.ComponentTrace
+Replayed 210/221 through KawaQin.CanonicalGrowth
+Replayed 220/221 through KawaQin.NumericalDimension
+Replayed 221/221 through KawaQin
+3060 safe declarations including 2203 theorems.
 Excluded by Lean replay semantics: unsafe 0, partial 0.
-Checked 2872 roots, 84053 transitive constants, axioms [Quot.sound, Classical.choice, propext]
+Checked 3060 roots, 84435 transitive constants, axioms [Quot.sound, Classical.choice, propext]

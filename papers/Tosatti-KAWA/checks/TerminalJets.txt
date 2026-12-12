@@ -1,0 +1,59 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter Metric
+open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+  {s : Set E}
+
+example (l : Filter ℝ) [l.NeBot] (hs : IsOpen s) (φ : ℝ → E → F) (f : E → F)
+    (hf : ∀ t, ∀ x ∈ s, ContDiffAt ℝ ∞ (φ t) x)
+    (hp : ∀ x ∈ s, Tendsto (fun t ↦ φ t x) l (𝓝 (f x)))
+    (hb : ∀ (m : ℕ) (K : Set E), IsCompact K → K ⊆ s →
+      ∃ C : ℝ, ∀ᶠ t in l, ∀ x ∈ K, ‖iteratedFDeriv ℝ m (φ t) x‖ ≤ C) :
+    ContDiffOn ℝ ∞ f s ∧
+      ∀ (m : ℕ) (K : Set E), IsCompact K → K ⊆ s →
+        TendstoUniformlyOn (fun t ↦ iteratedFDeriv ℝ m (φ t)) (iteratedFDeriv ℝ m f) l K :=
+  smooth_limit_of_pointwise_local_bounds l hs φ f hf hp hb
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+local notation "V" => (Fin n → ℂ)
+local notation "FunR" => C^∞⟮𝓘(ℝ, V), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (l : Filter ℝ) [l.NeBot] (φ : ℝ → FunR) (f : X → ℝ)
+    (hp : ∀ x, Tendsto (fun t ↦ φ t x) l (𝓝 (f x)))
+    (hb : ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+      ∃ C : ℝ, ∀ᶠ t in l, ∀ z ∈ K, ‖iteratedFDeriv ℝ m (φ t ∘ e.val.symm) z‖ ≤ C) :
+    ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, ℝ) ∞ f ∧
+      ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+        TendstoUniformlyOn (fun t ↦ iteratedFDeriv ℝ m (φ t ∘ e.val.symm))
+          (iteratedFDeriv ℝ m (f ∘ e.val.symm)) l K :=
+  smooth_potential_of_pointwise l φ f hp hb
+
+variable [T2Space X] [CompactSpace X] {w₀ : ↥(closedForms n X)}
+
+example (h₀ : IsKahler w₀) (hpos : 0 < flowTime w₀)
+    (hgap : flowTime w₀ < classTime n X w₀ (firstChernClass w₀ h₀)) :
+    let T := (flowTime w₀).toReal
+    ∃ (S : ℝ) (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (A : ℝ),
+      T < S ∧ (∀ t ∈ Icc 0 S, IsKahler (w₀ + t • χ)) ∧ ricciVolume Ω = -χ ∧ 0 < A ∧
+      ∀ (w : ℝ → ↥(closedForms n X)) (hw : IsKahlerRicciFlow w₀ w T),
+        let φ := flowPotential hw.1 hw.2.2.choose Ω
+        (∀ (e : Chart n X) (m : ℕ), 0 < m → ∀ K : Set V, IsCompact K → K ⊆ e.val.target →
+          ∃ C : ℝ, ∀ᶠ t in 𝓝[<] T, ∀ z ∈ K, ‖iteratedFDeriv ℝ m (φ t ∘ e.val.symm) z‖ ≤ C) →
+        ∃! f : FunR, TendstoUniformly (fun s ↦ ⇑(φ s)) (⇑f) (𝓝[<] T) ∧
+          (∀ t ∈ Ico 0 T, ∀ x : X, |f x - φ t x| ≤ A * (T - t)) ∧
+          ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+            TendstoUniformlyOn (fun t ↦ iteratedFDeriv ℝ m (φ t ∘ e.val.symm))
+              (iteratedFDeriv ℝ m (f ∘ e.val.symm)) (𝓝[<] T) K :=
+  initial_terminal_potential_smooth h₀ hpos hgap
+
+assert_no_sorry KAWA.smooth_limit_of_pointwise_local_bounds
+#print axioms KAWA.smooth_limit_of_pointwise_local_bounds
+assert_no_sorry KAWA.smooth_potential_of_pointwise
+#print axioms KAWA.smooth_potential_of_pointwise
+assert_no_sorry KAWA.initial_terminal_potential_smooth
+#print axioms KAWA.initial_terminal_potential_smooth

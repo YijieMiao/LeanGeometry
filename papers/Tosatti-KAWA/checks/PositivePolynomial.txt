@@ -1,0 +1,18 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA.VolumeGrowth Filter
+open scoped Topology
+
+example (p : Polynomial ℝ) (hp : p ≠ 0) (a : ℝ) :
+    Tendsto (fun t : ℝ ↦ p.eval t / (t+a)^p.natDegree) atTop (𝓝 p.leadingCoeff) :=
+  ratio_tendsto_leading p hp a
+
+example (p : Polynomial ℝ) (hp : ∀ t : ℝ, 0 ≤ t → 0 < p.eval t) :
+    0 < p.leadingCoeff ∧ ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t →
+      C⁻¹ * (t+1)^p.natDegree ≤ p.eval t ∧ p.eval t ≤ C * (t+1)^p.natDegree :=
+  positive_polynomial_bounds p hp
+
+assert_no_sorry KAWA.VolumeGrowth.ratio_tendsto_leading
+assert_no_sorry KAWA.VolumeGrowth.positive_polynomial_bounds
+#print axioms KAWA.VolumeGrowth.ratio_tendsto_leading
+#print axioms KAWA.VolumeGrowth.positive_polynomial_bounds

@@ -1,0 +1,39 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA Filter
+open scoped Topology Manifold ContDiff
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ a b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+
+example (h₀ : IsKahler w₀) (ha : classOf n X a = classOf n X b) (S : Finset (Fin n)) :
+    mixedPowerIntegral h₀ a S = mixedPowerIntegral h₀ b S :=
+  mixedPowerIntegral_eq_of_class_eq h₀ ha S
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤)
+    (hn : 2 ≤ n) (h₀ : IsKahler w₀) (ha : classOf n X a = -firstChernClass w₀ h₀)
+    {C : ℝ} (hC : ∀ (s : ℝ) (hs : 0 ≤ s), kahlerMetricVolume
+      (hw.kahler_at_time hs ENNReal.ofReal_lt_top) ≤ C) :
+    (∃ S : Finset (Fin n), S.card = 2 ∧ mixedPowerIntegral h₀ a S = 0) ∧
+      firstChernClass w₀ h₀ = 0 :=
+  hw.canonical_second_mixed_zero hn h₀ ha hC
+
+example [Nonempty X] (hw : IsKahlerRicciFlowOn w₀ w ⊤)
+    (h₀ : IsKahler w₀) (ha : classOf n X a = -((2 * Real.pi) • firstChernClass w₀ h₀)) :
+    ∃ S : Finset (Fin n), 0 < mixedPowerIntegral h₀ a S ∧
+      (∀ T : Finset (Fin n), S.card < T.card → mixedPowerIntegral h₀ a T = 0) ∧
+      Tendsto (fun t : ℝ ↦ topPowerIntegral h₀ (w t) / t ^ S.card) atTop
+        (𝓝 ((n.choose S.card : ℝ) * mixedPowerIntegral h₀ a S)) ∧
+      ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t →
+        C⁻¹ * (t + 1)^S.card ≤ topPowerIntegral h₀ (w t) ∧
+        topPowerIntegral h₀ (w t) ≤ C * (t + 1)^S.card :=
+  hw.topPower_growth h₀ ha
+
+assert_no_sorry KAWA.coeff_topPower_polynomial
+assert_no_sorry KAWA.mixedPowerIntegral_eq_of_class_eq
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.canonical_second_mixed_zero
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.topPower_growth
+#print axioms KAWA.coeff_topPower_polynomial
+#print axioms KAWA.mixedPowerIntegral_eq_of_class_eq
+#print axioms KAWA.IsKahlerRicciFlowOn.canonical_second_mixed_zero
+#print axioms KAWA.IsKahlerRicciFlowOn.topPower_growth

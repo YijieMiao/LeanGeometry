@@ -1,0 +1,46 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open Filter KAWA Set
+open scoped Manifold ContDiff Topology
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ χ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+local notation "V" => (Fin n → ℂ)
+local notation "FunR" => C^∞⟮𝓘(ℝ, V), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (h₀ : IsKahler w₀) (hpos : 0 < flowTime w₀)
+    (hgap : flowTime w₀ < classTime n X w₀ (firstChernClass w₀ h₀))
+    (hw : IsKahlerRicciFlow w₀ w (flowTime w₀).toReal)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) (f : FunR)
+    (hl : ∀ (e : Chart n X) z, z ∈ e.val.target →
+      Tendsto (fun t ↦ iteratedFDeriv ℝ 2
+        (flowPotential hw.1 hw.2.2.choose Ω t ∘ e.val.symm) z)
+        (𝓝[<] (flowTime w₀).toReal) (𝓝 (iteratedFDeriv ℝ 2 (f ∘ e.val.symm) z))) :
+    IsKahler (w₀ + (flowTime w₀).toReal • χ + ddC n X f) :=
+  initial_terminal_form_isKahler h₀ hpos hgap hw Ω hχ f hl
+
+example (h₀ : IsKahler w₀) (hpos : 0 < flowTime w₀)
+    (hgap : flowTime w₀ < classTime n X w₀ (firstChernClass w₀ h₀)) :
+    let T := (flowTime w₀).toReal
+    ∃ (S : ℝ) (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (A : ℝ),
+      T < S ∧ (∀ t ∈ Icc 0 S, IsKahler (w₀ + t • χ)) ∧ ricciVolume Ω = -χ ∧ 0 < A ∧
+      ∀ (w : ℝ → ↥(closedForms n X)) (hw : IsKahlerRicciFlow w₀ w T),
+        let φ := flowPotential hw.1 hw.2.2.choose Ω
+        (∀ (e : Chart n X) (m : ℕ), 0 < m → ∀ K : Set V, IsCompact K → K ⊆ e.val.target →
+          ∃ C : ℝ, ∀ᶠ t in 𝓝[<] T, ∀ z ∈ K, ‖iteratedFDeriv ℝ m (φ t ∘ e.val.symm) z‖ ≤ C) →
+        ∃! f : FunR, IsKahler (w₀ + T • χ + ddC n X f) ∧
+          TendstoUniformly (fun s ↦ ⇑(φ s)) (⇑f) (𝓝[<] T) ∧
+          (∀ t ∈ Ico 0 T, ∀ x : X, |f x - φ t x| ≤ A * (T - t)) ∧
+          (∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+            TendstoUniformlyOn (fun t ↦ iteratedFDeriv ℝ m (φ t ∘ e.val.symm))
+              (iteratedFDeriv ℝ m (f ∘ e.val.symm)) (𝓝[<] T) K) ∧
+          (∀ (e : Chart n X) z, z ∈ e.val.target →
+            Tendsto (fun t ↦ (w t).val e z) (𝓝[<] T) (𝓝 ((w₀ + T • χ + ddC n X f).val e z))) :=
+  initial_terminal_solution_of_bounds h₀ hpos hgap
+
+assert_no_sorry KAWA.terminal_form_limit
+assert_no_sorry KAWA.initial_terminal_form_isKahler
+assert_no_sorry KAWA.initial_terminal_solution_of_bounds
+#print axioms KAWA.terminal_form_limit
+#print axioms KAWA.initial_terminal_form_isKahler
+#print axioms KAWA.initial_terminal_solution_of_bounds

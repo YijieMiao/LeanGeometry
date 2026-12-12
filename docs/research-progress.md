@@ -113,3 +113,5 @@ Huang 已确认冻结以下三条完整 Lean 声明，包括隐式参数和类�
 [逐项清单](../papers/Tosatti-KAWA/docs/Checklist.md)覆盖 52 项编号证明性命题，15 项原结论已证，1 项有反例和完整订正，17 项部分完成，19 项尚未完成。引理 2.1 的[存在性、唯一性和连通性条件](../papers/Tosatti-KAWA/QinBridge/KawaQin/Potential.lean)以及[命题 6.4 的两个方向](../papers/Tosatti-KAWA/QinBridge/KawaQin/CalabiYau.lean)均有公开调用测试。单常数唯一性的连通性差异按反例及订正计一次。
 
 [验证报告](../papers/Tosatti-KAWA/docs/Verification.md)列出构建、独立调用和传递公理核查。一般短时存在、独立于终时的局部高阶估计以及流的延拓仍是定理 3.1 的主要缺口。另见[勘误审阅](../papers/Tosatti-KAWA/docs/Errata.md)。
+
+[后续证明](../papers/Tosatti-KAWA/docs/NewResults.md)在不假设丰沛性的前提下，证明了体积增长次数等于典范类的数值维数。猜想 6.3 仍缺与 Kodaira 维数的等式。定理 3.1 在正阶导数界下得到终时正定性，定理 5.2 的收敛部分已归约到正阶中点估计。[扩展库核查](../papers/Tosatti-KAWA/scripts/ExternalReplay/)分开记录了分段内核重放和源码重新编译。

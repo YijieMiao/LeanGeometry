@@ -1,0 +1,31 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
+
+example {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+    {s : Set E} (u : Ultrafilter ℝ) (hs : IsOpen s) (f : ℝ → E → F)
+    (hf : ∀ t, ∀ x ∈ s, ContDiffAt ℝ ∞ (f t) x)
+    (hb : ∀ (m : ℕ) (K : Set E), IsCompact K → K ⊆ s →
+      ∃ C : ℝ, ∀ᶠ t in (u : Filter ℝ), ∀ x ∈ K, ‖iteratedFDeriv ℝ m (f t) x‖ ≤ C) :
+    ∃ g : E → F, ContDiffOn ℝ ∞ g s ∧
+      ∀ (m : ℕ) (K : Set E), IsCompact K → K ⊆ s →
+        TendstoUniformlyOn (fun t ↦ iteratedFDeriv ℝ m (f t)) (iteratedFDeriv ℝ m g) u K :=
+  smooth_limit_of_local_bounds u hs f hf hb
+
+example {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+    (u : Ultrafilter ℝ) (w : ℝ → ↥(closedForms n X))
+    (hb : ∀ (e : Chart n X) (m : ℕ) (K : Set (Fin n → ℂ)), IsCompact K → K ⊆ e.val.target →
+      ∃ C : ℝ, ∀ᶠ t in (u : Filter ℝ), ∀ x ∈ K, ‖iteratedFDeriv ℝ m ((w t).val e) x‖ ≤ C) :
+    ∃ b : ↥(closedForms n X), ∀ (e : Chart n X) (m : ℕ) (K : Set (Fin n → ℂ)),
+      IsCompact K → K ⊆ e.val.target →
+        TendstoUniformlyOn (fun t ↦ iteratedFDeriv ℝ m ((w t).val e))
+          (iteratedFDeriv ℝ m (b.val e)) u K :=
+  closedForms_limit_of_local_bounds u w hb
+
+assert_no_sorry KAWA.smooth_limit_of_local_bounds
+#print axioms KAWA.smooth_limit_of_local_bounds
+assert_no_sorry KAWA.closedForms_limit_of_local_bounds
+#print axioms KAWA.closedForms_limit_of_local_bounds

@@ -21,6 +21,7 @@ public import LeanWorkspace.KAWA.ChartJacobian
 public import LeanWorkspace.KAWA.ChartMaximum
 public import LeanWorkspace.KAWA.ChernCurvature
 public import LeanWorkspace.KAWA.ChernSymmetry
+public import LeanWorkspace.KAWA.ClosedFormCompactness
 public import LeanWorkspace.KAWA.ClosedForms
 public import LeanWorkspace.KAWA.ComponentPotential
 public import LeanWorkspace.KAWA.ConeTime
@@ -65,6 +66,7 @@ public import LeanWorkspace.KAWA.InitialJets
 public import LeanWorkspace.KAWA.IntervalPotential
 public import LeanWorkspace.KAWA.Irreducible
 public import LeanWorkspace.KAWA.JacobiDet
+public import LeanWorkspace.KAWA.JetCompactness
 public import LeanWorkspace.KAWA.KahlerClass
 public import LeanWorkspace.KAWA.KahlerCoordinates
 public import LeanWorkspace.KAWA.KahlerDual
@@ -119,6 +121,7 @@ public import LeanWorkspace.KAWA.Pluriharmonic
 public import LeanWorkspace.KAWA.PolynomialIntegral
 public import LeanWorkspace.KAWA.PositiveForms
 public import LeanWorkspace.KAWA.PositiveOpen
+public import LeanWorkspace.KAWA.PositivePolynomial
 public import LeanWorkspace.KAWA.PotentialBound
 public import LeanWorkspace.KAWA.PotentialComparison
 public import LeanWorkspace.KAWA.PrimitiveForms
@@ -135,6 +138,7 @@ public import LeanWorkspace.KAWA.ScalarApplication
 public import LeanWorkspace.KAWA.ScalarBlowup
 public import LeanWorkspace.KAWA.ScalarEvolution
 public import LeanWorkspace.KAWA.ScalarLogFlow
+public import LeanWorkspace.KAWA.ShiftJets
 public import LeanWorkspace.KAWA.SingularApplication
 public import LeanWorkspace.KAWA.SingularComparison
 public import LeanWorkspace.KAWA.SingularMaximum
@@ -150,6 +154,8 @@ public import LeanWorkspace.KAWA.SpectralEstimate
 public import LeanWorkspace.KAWA.SpeedBarrier
 public import LeanWorkspace.KAWA.SpeedVolume
 public import LeanWorkspace.KAWA.Symmetric
+public import LeanWorkspace.KAWA.TerminalJets
+public import LeanWorkspace.KAWA.TerminalMetric
 public import LeanWorkspace.KAWA.TerminalPotential
 public import LeanWorkspace.KAWA.TimePrimitive
 public import LeanWorkspace.KAWA.TorusWinding

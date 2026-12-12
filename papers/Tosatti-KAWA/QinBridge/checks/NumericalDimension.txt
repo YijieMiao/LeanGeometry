@@ -1,0 +1,73 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA
+open scoped Manifold ContDiff
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w v a : ↥(closedForms n X)} {c : H11 n X}
+
+example (hw : IsKahler w) (ha : classOf n X a = c) (S : Finset (Fin n))
+    (hp : mixedPowerIntegral hw a S ≠ 0)
+    (hz : ∀ T : Finset (Fin n), S.card < T.card → mixedPowerIntegral hw a T = 0) :
+    nefNumericalDimension hw c = S.card :=
+  nefNumericalDimension_eq hw ha S hp hz
+
+example (hw : IsKahler w) (a : ↥(closedForms n X)) :
+    mixedPowerIntegral hw a Finset.univ = topPowerIntegral hw a :=
+  mixedPowerIntegral_univ hw a
+
+variable [Nonempty X] {f g : ℝ → ↥(closedForms n X)}
+
+example (hw : IsKahler w) (hv : IsKahler v) (hc : IsNef n X c) :
+    nefNumericalDimension hw c = nefNumericalDimension hv c :=
+  nefNumericalDimension_independent hw hv hc
+
+example (hw : IsKahler w) (hc : IsNef n X c) :
+    nefNumericalDimension hw c = 0 ↔ c = 0 :=
+  nefNumericalDimension_zero_iff hw hc
+
+example (hw : IsKahler w) (hc : IsNef n X c) :
+    nefNumericalDimension hw c = n ↔ IsNefAndBig hw c :=
+  nefNumericalDimension_full_iff hw hc
+
+example (hf : IsKahlerRicciFlowOn w f ⊤) (hw : IsKahler w) (k : ℕ) :
+    (∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t →
+      C⁻¹ * (t+1)^k ≤ topPowerIntegral hw (f t) ∧
+      topPowerIntegral hw (f t) ≤ C * (t+1)^k) ↔
+    k = nefNumericalDimension hw (-firstChernClass w hw) :=
+  hf.volume_growth_iff_numericalDimension hw k
+
+example (hf : IsKahlerRicciFlowOn w f ⊤) (hw : IsKahler w) (k : ℕ) :
+    (∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 1 ≤ t →
+      C⁻¹ * t^k ≤ topPowerIntegral hw (f t) ∧ topPowerIntegral hw (f t) ≤ C * t^k) ↔
+    k = nefNumericalDimension hw (-firstChernClass w hw) :=
+  hf.large_time_growth_iff_numericalDimension hw k
+
+example (hf : IsKahlerRicciFlowOn w f ⊤) (hg : IsKahlerRicciFlowOn v g ⊤)
+    (hw : IsKahler w) (hv : IsKahler v) (k : ℕ) :
+    (∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 1 ≤ t →
+      C⁻¹ * t^k ≤ topPowerIntegral hw (f t) ∧ topPowerIntegral hw (f t) ≤ C * t^k) ↔
+    (∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 1 ≤ t →
+      C⁻¹ * t^k ≤ topPowerIntegral hv (g t) ∧ topPowerIntegral hv (g t) ≤ C * t^k) :=
+  hf.same_volume_exponents hg hw hv k
+
+assert_no_sorry KAWA.nefNumericalDimension
+assert_no_sorry KAWA.nefNumericalDimension_eq
+assert_no_sorry KAWA.mixedPowerIntegral_univ
+assert_no_sorry KAWA.nef_ray_growth
+assert_no_sorry KAWA.nefNumericalDimension_independent
+assert_no_sorry KAWA.nefNumericalDimension_zero_iff
+assert_no_sorry KAWA.nefNumericalDimension_full_iff
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.volume_growth_iff_numericalDimension
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.large_time_growth_iff_numericalDimension
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.same_volume_exponents
+#print axioms KAWA.nefNumericalDimension
+#print axioms KAWA.nefNumericalDimension_eq
+#print axioms KAWA.mixedPowerIntegral_univ
+#print axioms KAWA.nef_ray_growth
+#print axioms KAWA.nefNumericalDimension_independent
+#print axioms KAWA.nefNumericalDimension_zero_iff
+#print axioms KAWA.nefNumericalDimension_full_iff
+#print axioms KAWA.IsKahlerRicciFlowOn.volume_growth_iff_numericalDimension
+#print axioms KAWA.IsKahlerRicciFlowOn.large_time_growth_iff_numericalDimension
+#print axioms KAWA.IsKahlerRicciFlowOn.same_volume_exponents

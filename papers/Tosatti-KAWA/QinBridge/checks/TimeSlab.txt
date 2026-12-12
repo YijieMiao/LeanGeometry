@@ -1,0 +1,97 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped ContDiff Manifold Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {s σ : ℝ}
+
+example : timeSlab w s σ = (1+s)⁻¹ • w (s+(1+s)*σ) := rfl
+
+example (hs : 0 ≤ s) (hσ : 0 ≤ σ) :
+    timeSlab w s σ = (1+σ) • normalizeFlow w (Real.log ((1+s)*(1+σ))) :=
+  timeSlab_eq_normalizeFlow w hs hσ
+
+example {t : ℝ} (ht : Real.log (3/2) ≤ t) :
+    ∃ s : ℝ, 0 ≤ s ∧ normalizeFlow w t = (2/3 : ℝ) • timeSlab w s (1/2) :=
+  normalizeFlow_eq_timeSlab_midpoint w ht
+
+variable [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (hs : 0 ≤ s) :
+    IsKahlerRicciFlow ((1+s)⁻¹ • w s) (timeSlab w s) 1 :=
+  hw.timeSlab_isFlow hs
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X) :
+    ∃ C : ℝ, 0 < C ∧ ∀ w, IsKahlerRicciFlowOn w₀ w ⊤ →
+      ∀ s : ℝ, 0 ≤ s → ∀ σ ∈ Ico (0 : ℝ) 1, ∀ (e : Chart n X) z, z ∈ e.val.target →
+        ∀ v : Fin n → ℂ,
+        C⁻¹ * w₀.val e z ![v,Complex.I • v] ≤ (timeSlab w s σ).val e z ![v,Complex.I • v] ∧
+        (timeSlab w s σ).val e z ![v,Complex.I • v] ≤ C * w₀.val e z ![v,Complex.I • v] :=
+  negative_timeSlab_comparison h₀ hneg
+
+example (hb : IsKahler b) (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target)
+    {C : ℝ} (hC : 0 < C)
+    (hu : ∀ v : Fin n → ℂ, b.val e z ![v,Complex.I • v] ≤ C * w₀.val e z ![v,Complex.I • v]) :
+    ‖b.val e z‖ ≤ C * ‖w₀.val e z‖ :=
+  chartNorm_le_of_metric_upper hb e hz hC hu
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (e : Chart n X) (K : Set (Fin n → ℂ)) (hK : IsCompact K) (hs : K ⊆ e.val.target) :
+    ∃ C : ℝ, ∀ w, IsKahlerRicciFlowOn w₀ w ⊤ → ∀ t : ℝ, 0 ≤ t →
+      ∀ z ∈ K, ‖iteratedFDeriv ℝ 0 ((normalizeFlow w t).val e) z‖ ≤ C :=
+  negative_normalized_chart_zero_bound h₀ hneg e K hK hs
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (e : Chart n X) (m : ℕ) (K : Set (Fin n → ℂ)) (hK : IsCompact K) (hs : K ⊆ e.val.target)
+    (hmid : 0 < m → ∀ D : ℝ, 0 < D → ∃ A : ℝ,
+      ∀ (a : ↥(closedForms n X)) (v : ℝ → ↥(closedForms n X)), IsKahlerRicciFlow a v 1 →
+        (∀ σ ∈ Ico (0 : ℝ) 1, ∀ (f : Chart n X) y, y ∈ f.val.target → ∀ u : Fin n → ℂ,
+          D⁻¹ * w₀.val f y ![u,Complex.I • u] ≤ (v σ).val f y ![u,Complex.I • u] ∧
+          (v σ).val f y ![u,Complex.I • u] ≤ D * w₀.val f y ![u,Complex.I • u]) →
+        ∀ z ∈ K, ‖iteratedFDeriv ℝ m ((v (1/2)).val e) z‖ ≤ A) :
+    ∃ C : ℝ, ∀ w, IsKahlerRicciFlowOn w₀ w ⊤ → ∀ t : ℝ, Real.log (3/2) ≤ t →
+      ∀ z ∈ K, ‖iteratedFDeriv ℝ m ((normalizeFlow w t).val e) z‖ ≤ C :=
+  negative_normalized_chart_bound_of_midpoint h₀ hneg e m K hK hs hmid
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (hw : IsKahlerRicciFlowOn w₀ w ⊤)
+    (hmid : ∀ (e : Chart n X) (m : ℕ) (K : Set (Fin n → ℂ)),
+      IsCompact K → K ⊆ e.val.target → 0 < m → ∀ D : ℝ, 0 < D → ∃ A : ℝ,
+      ∀ (a : ↥(closedForms n X)) (v : ℝ → ↥(closedForms n X)), IsKahlerRicciFlow a v 1 →
+        (∀ σ ∈ Ico (0 : ℝ) 1, ∀ (f : Chart n X) y, y ∈ f.val.target → ∀ u : Fin n → ℂ,
+          D⁻¹ * w₀.val f y ![u,Complex.I • u] ≤ (v σ).val f y ![u,Complex.I • u] ∧
+          (v σ).val f y ![u,Complex.I • u] ≤ D * w₀.val f y ![u,Complex.I • u]) →
+        ∀ z ∈ K, ‖iteratedFDeriv ℝ m ((v (1/2)).val e) z‖ ≤ A) :
+    ∀ (e : Chart n X) (m : ℕ) (K : Set (Fin n → ℂ)), IsCompact K → K ⊆ e.val.target →
+      ∃ C : ℝ, ∀ᶠ t in atTop, ∀ z ∈ K,
+        ‖iteratedFDeriv ℝ m ((normalizeFlow w t).val e) z‖ ≤ C :=
+  negative_normalized_jet_bounds_of_midpoint h₀ hneg hw hmid
+
+assert_no_sorry KAWA.timeSlab
+#print axioms KAWA.timeSlab
+
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.timeSlab_isFlow
+#print axioms KAWA.IsKahlerRicciFlowOn.timeSlab_isFlow
+
+assert_no_sorry KAWA.timeSlab_eq_normalizeFlow
+#print axioms KAWA.timeSlab_eq_normalizeFlow
+
+assert_no_sorry KAWA.normalizeFlow_eq_timeSlab_midpoint
+#print axioms KAWA.normalizeFlow_eq_timeSlab_midpoint
+
+assert_no_sorry KAWA.negative_timeSlab_comparison
+#print axioms KAWA.negative_timeSlab_comparison
+
+assert_no_sorry KAWA.chartNorm_le_of_metric_upper
+#print axioms KAWA.chartNorm_le_of_metric_upper
+
+assert_no_sorry KAWA.negative_normalized_chart_zero_bound
+#print axioms KAWA.negative_normalized_chart_zero_bound
+
+assert_no_sorry KAWA.negative_normalized_chart_bound_of_midpoint
+#print axioms KAWA.negative_normalized_chart_bound_of_midpoint
+
+assert_no_sorry KAWA.negative_normalized_jet_bounds_of_midpoint
+#print axioms KAWA.negative_normalized_jet_bounds_of_midpoint
