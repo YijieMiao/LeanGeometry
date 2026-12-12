@@ -1,0 +1,44 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff
+
+attribute [local instance] realEuclideanModel_manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w b a : ↥(closedForms n X)}
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (hw : IsKahler w) (hb : IsKahler b) :
+    (∫ _ : X, (1 : ℝ) ∂(positiveVolumeMeasure hw (kahlerVolume b hb))) = topPowerIntegral hw b :=
+  integral_kahlerVolume_one hw hb
+
+example (hw : IsKahler w) (hb : IsKahler b) :
+    topPowerIntegral hw b = (n.factorial : ℝ) * ∫ _ : X, (1 : ℝ)
+      ∂(riemannianVolumeMeasure (realEuclideanModel n) X (realMetric hb)) :=
+  topPowerIntegral_eq_volume hw hb
+
+example (hw : IsKahler w) (hb : IsKahler b) (c : ↥(closedForms n X)) :
+    topPowerIntegral hw c = topPowerIntegral hb c :=
+  topPowerIntegral_independent hw hb c
+
+example (hw : IsKahler w) (ha : IsExactForm a) :
+    topPowerIntegral hw (b + a) = topPowerIntegral hw b := topPowerIntegral_add_exact hw b ha
+
+example (hw : IsKahler w) (h : classOf n X b = classOf n X a) :
+    topPowerIntegral hw b = topPowerIntegral hw a :=
+  topPowerIntegral_eq_of_class_eq hw h
+
+example (hw : IsKahler w) :
+    ∃ p : Polynomial ℝ, p.degree < ↑(n + 1) ∧
+      (∀ t : ℝ, p.eval t = topPowerIntegral hw (b + t • a)) ∧
+      ∀ (t : ℝ) (hp : IsKahler (b + t • a)), p.derivative.eval t =
+        (n.factorial : ℝ) * ∫ x, metricTrace hp a x
+          ∂(riemannianVolumeMeasure (realEuclideanModel n) X (realMetric hp)) :=
+  topPowerIntegral_variation hw b a
+
+assert_no_sorry KAWA.topPowerIntegral_add_exact
+#print axioms KAWA.topPowerIntegral_eq_of_class_eq

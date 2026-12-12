@@ -1,0 +1,31 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open scoped Manifold ContDiff
+
+example :
+    letI : ChartedSpace (Fin 0 → ℂ) (Fin 2) := ChartedSpace.ofDiscreteTopology
+    letI : IsManifold 𝓘(ℂ, Fin 0 → ℂ) ω (Fin 2) := IsManifold.of_discreteTopology _
+    IsKahler (0 : ↥(closedForms 0 (Fin 2))) ∧ IsExactForm (0 : ↥(closedForms 0 (Fin 2))) ∧
+    (∃ v : C^∞⟮𝓘(ℝ, Fin 0 → ℂ), Fin 2; ℝ⟯,
+      ddC 0 (Fin 2) v = 0 ∧ v 0 = 1 ∧ v 1 = 0) ∧
+    ¬ ∃ u : C^∞⟮𝓘(ℝ, Fin 0 → ℂ), Fin 2; ℝ⟯, ddC 0 (Fin 2) u = 0 ∧
+      ∀ v : C^∞⟮𝓘(ℝ, Fin 0 → ℂ), Fin 2; ℝ⟯, ddC 0 (Fin 2) v = 0 →
+        ∃ c : ℝ, ∀ x, v x = u x + c :=
+  ddbar_two_point_counterexample
+
+example {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+    [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X] [Nonempty X]
+    {w : ↥(closedForms n X)} (hw : IsKahler w) :
+    (∃ b : ↥(closedForms n (X ⊕ X)), IsKahler b) ∧
+    IsExactForm (0 : ↥(closedForms n (X ⊕ X))) ∧
+    ¬ ∃ u : C^∞⟮𝓘(ℝ, Fin n → ℂ), X ⊕ X; ℝ⟯, ddC n (X ⊕ X) u = 0 ∧
+      ∀ v : C^∞⟮𝓘(ℝ, Fin n → ℂ), X ⊕ X; ℝ⟯, ddC n (X ⊕ X) v = 0 →
+        ∃ c : ℝ, ∀ x, v x = u x + c :=
+  ddbar_disjoint_union_counterexample hw
+
+assert_no_sorry KAWA.ddbar_two_point_counterexample
+#print axioms KAWA.ddbar_two_point_counterexample
+assert_no_sorry KAWA.ddbar_disjoint_union_counterexample
+#print axioms KAWA.ddbar_disjoint_union_counterexample

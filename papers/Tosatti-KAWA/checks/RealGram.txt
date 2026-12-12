@@ -1,0 +1,36 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open Matrix KAWA
+open scoped Manifold ContDiff ComplexOrder
+
+variable {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
+  (b : Module.Basis ι ℝ (Fin n → ℂ)) (A : Matrix (Fin n) (Fin n) ℂ)
+
+example : (realGram b A).det = (realGram b 1).det * Complex.normSq A.det :=
+  realGram_det b A
+
+example (hA : A.PosDef) : (realGram b A).PosDef := realGram_posDef b hA
+
+example (hA : A.PosDef) :
+    Real.sqrt (realGram b A).det = Real.sqrt (realGram b 1).det * A.det.re :=
+  realGram_density b hA
+
+example {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+    [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+    {w : ↥(closedForms n X)} (hw : IsKahler w) (e : Chart n X) {z : Fin n → ℂ}
+    (hz : z ∈ e.val.target) :
+    fderiv ℝ (fun y ↦ Real.log (Real.sqrt (realGram b (metricMatrix w e y)).det)) z =
+    fderiv ℝ (fun y ↦ Real.log (metricMatrix w e y).det.re) z :=
+  realGram_log_fderiv b hw e hz
+
+assert_no_sorry KAWA.realGram
+#print axioms KAWA.realGram
+assert_no_sorry KAWA.realGram_det
+#print axioms KAWA.realGram_det
+assert_no_sorry KAWA.realGram_posDef
+#print axioms KAWA.realGram_posDef
+assert_no_sorry KAWA.realGram_density
+#print axioms KAWA.realGram_density
+assert_no_sorry KAWA.realGram_log_fderiv
+#print axioms KAWA.realGram_log_fderiv

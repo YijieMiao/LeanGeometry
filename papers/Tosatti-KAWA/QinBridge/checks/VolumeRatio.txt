@@ -1,0 +1,135 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff ENNReal
+
+attribute [local instance] realEuclideanModel_manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [CompactSpace X] [T2Space X]
+  {w b : ↥(closedForms n X)}
+local notation "J" => realEuclideanModel n
+local notation "V" => (Fin n → ℂ)
+
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (hw : IsKahler w) (hb : IsKahler b) (p x : X) (hx : x ∈ (chartAt V p).source) :
+    riemannianVolumeDensity (realMetric hw) (realMetric hb) x =
+      (metricMatrix b (achart V p) (chartAt V p x)).det.re /
+      (metricMatrix w (achart V p) (chartAt V p x)).det.re :=
+  realMetric_volumeDensity_of_mem hw hb p hx
+
+example (hw : IsKahler w) (hb : IsKahler b) (x : X) :
+    riemannianVolumeDensity (realMetric hw) (realMetric hb) x =
+      (metricMatrix b (achart V x) (chartAt V x x)).det.re /
+      (metricMatrix w (achart V x) (chartAt V x x)).det.re :=
+  realMetric_volumeDensity hw hb x
+
+example (hw : IsKahler w) (hb : IsKahler b) (x : X) :
+    riemannianVolumeDensity (realMetric hw) (realMetric hb) x =
+      Real.exp (volumeLogRatio (kahlerVolume b hb) (kahlerVolume w hw) x) :=
+  realMetric_volumeDensity_exp hw hb x
+
+example (hw : IsKahler w) (hb : IsKahler b) (e : Chart n X) (z : V) (hz : z ∈ e.val.target) :
+    riemannianVolumeDensity (realMetric hw) (realMetric hb) (e.val.symm z) =
+      (metricMatrix b e z).det.re / (metricMatrix w e z).det.re :=
+  realMetric_volumeDensity_chart hw hb e hz
+
+example (hw : IsKahler w) (hb : IsKahler b) :
+    riemannianVolumeMeasure (I := J) (M := X) (realMetric hb) =
+      (riemannianVolumeMeasure (I := J) (M := X) (realMetric hw)).withDensity
+        (fun x ↦ ENNReal.ofReal ((metricMatrix b (achart V x) (chartAt V x x)).det.re /
+          (metricMatrix w (achart V x) (chartAt V x x)).det.re)) :=
+  realMetric_volumeMeasure_eq_withDensity hw hb
+
+example (hw : IsKahler w) (hb : IsKahler b) (f : X → ℝ) :
+    (∫ x, f x ∂(riemannianVolumeMeasure (I := J) (M := X) (realMetric hb))) =
+      ∫ x, (metricMatrix b (achart V x) (chartAt V x x)).det.re /
+        (metricMatrix w (achart V x) (chartAt V x x)).det.re * f x
+          ∂(riemannianVolumeMeasure (I := J) (M := X) (realMetric hw)) :=
+  integral_realMetric_eq_integral_det_ratio hw hb f
+
+example (hw : IsKahler w) (hb : IsKahler b) (f : X → ℝ) :
+    (∫ x, f x ∂(riemannianVolumeMeasure (I := J) (M := X) (realMetric hb))) =
+      ∫ x, Real.exp (volumeLogRatio (kahlerVolume b hb) (kahlerVolume w hw) x) * f x
+        ∂(riemannianVolumeMeasure (I := J) (M := X) (realMetric hw)) :=
+  integral_realMetric_eq_integral_volumeRatio hw hb f
+
+example (Ω Θ : PositiveVolume n X) (e : Chart n X) (z : V) (hz : z ∈ e.val.target) :
+    Real.exp (volumeLogRatio Ω Θ (e.val.symm z)) = Ω.density e z / Θ.density e z :=
+  exp_volumeLogRatio_chart Ω Θ e hz
+
+example (hw : IsKahler w) (Ω : PositiveVolume n X) :
+    positiveVolumeMeasure hw Ω =
+      (riemannianVolumeMeasure (I := J) (M := X) (realMetric hw)).withDensity
+        (fun x ↦ ENNReal.ofReal ((n.factorial : ℝ) *
+          Real.exp (volumeLogRatio Ω (kahlerVolume w hw) x))) := rfl
+
+example (hw : IsKahler w) (hb : IsKahler b) (Ω : PositiveVolume n X) :
+    positiveVolumeMeasure hb Ω = positiveVolumeMeasure hw Ω :=
+  positiveVolumeMeasure_independent hw hb Ω
+
+example (hw : IsKahler w) :
+    positiveVolumeMeasure hw (kahlerVolume w hw) =
+      (n.factorial : ℝ≥0∞) • riemannianVolumeMeasure (I := J) (M := X) (realMetric hw) :=
+  positiveVolumeMeasure_kahlerVolume hw
+
+example (hw : IsKahler w) (Ω Θ : PositiveVolume n X) :
+    positiveVolumeMeasure hw Ω = (positiveVolumeMeasure hw Θ).withDensity
+      (fun x ↦ ENNReal.ofReal (Real.exp (volumeLogRatio Ω Θ x))) :=
+  positiveVolumeMeasure_eq_withDensity hw Ω Θ
+
+example (hw : IsKahler w) (Ω Θ : PositiveVolume n X) (f : X → ℝ) :
+    (∫ x, f x ∂(positiveVolumeMeasure hw Ω)) =
+      ∫ x, Real.exp (volumeLogRatio Ω Θ x) * f x ∂(positiveVolumeMeasure hw Θ) :=
+  integral_positiveVolumeMeasure_eq_integral_volumeRatio hw Ω Θ f
+
+example (hw : IsKahler w) (Ω : PositiveVolume n X) :
+    IsFiniteMeasure (positiveVolumeMeasure hw Ω) :=
+  positiveVolumeMeasure_isFiniteMeasure hw Ω
+
+example (hw : IsKahler w) (Ω : PositiveVolume n X) :
+    (positiveVolumeMeasure hw Ω).IsOpenPosMeasure :=
+  positiveVolumeMeasure_isOpenPosMeasure hw Ω
+
+example (hw : IsKahler w) (Ω : PositiveVolume n X) (f : X → ℝ) :
+    (∫ x, f x ∂(positiveVolumeMeasure hw Ω)) =
+      ∫ x, (n.factorial : ℝ) * Real.exp (volumeLogRatio Ω (kahlerVolume w hw) x) * f x
+        ∂(riemannianVolumeMeasure (I := J) (M := X) (realMetric hw)) :=
+  integral_positiveVolumeMeasure_eq_integral_realMetric hw Ω f
+
+assert_no_sorry KAWA.realMetric_volumeDensity_of_mem
+#print axioms KAWA.realMetric_volumeDensity_of_mem
+assert_no_sorry KAWA.realMetric_volumeDensity
+#print axioms KAWA.realMetric_volumeDensity
+assert_no_sorry KAWA.realMetric_volumeDensity_exp
+#print axioms KAWA.realMetric_volumeDensity_exp
+assert_no_sorry KAWA.realMetric_volumeDensity_chart
+#print axioms KAWA.realMetric_volumeDensity_chart
+assert_no_sorry KAWA.realMetric_volumeMeasure_eq_withDensity
+#print axioms KAWA.realMetric_volumeMeasure_eq_withDensity
+assert_no_sorry KAWA.integral_realMetric_eq_integral_det_ratio
+#print axioms KAWA.integral_realMetric_eq_integral_det_ratio
+assert_no_sorry KAWA.integral_realMetric_eq_integral_volumeRatio
+#print axioms KAWA.integral_realMetric_eq_integral_volumeRatio
+assert_no_sorry KAWA.exp_volumeLogRatio_chart
+#print axioms KAWA.exp_volumeLogRatio_chart
+assert_no_sorry KAWA.positiveVolumeMeasure
+#print axioms KAWA.positiveVolumeMeasure
+assert_no_sorry KAWA.positiveVolumeMeasure_independent
+#print axioms KAWA.positiveVolumeMeasure_independent
+assert_no_sorry KAWA.positiveVolumeMeasure_kahlerVolume
+#print axioms KAWA.positiveVolumeMeasure_kahlerVolume
+assert_no_sorry KAWA.positiveVolumeMeasure_eq_withDensity
+#print axioms KAWA.positiveVolumeMeasure_eq_withDensity
+assert_no_sorry KAWA.integral_positiveVolumeMeasure_eq_integral_volumeRatio
+#print axioms KAWA.integral_positiveVolumeMeasure_eq_integral_volumeRatio
+assert_no_sorry KAWA.positiveVolumeMeasure_isFiniteMeasure
+#print axioms KAWA.positiveVolumeMeasure_isFiniteMeasure
+assert_no_sorry KAWA.positiveVolumeMeasure_isOpenPosMeasure
+#print axioms KAWA.positiveVolumeMeasure_isOpenPosMeasure
+assert_no_sorry KAWA.integral_positiveVolumeMeasure_eq_integral_realMetric
+#print axioms KAWA.integral_positiveVolumeMeasure_eq_integral_realMetric

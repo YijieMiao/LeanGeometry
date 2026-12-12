@@ -135,6 +135,55 @@ LeanWorkspace.KAWA.BoundedPotential	KAWA.bounded_approx_of_lower	public	propext,
 LeanWorkspace.KAWA.BoundedPotential	KAWA.bounded_approx_of_semipositive_rep	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.BoundedPotential	_private.LeanWorkspace.KAWA.BoundedPotential.0.KAWA._aux_LeanWorkspace_KAWA_BoundedPotential___macroRules__private_LeanWorkspace_KAWA_BoundedPotential_0_KAWA_termFunR_1	private	[]
 LeanWorkspace.KAWA.BoundedPotential	_private.LeanWorkspace.KAWA.BoundedPotential.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.CalabiControl	KAWA.IsKahlerRicciFlow.hasDerivWithinAt_metricMatrix_calabi	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.calabiEnergy	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.calabiEnergy._proof_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.calabiEnergy._proof_2	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.calabiEnergy._proof_3	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.calabiEnergy_connection	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.calabiEnergy_le_trace	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.calabiEnergy_nonneg	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.calabi_connection_curvature	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.metricTrace_le_of_form_le	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.traceTensorSquare_calabi_le	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.trace_heat_calabi	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	KAWA.trace_heat_calabi_of_comparison	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	_private.LeanWorkspace.KAWA.CalabiControl.0.KAWA._aux_LeanWorkspace_KAWA_CalabiControl___macroRules__private_LeanWorkspace_KAWA_CalabiControl_0_KAWA_termMat_1	private	[]
+LeanWorkspace.KAWA.CalabiControl	_private.LeanWorkspace.KAWA.CalabiControl.0.KAWA._aux_LeanWorkspace_KAWA_CalabiControl___macroRules__private_LeanWorkspace_KAWA_CalabiControl_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.CalabiControl	_private.LeanWorkspace.KAWA.CalabiControl.0.KAWA._aux_LeanWorkspace_KAWA_CalabiControl___unexpand_Matrix_1	private	[]
+LeanWorkspace.KAWA.CalabiControl	_private.LeanWorkspace.KAWA.CalabiControl.0.KAWA.calabi_connection_curvature._abel_1_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiControl	_private.LeanWorkspace.KAWA.CalabiControl.0.KAWA.termMat	private	[]
+LeanWorkspace.KAWA.CalabiControl	_private.LeanWorkspace.KAWA.CalabiControl.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.CalabiControl	_private.LeanWorkspace.KAWA.CalabiControl.0.KAWA.trace_time_reference	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.SmoothMetricFamily.continuous_calabiFunction	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.SmoothMetricFamily.locallySmooth_calabiEnergy	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiEnergy_change	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiEnergy_smooth	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiFunction	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiFunction._proof_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiFunction._proof_2	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiFunction._proof_3	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiFunction._proof_4	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiFunction._proof_5	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiFunction_apply	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.calabiFunction_nonneg	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.chernSymbol_difference_change	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	KAWA.trace_heat_calabiFunction_on	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA._aux_LeanWorkspace_KAWA_CalabiInvariant___macroRules__private_LeanWorkspace_KAWA_CalabiInvariant_0_KAWA_termFunR_1	private	[]
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA._aux_LeanWorkspace_KAWA_CalabiInvariant___macroRules__private_LeanWorkspace_KAWA_CalabiInvariant_0_KAWA_termMat_1	private	[]
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA._aux_LeanWorkspace_KAWA_CalabiInvariant___macroRules__private_LeanWorkspace_KAWA_CalabiInvariant_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA._aux_LeanWorkspace_KAWA_CalabiInvariant___unexpand_Matrix_1	private	[]
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.calabiEnergy_gram	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.calabiGram	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.calabiGram.eq_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.calabiGram_change	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.calabi_contraction_smooth	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.calabi_preferred_eq	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.jac.eq_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.termMat	private	[]
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.CalabiInvariant	_private.LeanWorkspace.KAWA.CalabiInvariant.0.KAWA.trace_change_frame	private	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.CanonicalLine	KAWA.CanonicalLine	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.CanonicalLine	KAWA.canonicalCenterBasis	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.CanonicalLine	KAWA.canonicalCenterBasis._proof_1	public	propext, Classical.choice, Quot.sound
@@ -165,6 +214,12 @@ LeanWorkspace.KAWA.CanonicalLine	_private.LeanWorkspace.KAWA.CanonicalLine.0.KAW
 LeanWorkspace.KAWA.CanonicalLine	_private.LeanWorkspace.KAWA.CanonicalLine.0.KAWA.«_aux_LeanWorkspace_KAWA_CanonicalLine___macroRules__private_LeanWorkspace_KAWA_CanonicalLine_0_KAWA_termV(_)_1»	private	[]
 LeanWorkspace.KAWA.CanonicalLine	_private.LeanWorkspace.KAWA.CanonicalLine.0.KAWA.«termI(_)»	private	[]
 LeanWorkspace.KAWA.CanonicalLine	_private.LeanWorkspace.KAWA.CanonicalLine.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.Cartan	KAWA.chart_cartan_identity	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.Cartan	KAWA.extDeriv_contraction_closed	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.Cartan	_private.LeanWorkspace.KAWA.Cartan.0.KAWA._aux_LeanWorkspace_KAWA_Cartan___macroRules__private_LeanWorkspace_KAWA_Cartan_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.Cartan	_private.LeanWorkspace.KAWA.Cartan.0.KAWA.closed_two_form_identity	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.Cartan	_private.LeanWorkspace.KAWA.Cartan.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.Cartan	_private.LeanWorkspace.KAWA.Cartan.0.KAWA.two_swap	private	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ChartHessian	KAWA.chartHessian	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ChartHessian	KAWA.chartHessian._proof_1	public	propext
 LeanWorkspace.KAWA.ChartHessian	KAWA.chartHessian.eq_1	public	propext, Classical.choice, Quot.sound
@@ -245,6 +300,31 @@ LeanWorkspace.KAWA.ClosedForms	KAWA.closedForms._proof_6	public	propext, Classic
 LeanWorkspace.KAWA.ClosedForms	KAWA.closedForms._proof_7	public	propext
 LeanWorkspace.KAWA.ClosedForms	_private.LeanWorkspace.KAWA.ClosedForms.0.KAWA._aux_LeanWorkspace_KAWA_ClosedForms___macroRules__private_LeanWorkspace_KAWA_ClosedForms_0_KAWA_termV_1	private	[]
 LeanWorkspace.KAWA.ClosedForms	_private.LeanWorkspace.KAWA.ClosedForms.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.ComponentPotential	KAWA.exists_ddC_of_connected	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	KAWA.exists_kahler_exact_restriction	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ChartPotentialAt	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ChartPotentialAt._proof_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ChartPotentialAt._proof_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ChartPotentialAt._proof_3	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ChartPotentialAt.congr	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart._proof_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart._proof_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart.congr_simp	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart_apply	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart_eq	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart_inv	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart_overlap	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.ambientChart_target	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.chart_potential_of_restriction	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.global_of_chart_potentials	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.restrictedClosed	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.restrictedData	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.restrictedData.eq_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.restrictedData_eq	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.restrictedOne	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.«_aux_LeanWorkspace_KAWA_ComponentPotential___macroRules__private_LeanWorkspace_KAWA_ComponentPotential_0_KAWA_termV(_)_1»	private	[]
+LeanWorkspace.KAWA.ComponentPotential	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.«termV(_)»	private	[]
 LeanWorkspace.KAWA.ConeTime	KAWA.add_mem_of_mem_cone_closure	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ConeTime	KAWA.coneTime	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ConeTime	KAWA.coneTime.eq_1	public	propext, Classical.choice, Quot.sound
@@ -373,6 +453,26 @@ LeanWorkspace.KAWA.DifferencePotential	_private.LeanWorkspace.KAWA.DifferencePot
 LeanWorkspace.KAWA.DifferencePotential	_private.LeanWorkspace.KAWA.DifferencePotential.0.KAWA.«_aux_LeanWorkspace_KAWA_DifferencePotential___macroRules__private_LeanWorkspace_KAWA_DifferencePotential_0_KAWA_termV(_)_1»	private	[]
 LeanWorkspace.KAWA.DifferencePotential	_private.LeanWorkspace.KAWA.DifferencePotential.0.KAWA.«termM(_)»	private	[]
 LeanWorkspace.KAWA.DifferencePotential	_private.LeanWorkspace.KAWA.DifferencePotential.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.DualField	KAWA.kahlerDualField	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	KAWA.kahlerDualField_chart	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	KAWA.kahlerDualField_model_germ	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	KAWA.kahlerDualField_trivializationAt	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	KAWA.realEuclideanModel_coordChange	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA._aux_LeanWorkspace_KAWA_DualField___macroRules__private_LeanWorkspace_KAWA_DualField_0_KAWA_termE_1	private	[]
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA._aux_LeanWorkspace_KAWA_DualField___macroRules__private_LeanWorkspace_KAWA_DualField_0_KAWA_termJ_1	private	[]
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA._aux_LeanWorkspace_KAWA_DualField___macroRules__private_LeanWorkspace_KAWA_DualField_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA._aux_LeanWorkspace_KAWA_DualField___unexpand_EuclideanSpace_1	private	[]
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA._aux_LeanWorkspace_KAWA_DualField___unexpand_KAWA_realEuclideanModel_1	private	[]
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.kahlerDualField._proof_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.kahlerDualField._proof_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.rawDualField	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.rawDualField._proof_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.rawDualField._proof_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.rawDualField._proof_3	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.rawDualField_chart	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.termE	private	[]
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.termJ	private	[]
+LeanWorkspace.KAWA.DualField	_private.LeanWorkspace.KAWA.DualField.0.KAWA.termV	private	[]
 LeanWorkspace.KAWA.EndpointApprox	KAWA.bounded_approx_iff_flow_lower	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.EndpointApprox	KAWA.flow_endpoint_nef	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.EndpointApprox	KAWA.flow_lower_of_conjecture413	public	propext, Classical.choice, Quot.sound
@@ -787,6 +887,44 @@ LeanWorkspace.KAWA.HolomorphicSubmersion	_private.LeanWorkspace.KAWA.Holomorphic
 LeanWorkspace.KAWA.HolomorphicSubmersion	_private.LeanWorkspace.KAWA.HolomorphicSubmersion.0.KAWA.«_aux_LeanWorkspace_KAWA_HolomorphicSubmersion___macroRules__private_LeanWorkspace_KAWA_HolomorphicSubmersion_0_KAWA_termV(_)_1»	private	[]
 LeanWorkspace.KAWA.HolomorphicSubmersion	_private.LeanWorkspace.KAWA.HolomorphicSubmersion.0.KAWA.«termI(_)»	private	[]
 LeanWorkspace.KAWA.HolomorphicSubmersion	_private.LeanWorkspace.KAWA.HolomorphicSubmersion.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.InitialJets	KAWA.LocallySmoothOnProduct.derivWithin_time	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	KAWA.LocallySmoothOnProduct.iteratedDerivWithin_fderiv_space	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	KAWA.LocallySmoothOnProduct.iteratedDerivWithin_time	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	KAWA.SmoothScalarFamily.contMDiff_timeJet	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	KAWA.exists_compatible_initial_jets	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	KAWA.exists_smooth_potential_residual_jet	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	KAWA.exists_trial_potential_past_endpoint	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA._aux_LeanWorkspace_KAWA_InitialJets___macroRules__private_LeanWorkspace_KAWA_InitialJets_0_KAWA_termFunR_1	private	[]
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.alongSpace	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.alongTime	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.comp_jet	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.compare_jets	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.construct_jets	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.corrected_metric	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.cutoff_perturb	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.derivWithin_fderiv	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.derivative_set_eq	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.first_jet	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.log_jet	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metricAdd	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metricSMul	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metricTopology	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metricTopology._proof_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metricTopology._proof_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metricTopology._proof_3	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metricTopology._proof_4	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metric_jet_of_potential	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.metric_perturb_jet	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.residual_jet	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.second_jet	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.second_jet._abel_1_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.smooth_correction	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.timeSmooth	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.«_aux_LeanWorkspace_KAWA_InitialJets___macroRules__private_LeanWorkspace_KAWA_InitialJets_0_KAWA_termMat(_)_1»	private	[]
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.«_aux_LeanWorkspace_KAWA_InitialJets___macroRules__private_LeanWorkspace_KAWA_InitialJets_0_KAWA_termV(_)_1»	private	[]
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.«termMat(_)»	private	[]
+LeanWorkspace.KAWA.InitialJets	_private.LeanWorkspace.KAWA.InitialJets.0.KAWA.«termV(_)»	private	[]
 LeanWorkspace.KAWA.IntervalPotential	KAWA.SmoothIntervalMetric	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.IntervalPotential	KAWA.SmoothIntervalMetric._proof_1	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.IntervalPotential	KAWA.SmoothIntervalMetric._proof_2	public	propext, Classical.choice, Quot.sound
@@ -860,6 +998,25 @@ LeanWorkspace.KAWA.KahlerCoordinates	_private.LeanWorkspace.KAWA.KahlerCoordinat
 LeanWorkspace.KAWA.KahlerCoordinates	_private.LeanWorkspace.KAWA.KahlerCoordinates.0.KAWA.«_aux_LeanWorkspace_KAWA_KahlerCoordinates___macroRules__private_LeanWorkspace_KAWA_KahlerCoordinates_0_KAWA_termV(_)_1»	private	[]
 LeanWorkspace.KAWA.KahlerCoordinates	_private.LeanWorkspace.KAWA.KahlerCoordinates.0.KAWA.«termMat(_)»	private	[]
 LeanWorkspace.KAWA.KahlerCoordinates	_private.LeanWorkspace.KAWA.KahlerCoordinates.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual._proof_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual._proof_2	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual._proof_3	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual._proof_4	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual._proof_5	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual._proof_6	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual._proof_7	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual_cartan	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual_change	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual_contraction	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual_globalDC	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual_smooth	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahlerDual_unique	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	KAWA.kahler_contraction_invertible	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	_private.LeanWorkspace.KAWA.KahlerDual.0.KAWA._aux_LeanWorkspace_KAWA_KahlerDual___macroRules__private_LeanWorkspace_KAWA_KahlerDual_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.KahlerDual	_private.LeanWorkspace.KAWA.KahlerDual.0.KAWA.contDiff_inverse_contraction	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	_private.LeanWorkspace.KAWA.KahlerDual.0.KAWA.one_form_finrank	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.KahlerDual	_private.LeanWorkspace.KAWA.KahlerDual.0.KAWA.termV	private	[]
 LeanWorkspace.KAWA.KahlerTime	KAWA.classTime	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.KahlerTime	KAWA.classTime._proof_1	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.KahlerTime	KAWA.classTime._proof_2	public	propext, Classical.choice, Quot.sound
@@ -1395,6 +1552,19 @@ LeanWorkspace.KAWA.ParabolicComparison	KAWA.left_deriv_nonneg_at_max	public	prop
 LeanWorkspace.KAWA.ParabolicComparison	KAWA.parabolic_maximum	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ParabolicComparison	KAWA.parabolic_maximum_strict	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ParabolicComparison	KAWA.parabolic_zero_of_extrema	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	KAWA.SmoothMetricFamily.kahlerLog_symbol_lower_bound	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	KAWA.complexLaplacian_symbol_lower_bound	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	KAWA.complexLaplacian_symbol_pos	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	KAWA.kahlerLog_symbol	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	KAWA.leviMatrix.eq_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	KAWA.leviMatrix_covector_square	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	_private.LeanWorkspace.KAWA.ParabolicSymbol.0.KAWA._aux_LeanWorkspace_KAWA_ParabolicSymbol___macroRules__private_LeanWorkspace_KAWA_ParabolicSymbol_0_KAWA_termCov_1	private	[]
+LeanWorkspace.KAWA.ParabolicSymbol	_private.LeanWorkspace.KAWA.ParabolicSymbol.0.KAWA._aux_LeanWorkspace_KAWA_ParabolicSymbol___macroRules__private_LeanWorkspace_KAWA_ParabolicSymbol_0_KAWA_termMat_1	private	[]
+LeanWorkspace.KAWA.ParabolicSymbol	_private.LeanWorkspace.KAWA.ParabolicSymbol.0.KAWA._aux_LeanWorkspace_KAWA_ParabolicSymbol___unexpand_Matrix_1	private	[]
+LeanWorkspace.KAWA.ParabolicSymbol	_private.LeanWorkspace.KAWA.ParabolicSymbol.0.KAWA.continuous_partialCoeffs	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	_private.LeanWorkspace.KAWA.ParabolicSymbol.0.KAWA.leviMatrix_covector_smul	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ParabolicSymbol	_private.LeanWorkspace.KAWA.ParabolicSymbol.0.KAWA.termCov	private	[]
+LeanWorkspace.KAWA.ParabolicSymbol	_private.LeanWorkspace.KAWA.ParabolicSymbol.0.KAWA.termMat	private	[]
 LeanWorkspace.KAWA.ParameterIntegral	KAWA.contDiffOn_parameterIntegral	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ParameterIntegral	KAWA.ddCOfHessian	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.ParameterIntegral	KAWA.ddCOfHessian._proof_1	public	propext, Classical.choice, Quot.sound
@@ -1462,6 +1632,8 @@ LeanWorkspace.KAWA.Pluriharmonic	_private.LeanWorkspace.KAWA.Pluriharmonic.0.KAW
 LeanWorkspace.KAWA.Pluriharmonic	_private.LeanWorkspace.KAWA.Pluriharmonic.0.KAWA.potential_nonunique_of_not_preconnected._simp_1_1	private	propext
 LeanWorkspace.KAWA.Pluriharmonic	_private.LeanWorkspace.KAWA.Pluriharmonic.0.KAWA.«_aux_LeanWorkspace_KAWA_Pluriharmonic___macroRules__private_LeanWorkspace_KAWA_Pluriharmonic_0_KAWA_termV(_)_1»	private	[]
 LeanWorkspace.KAWA.Pluriharmonic	_private.LeanWorkspace.KAWA.Pluriharmonic.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.PolynomialIntegral	KAWA.integral_polynomial_family	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.PolynomialIntegral	KAWA.polynomial_constant_of_local_derivative	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.PositiveForms	KAWA.IsKahler	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.PositiveForms	KAWA.IsKahler._proof_1	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.PositiveForms	KAWA.IsKahler._proof_2	public	propext, Classical.choice, Quot.sound
@@ -1514,6 +1686,158 @@ LeanWorkspace.KAWA.PrimitiveForms	_private.LeanWorkspace.KAWA.PrimitiveForms.0.K
 LeanWorkspace.KAWA.PrimitiveForms	_private.LeanWorkspace.KAWA.PrimitiveForms.0.KAWA.termFunR	private	[]
 LeanWorkspace.KAWA.PrimitiveForms	_private.LeanWorkspace.KAWA.PrimitiveForms.0.KAWA.«_aux_LeanWorkspace_KAWA_PrimitiveForms___macroRules__private_LeanWorkspace_KAWA_PrimitiveForms_0_KAWA_termV(_)_1»	private	[]
 LeanWorkspace.KAWA.PrimitiveForms	_private.LeanWorkspace.KAWA.PrimitiveForms.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.RealGradient	KAWA.kahlerDualField_at	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGradient	KAWA.realMetric_inner_dual_globalDC	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGradient	KAWA.smoothRealModelEquiv_mfderiv	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA._aux_LeanWorkspace_KAWA_RealGradient___macroRules__private_LeanWorkspace_KAWA_RealGradient_0_KAWA_termE_1	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA._aux_LeanWorkspace_KAWA_RealGradient___macroRules__private_LeanWorkspace_KAWA_RealGradient_0_KAWA_termFunR_1	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA._aux_LeanWorkspace_KAWA_RealGradient___macroRules__private_LeanWorkspace_KAWA_RealGradient_0_KAWA_termJ_1	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA._aux_LeanWorkspace_KAWA_RealGradient___macroRules__private_LeanWorkspace_KAWA_RealGradient_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA._aux_LeanWorkspace_KAWA_RealGradient___unexpand_EuclideanSpace_1	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA._aux_LeanWorkspace_KAWA_RealGradient___unexpand_KAWA_realEuclideanModel_1	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA.termE	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA.termJ	private	[]
+LeanWorkspace.KAWA.RealGradient	_private.LeanWorkspace.KAWA.RealGradient.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.RealGram	KAWA.realGram	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	KAWA.realGram._proof_1	public	propext
+LeanWorkspace.KAWA.RealGram	KAWA.realGram.eq_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	KAWA.realGram_density	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	KAWA.realGram_det	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	KAWA.realGram_log_fderiv	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	KAWA.realGram_posDef	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA._aux_LeanWorkspace_KAWA_RealGram___macroRules__private_LeanWorkspace_KAWA_RealGram_0_KAWA_termMat_1	private	[]
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA._aux_LeanWorkspace_KAWA_RealGram___macroRules__private_LeanWorkspace_KAWA_RealGram_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA._aux_LeanWorkspace_KAWA_RealGram___unexpand_Matrix_1	private	[]
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.firstPairing	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.firstPairing._proof_1	private	propext
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.firstPairing._proof_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.firstPairing._proof_3	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.secondPairing	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.secondPairing._proof_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.secondPairing._proof_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.termMat	private	[]
+LeanWorkspace.KAWA.RealGram	_private.LeanWorkspace.KAWA.RealGram.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetric	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricAt	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricAt_apply	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricAt_chart	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricAt_pos	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricAt_symm	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_10	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_11	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_12	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_13	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_14	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_15	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_16	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_17	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_18	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_19	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_2	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_20	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_21	public	propext
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_22	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_23	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_24	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_25	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_26	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_27	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_28	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_29	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_3	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_30	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_31	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_32	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_33	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_34	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_35	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_36	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_37	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_38	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_39	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_4	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_40	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_41	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_42	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_43	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_44	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_45	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_46	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_47	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_48	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_49	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_5	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_50	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_51	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_52	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_53	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_54	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_55	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_56	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_57	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_58	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_59	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_6	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_60	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_61	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_62	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_7	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_8	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing._proof_9	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetricPairing_apply	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetric_inner	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realMetric_inner_chart	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	KAWA.realModel_symmL	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA._aux_LeanWorkspace_KAWA_RealMetric___macroRules__private_LeanWorkspace_KAWA_RealMetric_0_KAWA_termBilin_1	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA._aux_LeanWorkspace_KAWA_RealMetric___macroRules__private_LeanWorkspace_KAWA_RealMetric_0_KAWA_termE_1	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA._aux_LeanWorkspace_KAWA_RealMetric___macroRules__private_LeanWorkspace_KAWA_RealMetric_0_KAWA_termJ_1	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA._aux_LeanWorkspace_KAWA_RealMetric___macroRules__private_LeanWorkspace_KAWA_RealMetric_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA._aux_LeanWorkspace_KAWA_RealMetric___macroRules__private_LeanWorkspace_KAWA_RealMetric_0_KAWA_termW_1	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA._aux_LeanWorkspace_KAWA_RealMetric___unexpand_EuclideanSpace_1	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA._aux_LeanWorkspace_KAWA_RealMetric___unexpand_KAWA_realEuclideanModel_1	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.bounded_metric_ball	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.realMetric._proof_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.realMetric._proof_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.realMetric._proof_3	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.realMetricAt_contMDiff	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.termBilin	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.termE	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.termJ	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.termV	private	[]
+LeanWorkspace.KAWA.RealMetric	_private.LeanWorkspace.KAWA.RealMetric.0.KAWA.termW	private	[]
+LeanWorkspace.KAWA.RealModel	KAWA.euclideanModelEquiv	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.euclideanModelEquiv._proof_1	public	propext
+LeanWorkspace.KAWA.RealModel	KAWA.realEuclideanModel	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.realEuclideanModel.eq_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.realEuclideanModel_apply	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.realEuclideanModel_boundaryless	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.realEuclideanModel_finrank_ne_zero	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.realEuclideanModel_manifold	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv._proof_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv._proof_2	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv._proof_3	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv._proof_4	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv._proof_5	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv._proof_6	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv_apply	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RealModel	KAWA.smoothRealModelEquiv_symm_apply	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.continuous_relativeDet	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.metricTrace.congr_simp	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.relativeDet	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.relativeDet._proof_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.relativeDet._proof_2	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.relativeDet._proof_3	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.relativeDet.eq_1	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.relativeDet_chart	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.relativeDet_polynomial	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	KAWA.relativeDet_variation	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	_private.LeanWorkspace.KAWA.RelativeDet.0.KAWA._aux_LeanWorkspace_KAWA_RelativeDet___macroRules__private_LeanWorkspace_KAWA_RelativeDet_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.RelativeDet	_private.LeanWorkspace.KAWA.RelativeDet.0.KAWA.relativeDet_polynomial._simp_1_2	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.RelativeDet	_private.LeanWorkspace.KAWA.RelativeDet.0.KAWA.termV	private	[]
 LeanWorkspace.KAWA.RescaledLimit	KAWA.SmoothLimitOn	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.RescaledLimit	KAWA.SmoothLimitOn._proof_1	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.RescaledLimit	KAWA.SmoothLimitOn._proof_2	public	propext, Classical.choice, Quot.sound
@@ -1649,6 +1973,17 @@ LeanWorkspace.KAWA.ScalarEvolution	_private.LeanWorkspace.KAWA.ScalarEvolution.0
 LeanWorkspace.KAWA.ScalarEvolution	_private.LeanWorkspace.KAWA.ScalarEvolution.0.KAWA.«termB(_)»	private	[]
 LeanWorkspace.KAWA.ScalarEvolution	_private.LeanWorkspace.KAWA.ScalarEvolution.0.KAWA.«termM(_)»	private	[]
 LeanWorkspace.KAWA.ScalarEvolution	_private.LeanWorkspace.KAWA.ScalarEvolution.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.ScalarLogFlow	KAWA.SmoothMetricFamily.isKahler_of_continuous_logdet	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ScalarLogFlow	KAWA.SmoothScalarFamily.contDiffOn_time	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ScalarLogFlow	KAWA.SmoothScalarFamily.contMDiff_slice	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ScalarLogFlow	KAWA.exists_flow_iff_scalar_log	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ScalarLogFlow	KAWA.flowTime_pos_iff_scalar_log	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ScalarLogFlow	KAWA.smoothMetricFamily_of_potential	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAWA._aux_LeanWorkspace_KAWA_ScalarLogFlow___macroRules__private_LeanWorkspace_KAWA_ScalarLogFlow_0_KAWA_termFunR_1	private	[]
+LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAWA.smoothLevi	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAWA.«_aux_LeanWorkspace_KAWA_ScalarLogFlow___macroRules__private_LeanWorkspace_KAWA_ScalarLogFlow_0_KAWA_termV(_)_1»	private	[]
+LeanWorkspace.KAWA.ScalarLogFlow	_private.LeanWorkspace.KAWA.ScalarLogFlow.0.KAWA.«termV(_)»	private	[]
 LeanWorkspace.KAWA.SingularApplication	KAWA.scalar_singular_potential	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.SingularApplication	KAWA.scalar_singular_speed_volume	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.SingularApplication	KAWA.scalar_singular_trace	public	propext, Classical.choice, Quot.sound
@@ -1880,6 +2215,26 @@ LeanWorkspace.KAWA.TraceDet	_private.LeanWorkspace.KAWA.TraceDet.0.KAWA.binomial
 LeanWorkspace.KAWA.TraceDet	_private.LeanWorkspace.KAWA.TraceDet.0.KAWA.factorial_mul_products_le	private	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TraceDet	_private.LeanWorkspace.KAWA.TraceDet.0.KAWA.sum_le_products_inv	private	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TraceDet	_private.LeanWorkspace.KAWA.TraceDet.0.KAWA.trace_inv_eq_sum	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	KAWA.exact_metricTrace_divergence	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	KAWA.metricTrace_extDeriv_eq_divergence	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	KAWA.realTrace_coordinates	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	KAWA.realTrace_of_metric_pairing	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	Matrix.col.eq_1	public	Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA._aux_LeanWorkspace_KAWA_TraceDivergence___macroRules__private_LeanWorkspace_KAWA_TraceDivergence_0_KAWA_termMat_1	private	[]
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA._aux_LeanWorkspace_KAWA_TraceDivergence___macroRules__private_LeanWorkspace_KAWA_TraceDivergence_0_KAWA_termV_1	private	[]
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA._aux_LeanWorkspace_KAWA_TraceDivergence___unexpand_Matrix_1	private	[]
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.complexPart	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.complexPart._proof_1	private	propext
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.complexPart.eq_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.complexPart_I	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.metric_derivative_eval	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.pairing_part	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.partMatrix	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.partMatrix.eq_1	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.partMatrix_identity	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.partMatrix_trace	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.termMat	private	[]
+LeanWorkspace.KAWA.TraceDivergence	_private.LeanWorkspace.KAWA.TraceDivergence.0.KAWA.termV	private	[]
 LeanWorkspace.KAWA.TraceEstimate	KAWA.flow_trace_and_metric_bounds	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TraceEstimate	KAWA.initial_metric_equivalence	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TraceEstimate	KAWA.initial_trace_bound	public	propext, Classical.choice, Quot.sound
@@ -1904,6 +2259,19 @@ LeanWorkspace.KAWA.TraceIdentity	_private.LeanWorkspace.KAWA.TraceIdentity.0.KAW
 LeanWorkspace.KAWA.TraceIdentity	_private.LeanWorkspace.KAWA.TraceIdentity.0.KAWA.«_aux_LeanWorkspace_KAWA_TraceIdentity___macroRules__private_LeanWorkspace_KAWA_TraceIdentity_0_KAWA_termV(_)_1»	private	[]
 LeanWorkspace.KAWA.TraceIdentity	_private.LeanWorkspace.KAWA.TraceIdentity.0.KAWA.«termM(_)»	private	[]
 LeanWorkspace.KAWA.TraceIdentity	_private.LeanWorkspace.KAWA.TraceIdentity.0.KAWA.«termV(_)»	private	[]
+LeanWorkspace.KAWA.TraceRigidity	KAWA.metricTrace.congr_simp	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceRigidity	KAWA.metricTrace_difference_eq_iff	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceRigidity	KAWA.metricTrace_difference_le	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceRigidity	KAWA.poisson_iff_ddC_of_stokes	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceRigidity	KAWA.primitive_negative_integral	public	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceRigidity	_private.LeanWorkspace.KAWA.TraceRigidity.0.KAWA._aux_LeanWorkspace_KAWA_TraceRigidity___macroRules__private_LeanWorkspace_KAWA_TraceRigidity_0_KAWA_termFunR_1	private	[]
+LeanWorkspace.KAWA.TraceRigidity	_private.LeanWorkspace.KAWA.TraceRigidity.0.KAWA._aux_LeanWorkspace_KAWA_TraceRigidity___macroRules__private_LeanWorkspace_KAWA_TraceRigidity_0_KAWA_termMat_1	private	[]
+LeanWorkspace.KAWA.TraceRigidity	_private.LeanWorkspace.KAWA.TraceRigidity.0.KAWA._aux_LeanWorkspace_KAWA_TraceRigidity___unexpand_Matrix_1	private	[]
+LeanWorkspace.KAWA.TraceRigidity	_private.LeanWorkspace.KAWA.TraceRigidity.0.KAWA.coordinate_trace_difference	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceRigidity	_private.LeanWorkspace.KAWA.TraceRigidity.0.KAWA.matrix_trace_difference	private	propext, Classical.choice, Quot.sound
+LeanWorkspace.KAWA.TraceRigidity	_private.LeanWorkspace.KAWA.TraceRigidity.0.KAWA.termFunR	private	[]
+LeanWorkspace.KAWA.TraceRigidity	_private.LeanWorkspace.KAWA.TraceRigidity.0.KAWA.termMat	private	[]
+LeanWorkspace.KAWA.TraceRigidity	_private.LeanWorkspace.KAWA.TraceRigidity.0.KAWA.trace_pair_strict	private	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TraceSpatial	KAWA.gradientNormSq.congr_simp	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TraceSpatial	KAWA.gradient_relative_trace	public	propext, Classical.choice, Quot.sound
 LeanWorkspace.KAWA.TraceSpatial	KAWA.partialCoeffs_eq_wirtinger	public	propext, Classical.choice, Quot.sound

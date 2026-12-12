@@ -1,0 +1,18 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA MeasureTheory Filter
+open scoped Topology
+
+example {α : Type*} [MeasurableSpace α] {μ : Measure α} {n : ℕ} {F : ℝ → α → ℝ}
+    (h : ∀ x, ∃ p : Polynomial ℝ, p.degree < ↑(n+1) ∧ ∀ t, p.eval t = F t x)
+    (hi : ∀ t, Integrable (F t) μ) :
+    ∃ p : Polynomial ℝ, p.degree < ↑(n+1) ∧ (∀ t, p.eval t = ∫ x, F t x ∂μ) ∧
+      ∀ (t : ℝ) (g : α → ℝ), (∀ x, HasDerivAt (fun s ↦ F s x) (g x) t) →
+        p.derivative.eval t = ∫ x, g x ∂μ := integral_polynomial_family h hi
+
+example (p : Polynomial ℝ) (h : ∀ᶠ t in 𝓝 (0 : ℝ), p.derivative.eval t = 0) (x : ℝ) :
+    p.eval x = p.eval 0 := polynomial_constant_of_local_derivative h x
+
+assert_no_sorry KAWA.integral_polynomial_family
+#print axioms KAWA.integral_polynomial_family

@@ -1,0 +1,85 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
+attribute [local instance] realEuclideanModel_manifold
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ χ a b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+local notation "V" => (Fin n → ℂ)
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯
+local notation "J" => realEuclideanModel n
+local notation "μ(" h ")" => riemannianVolumeMeasure J X (realMetric h)
+
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (ha : IsKahler a) (f g : FunR) :
+    (∫ x, f x * complexLaplacian ha g x ∂μ(ha)) =
+      ∫ x, g x * complexLaplacian ha f x ∂μ(ha) :=
+  integral_mul_complexLaplacian_comm ha f g
+
+example (φ : ℝ → FunR) (L : X → ℝ)
+    (hform : ∀ t : ℝ, 0 ≤ t →
+      w t = Real.exp (-t) • w₀ + (1-Real.exp (-t)) • χ + ddC n X (φ t))
+    (hL : Continuous L) (hφ : TendstoUniformly (fun t x ↦ φ t x) L atTop)
+    (ha : IsKahler a) (f : FunR) :
+    Tendsto (fun t ↦ ∫ x, f x * metricTrace ha (w t) x ∂μ(ha)) atTop
+      (𝓝 ((∫ x, f x * metricTrace ha χ x ∂μ(ha)) +
+        ∫ x, complexLaplacian ha f x * L x ∂μ(ha))) :=
+  normalized_trace_integral_tendsto hform hL hφ ha f
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (hw : IsNormalizedFlow w₀ w) (τ : ℕ → ℝ) (ht : Tendsto τ atTop atTop)
+    (hb : ∀ (e : Chart n X) z, z ∈ e.val.target →
+      Tendsto (fun k ↦ (w (τ k)).val e z) atTop (𝓝 (b.val e z))) :
+    ∃ hp : IsKahler b, ricciForm b hp = -b :=
+  negative_normalized_tensor_cluster h₀ hneg hw ht hb
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (hw : IsKahlerRicciFlowOn w₀ w ⊤) (τ : ℕ → ℝ) (ht : Tendsto τ atTop atTop)
+    (hb : ∀ (e : Chart n X) z, z ∈ e.val.target →
+      Tendsto (fun k ↦ ((1 / τ k) • w (τ k)).val e z) atTop (𝓝 (b.val e z))) :
+    ∃ hp : IsKahler b, ricciForm b hp = -b :=
+  negative_rescaled_tensor_cluster h₀ hneg hw ht hb
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    (hw : IsKahlerRicciFlowOn w₀ w ⊤)
+    (hc : ∀ τ : ℕ → ℝ, Tendsto τ atTop atTop →
+      ∃ (σ : ℕ → ℕ) (b : ↥(closedForms n X)), StrictMono σ ∧
+        ∀ (e : Chart n X) (m : ℕ) (K : Set V), IsCompact K → K ⊆ e.val.target →
+          TendstoUniformlyOn
+            (fun k ↦ iteratedFDeriv ℝ m (((1 / τ (σ k)) • w (τ (σ k))).val e))
+            (iteratedFDeriv ℝ m (b.val e)) atTop K) :
+    ∃ (b : ↥(closedForms n X)) (hp : IsKahler b), ricciForm b hp = -b ∧
+      SmoothLimitOn ⊤ (fun s ↦ (1 / s) • w s) b.val ∧
+      ∀ (a : ↥(closedForms n X)) (ha : IsKahler a), ricciForm a ha = -a → a = b :=
+  negative_rescaled_convergence_of_subsequences h₀ hneg hw hc
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X) :
+    ∃ (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (L : X → ℝ),
+      IsKahler χ ∧ classOf n X χ = -(2 * Real.pi) • firstChernClass w₀ h₀ ∧
+      ricciVolume Ω = -χ ∧ Continuous L ∧
+      ∀ (a₀ : ↥(closedForms n X)), IsKahler a₀ →
+        ∀ (w : ℝ → ↥(closedForms n X)), IsKahlerRicciFlowOn a₀ w ⊤ →
+          ∀ (a : ↥(closedForms n X)) (ha : IsKahler a) (f : FunR),
+            Tendsto (fun s ↦ ∫ x, f x * metricTrace ha ((1 / s) • w s) x ∂μ(ha)) atTop
+              (𝓝 ((∫ x, f x * metricTrace ha χ x ∂μ(ha)) +
+                ∫ x, complexLaplacian ha f x * L x ∂μ(ha))) :=
+  negative_rescaled_weak_trace_limit h₀ hneg
+
+assert_no_sorry KAWA.integral_mul_complexLaplacian_comm
+#print axioms KAWA.integral_mul_complexLaplacian_comm
+assert_no_sorry KAWA.normalized_trace_integral_tendsto
+#print axioms KAWA.normalized_trace_integral_tendsto
+assert_no_sorry KAWA.negative_normalized_tensor_cluster
+#print axioms KAWA.negative_normalized_tensor_cluster
+assert_no_sorry KAWA.negative_rescaled_tensor_cluster
+#print axioms KAWA.negative_rescaled_tensor_cluster
+assert_no_sorry KAWA.negative_rescaled_convergence_of_subsequences
+#print axioms KAWA.negative_rescaled_convergence_of_subsequences
+assert_no_sorry KAWA.negative_rescaled_weak_trace_limit
+#print axioms KAWA.negative_rescaled_weak_trace_limit

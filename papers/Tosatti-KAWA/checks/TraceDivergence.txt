@@ -1,0 +1,47 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+import Mathlib.LinearAlgebra.Trace
+open KAWA Matrix Filter
+open scoped Matrix.Norms.Elementwise Manifold ContDiff Topology ComplexOrder
+variable {n : ℕ}
+local notation "V" => (Fin n → ℂ)
+local notation "M" => Matrix (Fin n) (Fin n) ℂ
+
+example (D : V →L[ℝ] V) :
+    LinearMap.trace ℝ V D.toLinearMap =
+      ∑ i, ((D (Pi.single i 1) i).re + (D (Complex.I • Pi.single i 1) i).im) :=
+  realTrace_coordinates D
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X] {w a : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (b : ↥(smoothOneForms n X)) (e : Chart n X)
+    {z : V} (hz : z ∈ e.val.target) {U : V → V} (hU : DifferentiableAt ℝ U z)
+    (hb : b.val e =ᶠ[𝓝 z] fun y ↦ (w.val e y).curryLeft (U y))
+    (ha : a.val e z = extDeriv (b.val e) z) :
+    metricTrace hw a (e.val.symm z) =
+      LinearMap.trace ℝ V (fderiv ℝ U z).toLinearMap +
+      fderiv ℝ (fun y ↦ Real.log (metricMatrix w e y).det.re) z (U z) :=
+  metricTrace_extDeriv_eq_divergence hw b e hz hU hb ha
+
+example {A B : M} (hA : A.PosDef) (D : V →L[ℝ] V)
+    (h : ∀ u v : V, (star u ⬝ᵥ (B *ᵥ v)).im =
+      (star (D u) ⬝ᵥ (A *ᵥ v)).im + (star u ⬝ᵥ (A *ᵥ D v)).im) :
+    (A⁻¹ * B).trace = (LinearMap.trace ℝ V D.toLinearMap : ℂ) :=
+  realTrace_of_metric_pairing hA D h
+
+example (hw : IsKahler w) (ha : IsExactForm a) :
+    ∃ b : ↥(smoothOneForms n X), ∀ e : Chart n X, ∀ z ∈ e.val.target,
+      metricTrace hw a (e.val.symm z) =
+        LinearMap.trace ℝ V (fderiv ℝ (kahlerDual hw b e) z).toLinearMap +
+        fderiv ℝ (fun y ↦ Real.log (metricMatrix w e y).det.re) z (kahlerDual hw b e z) :=
+  exact_metricTrace_divergence hw ha
+
+assert_no_sorry KAWA.realTrace_coordinates
+#print axioms KAWA.realTrace_coordinates
+assert_no_sorry KAWA.realTrace_of_metric_pairing
+#print axioms KAWA.realTrace_of_metric_pairing
+assert_no_sorry KAWA.metricTrace_extDeriv_eq_divergence
+#print axioms KAWA.metricTrace_extDeriv_eq_divergence
+assert_no_sorry KAWA.exact_metricTrace_divergence
+#print axioms KAWA.exact_metricTrace_divergence

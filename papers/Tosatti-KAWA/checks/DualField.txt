@@ -1,0 +1,52 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Bundle Filter
+open scoped Manifold ContDiff Topology
+
+attribute [local instance] KAWA.realEuclideanModel_manifold
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+local notation "V" => (Fin n → ℂ)
+local notation "E" => EuclideanSpace ℂ (Fin n)
+local notation "J" => realEuclideanModel n
+
+example (e f : Chart n X) {x : X} (he : x ∈ e.val.source) (hf : x ∈ f.val.source) (v : V) :
+    (tangentBundleCore J X).coordChange e f x (euclideanModelEquiv n v) =
+      euclideanModelEquiv n (fderiv ℂ (f.val ∘ e.val.symm) (e.val x) v) :=
+  realEuclideanModel_coordChange e f he hf v
+
+variable [CompactSpace X] [T2Space X] {w : ↥(closedForms n X)}
+  (hw : IsKahler w) (b : ↥(smoothOneForms n X))
+
+noncomputable example : Cₛ^∞⟮J; E, (TangentSpace J : X → Type _)⟯ :=
+  kahlerDualField hw b
+
+example (e : Chart n X) {x : X} (hx : x ∈ e.val.source) :
+    ((tangentBundleCore J X).localTriv e ⟨x, kahlerDualField hw b x⟩).2 =
+      euclideanModelEquiv n (kahlerDual hw b e (e.val x)) :=
+  kahlerDualField_chart hw b e hx
+
+example (a : X) {x : X} (hx : x ∈ (chartAt V a).source) :
+    (trivializationAt E (TangentSpace J) a ⟨x, kahlerDualField hw b x⟩).2 =
+      euclideanModelEquiv n (kahlerDual hw b (achart V a) (chartAt V a x)) :=
+  kahlerDualField_trivializationAt hw b a hx
+
+example (a : X) {z : V} (hz : z ∈ (chartAt V a).target) :
+    (fun y : E ↦ (trivializationAt E (TangentSpace J) a
+      ⟨(extChartAt J a).symm y, kahlerDualField hw b ((extChartAt J a).symm y)⟩).2)
+    =ᶠ[𝓝 (euclideanModelEquiv n z)]
+      euclideanModelEquiv n ∘ kahlerDual hw b (achart V a) ∘ (euclideanModelEquiv n).symm :=
+  kahlerDualField_model_germ hw b a hz
+
+assert_no_sorry KAWA.realEuclideanModel_coordChange
+#print axioms KAWA.realEuclideanModel_coordChange
+assert_no_sorry KAWA.kahlerDualField
+#print axioms KAWA.kahlerDualField
+assert_no_sorry KAWA.kahlerDualField_chart
+#print axioms KAWA.kahlerDualField_chart
+assert_no_sorry KAWA.kahlerDualField_trivializationAt
+#print axioms KAWA.kahlerDualField_trivializationAt
+assert_no_sorry KAWA.kahlerDualField_model_germ
+#print axioms KAWA.kahlerDualField_model_germ

@@ -1,0 +1,28 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+variable {n : ℕ}
+local notation "M" => Matrix (Fin n) (Fin n) ℂ
+
+example (B : Fin n → M) (σ : Equiv.Perm (Fin n)) :
+    topWedgeCoeff (B ∘ σ) = topWedgeCoeff B :=
+  KAWA.topWedgeCoeff_comp_perm B σ
+
+example (A G : M) (S T : Finset (Fin n)) (h : S.card = T.card) :
+    topWedgeCoeff (fun i ↦ if i ∈ S then A else G) =
+      topWedgeCoeff (fun i ↦ if i ∈ T then A else G) :=
+  KAWA.topWedgeCoeff_eq_of_card_eq A G S T h
+
+example (A G : M) (k : ℕ) (S : Finset (Fin n)) (h : S.card = k) :
+    (∑ T ∈ Finset.powersetCard k (Finset.univ : Finset (Fin n)),
+      topWedgeCoeff (fun i ↦ if i ∈ T then A else G)) =
+        (n.choose k : ℂ) * topWedgeCoeff (fun i ↦ if i ∈ S then A else G) :=
+  KAWA.sum_powersetCard_topWedgeCoeff A G k S h
+
+assert_no_sorry KAWA.topWedgeCoeff_comp_perm
+assert_no_sorry KAWA.topWedgeCoeff_eq_of_card_eq
+assert_no_sorry KAWA.sum_powersetCard_topWedgeCoeff
+#print axioms KAWA.topWedgeCoeff_comp_perm
+#print axioms KAWA.topWedgeCoeff_eq_of_card_eq
+#print axioms KAWA.sum_powersetCard_topWedgeCoeff

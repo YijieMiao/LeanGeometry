@@ -1,0 +1,13 @@
+import KawaQin
+import Lean.Util.FoldConsts
+open Lean Elab Command
+run_cmd do
+  let env ← getEnv
+  let mut names : NameSet := {}
+  for modName in env.header.moduleNames, mod in env.header.moduleData do
+    if (`KawaQin).isPrefixOf modName then
+      for name in mod.constNames do names := names.insert name
+  for name in names do
+    let some ci := env.find? name | throwError "Declaration is absent: {name}"
+    for dep in ci.getUsedConstantsAsSet do
+      if names.contains dep || (`KAWA).isPrefixOf dep then logInfo m!"EDGE {name} {dep}"

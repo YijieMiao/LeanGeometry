@@ -1,0 +1,105 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Matrix Set
+open scoped ComplexOrder ContDiff Manifold Matrix.Norms.Elementwise
+
+variable {n : ℕ}
+local notation "Mat" => Matrix (Fin n) (Fin n) ℂ
+local notation "V" => (Fin n → ℂ)
+
+example {H G : Mat} (hH : H.PosDef) (hG : G.PosDef) (A : Fin n → Mat) :
+    traceTensorSquare G G A ≤ (G⁻¹ * H).trace * traceTensorSquare H G A :=
+  traceTensorSquare_calabi_le hH hG A
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {b g : ↥(closedForms n X)} {z : Fin n → ℂ}
+
+example (e : Chart n X) :
+    calabiEnergy b g e z = (traceTensorSquare (metricMatrix g e z) (metricMatrix g e z)
+      (relativeMetricDerivative b g e z)).re := rfl
+
+example (hg : IsKahler g) (e : Chart n X) (hz : z ∈ e.val.target) :
+    0 ≤ calabiEnergy b g e z :=
+  calabiEnergy_nonneg hg e hz
+
+example (hg : IsKahler g) (e : Chart n X) (hz : z ∈ e.val.target) :
+    let G := metricMatrix g e z
+    let D := fun k ↦ chernSymbol g e z k - chernSymbol b e z k
+    calabiEnergy b g e z =
+      (∑ k, ∑ l, G⁻¹ k l * (G⁻¹ * ((D l)ᴴ * G * D k)).trace).re :=
+  calabiEnergy_connection hg e hz
+
+example (hb : IsKahler b) (hg : IsKahler g) (e : Chart n X) (hz : z ∈ e.val.target) :
+    calabiEnergy b g e z ≤ metricTrace hg b (e.val.symm z) *
+      (traceTensorSquare (metricMatrix b e z) (metricMatrix g e z)
+        (relativeMetricDerivative b g e z)).re :=
+  calabiEnergy_le_trace hb hg e hz
+
+example (hb : IsKahler b) (e : Chart n X) (hz : z ∈ e.val.target) {N : ℝ}
+    (h : ∀ v : V, g.val e z ![v, Complex.I • v] ≤ N * b.val e z ![v, Complex.I • v]) :
+    metricTrace hb g (e.val.symm z) ≤ N * (n : ℝ) :=
+  metricTrace_le_of_form_le hb e hz h
+
+example (hb : IsKahler b) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : X, ∃ (e : Chart n X) (z : V),
+      z ∈ e.val.target ∧ e.val.symm z = x ∧
+      ∀ (T : ℝ) (w : ℝ → ↥(closedForms n X)) (hw : IsKahlerRicciFlow b w T),
+        ∀ t (ht : t ∈ Ico 0 T),
+          let hp := hw.2.2.choose t ht
+          derivWithin (fun s ↦ metricTrace hb (w s) x) (Ico 0 T) t -
+            complexLaplacian hp (metricTrace hb (w t)) x +
+            calabiEnergy b (w t) e z / metricTrace hp b x ≤
+              C * metricTrace hb (w t) x * metricTrace hp b x :=
+  trace_heat_calabi hb
+
+example (hb : IsKahler b) {N : ℝ} (hN : 0 < N) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : X, ∃ (e : Chart n X) (z : V),
+      z ∈ e.val.target ∧ e.val.symm z = x ∧
+      ∀ (w₀ : ↥(closedForms n X)) (T : ℝ) (w : ℝ → ↥(closedForms n X))
+        (hw : IsKahlerRicciFlow w₀ w T) (t : ℝ) (ht : t ∈ Ico 0 T),
+        (∀ v : V, N⁻¹ * b.val e z ![v, Complex.I • v] ≤ (w t).val e z ![v, Complex.I • v] ∧
+          (w t).val e z ![v, Complex.I • v] ≤ N * b.val e z ![v, Complex.I • v]) →
+        derivWithin (fun s ↦ metricTrace hb (w s) x) (Ico 0 T) t -
+          complexLaplacian (hw.2.2.choose t ht) (metricTrace hb (w t)) x +
+          calabiEnergy b (w t) e z / (N * (n : ℝ) + 1) ≤ C :=
+  trace_heat_calabi_of_comparison hb hN
+
+assert_no_sorry KAWA.traceTensorSquare_calabi_le
+#print axioms KAWA.traceTensorSquare_calabi_le
+assert_no_sorry KAWA.calabiEnergy
+#print axioms KAWA.calabiEnergy
+assert_no_sorry KAWA.calabiEnergy_nonneg
+#print axioms KAWA.calabiEnergy_nonneg
+assert_no_sorry KAWA.calabiEnergy_connection
+#print axioms KAWA.calabiEnergy_connection
+assert_no_sorry KAWA.calabiEnergy_le_trace
+#print axioms KAWA.calabiEnergy_le_trace
+assert_no_sorry KAWA.metricTrace_le_of_form_le
+#print axioms KAWA.metricTrace_le_of_form_le
+assert_no_sorry KAWA.trace_heat_calabi
+#print axioms KAWA.trace_heat_calabi
+assert_no_sorry KAWA.trace_heat_calabi_of_comparison
+#print axioms KAWA.trace_heat_calabi_of_comparison
+
+example (hb : IsKahler b) (hg : IsKahler g) (e : Chart n X)
+    (hz : z ∈ e.val.target) (k l : Fin n) :
+    wirtingerBar (fun y ↦ chernSymbol g e y k - chernSymbol b e y k) z (Pi.single l 1) =
+      chernCurvature b e z k l - chernCurvature g e z k l :=
+  calabi_connection_curvature hb hg e hz k l
+
+example {w₀ : ↥(closedForms n X)} {T t : ℝ} {w : ℝ → ↥(closedForms n X)}
+    (hw : IsKahlerRicciFlow w₀ w T) (hb : IsKahler b) (ht : t ∈ Ico 0 T)
+    (e : Chart n X) (hz : z ∈ e.val.target) :
+    let G := metricMatrix (w t) e z
+    HasDerivWithinAt (fun s ↦ metricMatrix (w s) e z)
+      (G * ∑ k, ∑ l, G⁻¹ k l •
+        (wirtingerBar (fun y ↦ chernSymbol (w t) e y k - chernSymbol b e y k) z (Pi.single l 1) -
+          chernCurvature b e z k l)) (Ico 0 T) t :=
+  hw.hasDerivWithinAt_metricMatrix_calabi hb ht e hz
+
+assert_no_sorry KAWA.calabi_connection_curvature
+#print axioms KAWA.calabi_connection_curvature
+assert_no_sorry KAWA.IsKahlerRicciFlow.hasDerivWithinAt_metricMatrix_calabi
+#print axioms KAWA.IsKahlerRicciFlow.hasDerivWithinAt_metricMatrix_calabi

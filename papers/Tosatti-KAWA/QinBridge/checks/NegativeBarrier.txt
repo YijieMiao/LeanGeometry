@@ -1,0 +1,53 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter MeasureTheory
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology ComplexOrder MatrixOrder
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ : ↥(closedForms n X)}
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X) :
+    ∃ (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (ψ : X → WithBot ℝ),
+      IsKahler χ ∧ classOf n X χ = -(2 * Real.pi) • firstChernClass w₀ h₀ ∧
+      ricciVolume Ω = -χ ∧ ψ = (fun _ ↦ 0) ∧ UpperSemicontinuous ψ ∧
+      (∀ x, ψ x ≤ 0) ∧ (Nonempty X → sSup (range ψ) = 0) ∧
+      {x | ψ x = ⊥} = ∅ ∧
+      (∀ x, ContinuousAt ψ x ∧
+        ContMDiffAt 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ (fun y ↦ (ψ y).unbotD 0) x) ∧
+      ∀ (a₀ : ↥(closedForms n X)) (ha₀ : IsKahler a₀),
+        (∀ Θ : PositiveVolume n X,
+          Integrable (fun _ : X ↦ (0 : ℝ)) (positiveVolumeMeasure ha₀ Θ) ∧
+          ∀ᵐ x ∂(positiveVolumeMeasure ha₀ Θ), ψ x = ((0 : ℝ) : WithBot ℝ)) ∧
+        ∃ ε : ℝ, 0 < ε ∧ ∀ (e : Chart n X) z, z ∈ e.val.target →
+          ε • metricMatrix a₀ e z ≤ metricMatrix χ e z +
+            leviMatrix (fderiv ℝ (fderiv ℝ ((fun y ↦ (ψ y).unbotD 0) ∘ e.val.symm)) z) :=
+  negative_class_barrier h₀ hneg
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X)
+    {w : ℝ → ↥(closedForms n X)} (hw : IsNormalizedFlow w₀ w) :
+    ∃ (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (φ : ℝ → FunR) (L : X → ℝ),
+      IsKahler χ ∧ classOf n X χ = -(2 * Real.pi) • firstChernClass w₀ h₀ ∧
+      ricciVolume Ω = -χ ∧ φ 0 = 0 ∧
+      (∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) ∧
+      (∀ x, Tendsto (fun t ↦ φ t x) atTop (𝓝 (L x))) ∧
+      (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω)) = topPowerIntegral h₀ χ := by
+  obtain ⟨χ,Ω,ψ,hη,hclass,hχ,hzero,hψ,hneg',_,_,hs,ha⟩ := negative_class_barrier h₀ hneg
+  obtain ⟨hL,ε,hε,hbar⟩ := ha w₀ h₀
+  obtain ⟨_,φ,L,hi,H,_,hlim,_,_,_,_,he⟩ := normalized_limit_mass_with_barrier
+    h₀ hw Ω hχ ψ hψ hneg' (fun x _ ↦ hs x) hε (fun e z hz _ ↦ hbar e z hz)
+    ⟨Ω,fun _ ↦ 0,hL Ω⟩
+  refine ⟨χ,Ω,φ,L,hη,hclass,hχ,hi,H,fun x ↦ hlim x ?_,he χ hclass⟩
+  rw [hzero]
+  exact WithBot.zero_ne_bot
+
+assert_no_sorry KAWA.negative_class_barrier
+#print axioms KAWA.negative_class_barrier

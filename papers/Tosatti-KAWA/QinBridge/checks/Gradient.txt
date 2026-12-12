@@ -1,0 +1,38 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem
+open scoped Manifold ContDiff
+
+attribute [local instance] realEuclideanModel_manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [CompactSpace X] [T2Space X]
+  {w : ↥(closedForms n X)}
+local notation "J" => realEuclideanModel n
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; ℝ⟯
+
+example (hw : IsKahler w) (φ : FunR) :
+    gradG (I := J) (realMetric hw) (smoothRealModelEquiv φ) =
+      (2 : ℝ) • kahlerDualField hw (globalDC n X φ) :=
+  gradG_eq_dual_globalDC hw φ
+
+example (hw : IsKahler w) (φ : FunR) (x : X) :
+    Local.Formula.divergenceG (realMetric hw)
+      (gradG (I := J) (realMetric hw) (smoothRealModelEquiv φ)) x =
+      2 * Local.Formula.divergenceG (realMetric hw) (kahlerDualField hw (globalDC n X φ)) x :=
+  divergenceG_gradG_eq_twice_dual_globalDC hw φ x
+
+example (hw : IsKahler w) (φ : FunR) (x : X) :
+    Local.Formula.divergenceG (realMetric hw)
+      (gradG (I := J) (realMetric hw) (smoothRealModelEquiv φ)) x =
+      2 * complexLaplacian hw φ x :=
+  divergenceG_gradG_eq_twice_complexLaplacian hw φ x
+
+assert_no_sorry KAWA.gradG_eq_dual_globalDC
+#print axioms KAWA.gradG_eq_dual_globalDC
+assert_no_sorry KAWA.divergenceG_gradG_eq_twice_dual_globalDC
+#print axioms KAWA.divergenceG_gradG_eq_twice_dual_globalDC
+assert_no_sorry KAWA.divergenceG_gradG_eq_twice_complexLaplacian
+#print axioms KAWA.divergenceG_gradG_eq_twice_complexLaplacian

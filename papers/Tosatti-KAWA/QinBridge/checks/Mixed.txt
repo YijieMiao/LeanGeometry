@@ -1,0 +1,30 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff ENNReal
+attribute [local instance] realEuclideanModel_manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ a : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (hn : 0 < n) (h₀ : IsKahler w₀) (x : X) :
+    mixedRatio hn h₀ a x = metricTrace h₀ a x / (n : ℝ) :=
+  mixedRatio_eq_trace hn h₀ a x
+
+example (hn : 0 < n) (h₀ : IsKahler w₀) :
+    firstMixedIntegral hn h₀ a =
+      (n.factorial : ℝ) * ((∫ x, metricTrace h₀ a x ∂(riemannianVolumeMeasure
+        (realEuclideanModel n) X (realMetric h₀))) / (n : ℝ)) :=
+  firstMixedIntegral_eq hn h₀ a
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (hn : 0 < n) (h₀ : IsKahler w₀)
+    (ha : classOf n X a = -firstChernClass w₀ h₀)
+    {C : ℝ} (hC : ∀ (s : ℝ) (hs : 0 ≤ s), kahlerMetricVolume
+      (hw.kahler_at_time hs ENNReal.ofReal_lt_top) ≤ C) :
+    firstMixedIntegral hn h₀ a = 0 := hw.firstMixed_zero_of_bounded_volume hn h₀ ha hC
+
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.firstMixed_zero_of_bounded_volume
+#print axioms KAWA.IsKahlerRicciFlowOn.firstMixed_zero_of_bounded_volume

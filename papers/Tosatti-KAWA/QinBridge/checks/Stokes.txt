@@ -1,0 +1,66 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff
+attribute [local instance] KAWA.realEuclideanModel_manifold
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w a : ↥(closedForms n X)}
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (hw : IsKahler w) (ha : IsExactForm a) :
+    (∫ x, metricTrace hw a x ∂(riemannianVolumeMeasure (I := realEuclideanModel n) (M := X) (realMetric hw))) = 0 :=
+  integral_metricTrace_exact hw ha
+
+example (hw : IsKahler w) (ha : IsExactForm a)
+    (u : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; ℝ⟯) :
+    complexLaplacian hw u = metricTrace hw a ↔ ddC n X u = a :=
+  exact_poisson_iff_ddC hw ha u
+
+example (hw : IsKahler w) (ha : IsExactForm a) (htr : metricTrace hw a = 0) :
+    a = 0 :=
+  exact_primitive_eq_zero hw ha htr
+
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+local notation "V" => (Fin n → ℂ)
+
+example (hw : IsKahler w) (p : X) {x : X} (hx : x ∈ (chartAt V p).source) :
+    chartGramMatrix (realMetric hw) p x =
+      realGram ((chartModelBasis (EuclideanSpace ℂ (Fin n))).map
+        (euclideanModelEquiv n).symm.toLinearEquiv)
+        (metricMatrix w (achart V p) (chartAt V p x)) :=
+  realMetric_chartGram hw p hx
+
+example (hw : IsKahler w) (p : X) {z : V} (hz : z ∈ (chartAt V p).target) :
+    fderiv ℝ (fun y ↦ Real.log (chartDensityOnE (realMetric hw) p (euclideanModelEquiv n y))) z =
+      fderiv ℝ (fun y ↦ Real.log (metricMatrix w (achart V p) y).det.re) z :=
+  realMetric_log_density hw p hz
+
+example (hw : IsKahler w) (b : ↥(smoothOneForms n X))
+    (ha : ∀ e z, z ∈ e.val.target → a.val e z = extDeriv (b.val e) z) (x : X) :
+    Local.Formula.divergenceG (realMetric hw) (kahlerDualField hw b) x = metricTrace hw a x :=
+  kahler_divergence_eq_trace hw b ha x
+
+assert_no_sorry KAWA.realMetric_chartGram
+#print axioms KAWA.realMetric_chartGram
+
+assert_no_sorry KAWA.realMetric_log_density
+#print axioms KAWA.realMetric_log_density
+
+assert_no_sorry KAWA.kahler_divergence_eq_trace
+#print axioms KAWA.kahler_divergence_eq_trace
+
+assert_no_sorry KAWA.integral_metricTrace_exact
+#print axioms KAWA.integral_metricTrace_exact
+
+assert_no_sorry KAWA.exact_poisson_iff_ddC
+#print axioms KAWA.exact_poisson_iff_ddC
+
+assert_no_sorry KAWA.exact_primitive_eq_zero
+#print axioms KAWA.exact_primitive_eq_zero

@@ -108,6 +108,8 @@ Huang 已确认冻结以下三条完整 Lean 声明，包括隐式参数和类�
 
 ## Tosatti 的 KAWA 讲义
 
-[独立子包](../papers/Tosatti-KAWA/)保留原来的 Lean 4.36.0 工具链及 KAWA 命名空间。其测试与根库的 Lean 4.35.0 构建分开运行。讲义[逐条清单](../papers/Tosatti-KAWA/docs/Checklist.md)记录 52 项编号证明性命题中的 14 项已有完整证明。另有 18 项部分完成，20 项尚未完成。定义、猜想和未编号步骤单列。
+[独立子包](../papers/Tosatti-KAWA/)使用 Lean 4.36.0 和 KAWA 命名空间。根库使用 Lean 4.35.0。子包与 [QinBridge 扩展](../papers/Tosatti-KAWA/QinBridge/)有各自的 Lake 入口、依赖锁和测试。
 
-[公理记录](../papers/Tosatti-KAWA/docs/axioms.tsv)和[引用关系](../papers/Tosatti-KAWA/docs/edges.tsv)覆盖公共入口及负第一陈类补充模块。每条声明的类型可由相应文件复核。详见[独立测试](../papers/Tosatti-KAWA/checks/)和[勘误审阅](../papers/Tosatti-KAWA/docs/Errata.md)。后续先处理引理 2.1 的全局势、定理 3.5 的短时存在、定理 3.11 的高阶估计，再接入定理 3.1 的延拓。
+[逐项清单](../papers/Tosatti-KAWA/docs/Checklist.md)覆盖 52 项编号证明性命题，15 项原结论已证，1 项有反例和完整订正，17 项部分完成，19 项尚未完成。引理 2.1 的[存在性、唯一性和连通性条件](../papers/Tosatti-KAWA/QinBridge/KawaQin/Potential.lean)以及[命题 6.4 的两个方向](../papers/Tosatti-KAWA/QinBridge/KawaQin/CalabiYau.lean)均有公开调用测试。单常数唯一性的连通性差异按反例及订正计一次。
+
+[验证报告](../papers/Tosatti-KAWA/docs/Verification.md)列出构建、独立调用和传递公理核查。一般短时存在、独立于终时的局部高阶估计以及流的延拓仍是定理 3.1 的主要缺口。另见[勘误审阅](../papers/Tosatti-KAWA/docs/Errata.md)。

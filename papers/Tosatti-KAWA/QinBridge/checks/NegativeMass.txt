@@ -1,0 +1,138 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter MeasureTheory
+open scoped Manifold ContDiff Topology
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [CompactSpace X] [T2Space X]
+  {w₀ χ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (h₀ : IsKahler w₀) (hη : IsKahler χ)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) :
+    ∃ A B : ℝ, 0 < A ∧ 0 ≤ B ∧
+      ∀ (w : ℝ → ↥(closedForms n X)) (φ : ℝ → FunR), φ 0 = 0 →
+      (∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) →
+      ∀ t : ℝ, 0 ≤ t → ∀ x : X,
+        -((A+B*t) * Real.exp (-t)) ≤ kahlerLog (w t) Ω x - φ t x :=
+  negative_normalized_speed_lower h₀ hη Ω hχ
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (L : X → ℝ) (hc : Continuous L) :
+    0 < (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω)) ↔ Nonempty X :=
+  integral_positiveVolumeMeasure_exp_pos_iff h₀ Ω hc
+
+example (h₀ : IsKahler w₀) (hw : IsNormalizedFlow w₀ w)
+    (hχ : classOf n X χ = -(2 * Real.pi) • firstChernClass w₀ h₀) :
+    Tendsto (fun t ↦ topPowerIntegral h₀ (w t)) atTop (𝓝 (topPowerIntegral h₀ χ)) :=
+  normalized_topPowerIntegral_tendsto h₀ hw hχ
+
+example (h₀ : IsKahler w₀) (hη : IsKahler χ)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    {φ : ℝ → FunR} (hi : φ 0 = 0)
+    (H : ∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) :
+    TendstoUniformly (fun t x ↦ deriv (fun s ↦ φ s x) t) (fun _ ↦ (0 : ℝ)) atTop :=
+  negative_normalized_speed_tendsto h₀ hη Ω hχ hi H
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) {φ : ℝ → FunR}
+    (H : ∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t)
+    (t : ℝ) (ht : 0 < t) :
+    (∫ x, Real.exp (φ t x + deriv (fun s ↦ φ s x) t) ∂(positiveVolumeMeasure h₀ Ω)) =
+      topPowerIntegral h₀ (w t) :=
+  normalized_exp_integral_eq_topPowerIntegral h₀ Ω H ht
+
+example (h₀ : IsKahler w₀) (hη : IsKahler χ)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    {φ : ℝ → FunR} (hi : φ 0 = 0)
+    (H : ∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) :
+    ∃ L : X → ℝ, Continuous L ∧ TendstoUniformly (fun t x ↦ φ t x) L atTop ∧
+    TendstoUniformly (fun t x ↦ Real.exp (φ t x + deriv (fun s ↦ φ s x) t))
+      (fun x ↦ Real.exp (L x)) atTop ∧
+    Tendsto (fun t ↦ ∫ x, Real.exp (φ t x + deriv (fun s ↦ φ s x) t)
+      ∂(positiveVolumeMeasure h₀ Ω)) atTop
+      (𝓝 (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω))) :=
+  negative_density_and_mass_tendsto h₀ hη Ω hχ hi H
+
+example (h₀ : IsKahler w₀) (hη : IsKahler χ)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    {φ : ℝ → FunR} (hi : φ 0 = 0)
+    (H : ∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) :
+    ∃ L : X → ℝ, Continuous L ∧ TendstoUniformly (fun t x ↦ φ t x) L atTop ∧
+    TendstoUniformly (fun t x ↦ Real.exp (φ t x + deriv (fun s ↦ φ s x) t))
+      (fun x ↦ Real.exp (L x)) atTop ∧
+    Tendsto (fun t ↦ ∫ x, Real.exp (φ t x + deriv (fun s ↦ φ s x) t)
+      ∂(positiveVolumeMeasure h₀ Ω)) atTop
+      (𝓝 (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω))) ∧
+    (0 < (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω)) ↔ Nonempty X) ∧
+    ∀ b : ↥(closedForms n X), classOf n X b = -(2 * Real.pi) • firstChernClass w₀ h₀ →
+      (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω)) = topPowerIntegral h₀ b :=
+  negative_potential_mass h₀ hη Ω hχ hi H
+
+example (h₀ : IsKahler w₀) (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X) :
+    ∃ (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (L : X → ℝ),
+      IsKahler χ ∧ classOf n X χ = -(2 * Real.pi) • firstChernClass w₀ h₀ ∧
+      ricciVolume Ω = -χ ∧
+      ∀ (a₀ : ↥(closedForms n X)) (ha₀ : IsKahler a₀)
+        (w : ℝ → ↥(closedForms n X)), IsNormalizedFlow a₀ w →
+        Continuous L ∧
+        (0 < (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω)) ↔ Nonempty X) ∧
+        (∀ b : ↥(closedForms n X), classOf n X b = -(2 * Real.pi) • firstChernClass w₀ h₀ →
+          (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω)) = topPowerIntegral ha₀ b) ∧
+        ∃ φ : ℝ → FunR, φ 0 = 0 ∧
+          (∀ T : ℝ, 0 < T →
+            SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+            ∀ t ∈ Ico 0 T,
+              w t = Real.exp (-t) • a₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+              IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+                (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) ∧
+          TendstoUniformly (fun t x ↦ φ t x) L atTop ∧
+          TendstoUniformly (fun t x ↦ deriv (fun s ↦ φ s x) t) (fun _ ↦ 0) atTop ∧
+          TendstoUniformly (fun t x ↦ Real.exp (φ t x + deriv (fun s ↦ φ s x) t))
+            (fun x ↦ Real.exp (L x)) atTop ∧
+          Tendsto (fun t ↦ ∫ x, Real.exp (φ t x + deriv (fun s ↦ φ s x) t)
+            ∂(positiveVolumeMeasure h₀ Ω)) atTop
+            (𝓝 (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω))) :=
+  negative_class_limit_mass h₀ hneg
+
+assert_no_sorry KAWA.negative_normalized_speed_lower
+#print axioms KAWA.negative_normalized_speed_lower
+assert_no_sorry KAWA.negative_normalized_speed_tendsto
+#print axioms KAWA.negative_normalized_speed_tendsto
+assert_no_sorry KAWA.integral_positiveVolumeMeasure_exp_pos_iff
+#print axioms KAWA.integral_positiveVolumeMeasure_exp_pos_iff
+assert_no_sorry KAWA.negative_density_and_mass_tendsto
+#print axioms KAWA.negative_density_and_mass_tendsto
+assert_no_sorry KAWA.normalized_topPowerIntegral_tendsto
+#print axioms KAWA.normalized_topPowerIntegral_tendsto
+assert_no_sorry KAWA.normalized_exp_integral_eq_topPowerIntegral
+#print axioms KAWA.normalized_exp_integral_eq_topPowerIntegral
+assert_no_sorry KAWA.negative_potential_mass
+#print axioms KAWA.negative_potential_mass
+assert_no_sorry KAWA.negative_class_limit_mass
+#print axioms KAWA.negative_class_limit_mass

@@ -1,0 +1,97 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter MeasureTheory
+open scoped Manifold ContDiff Topology ComplexOrder MatrixOrder Matrix.Norms.Elementwise
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [CompactSpace X] [T2Space X]
+  {w₀ χ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    {φ : ℝ → FunR} (hi : φ 0 = 0)
+    (H : ∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t)
+    (U : X → ℝ) (hU : ∀ᵐ x ∂(positiveVolumeMeasure h₀ Ω),
+      Tendsto (fun t ↦ Real.exp (φ t x)) atTop (𝓝 (U x))) :
+    Integrable U (positiveVolumeMeasure h₀ Ω) ∧
+    Tendsto (fun t ↦ ∫ x, Real.exp (φ t x) ∂(positiveVolumeMeasure h₀ Ω)) atTop
+      (𝓝 (∫ x, U x ∂(positiveVolumeMeasure h₀ Ω))) ∧
+    Tendsto (fun t ↦ ∫ x, Real.exp (φ t x + deriv (fun s ↦ φ s x) t)
+      ∂(positiveVolumeMeasure h₀ Ω)) atTop (𝓝 (∫ x, U x ∂(positiveVolumeMeasure h₀ Ω))) ∧
+    ∀ b : ↥(closedForms n X), classOf n X b = -(2 * Real.pi) • firstChernClass w₀ h₀ →
+      (∫ x, U x ∂(positiveVolumeMeasure h₀ Ω)) = topPowerIntegral h₀ b :=
+  normalized_mass_of_ae_exp_limit h₀ Ω hχ hi H hU
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    {φ : ℝ → FunR} (hi : φ 0 = 0)
+    (H : ∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) :
+    ∃ U : X → ℝ, (∀ x, 0 ≤ U x) ∧
+      (∀ x, Tendsto (fun t ↦ Real.exp (φ t x)) atTop (𝓝 (U x))) ∧
+      Integrable U (positiveVolumeMeasure h₀ Ω) ∧
+      Tendsto (fun t ↦ ∫ x, Real.exp (φ t x) ∂(positiveVolumeMeasure h₀ Ω)) atTop
+        (𝓝 (∫ x, U x ∂(positiveVolumeMeasure h₀ Ω))) ∧
+      Tendsto (fun t ↦ ∫ x, Real.exp (φ t x + deriv (fun s ↦ φ s x) t)
+        ∂(positiveVolumeMeasure h₀ Ω)) atTop (𝓝 (∫ x, U x ∂(positiveVolumeMeasure h₀ Ω))) ∧
+      ∀ b : ↥(closedForms n X), classOf n X b = -(2 * Real.pi) • firstChernClass w₀ h₀ →
+        (∫ x, U x ∂(positiveVolumeMeasure h₀ Ω)) = topPowerIntegral h₀ b :=
+  normalized_exponential_mass h₀ Ω hχ hi H
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (ψ : X → WithBot ℝ)
+    (hL1 : ∃ (Θ : PositiveVolume n X) (g : X → ℝ), Integrable g (positiveVolumeMeasure h₀ Θ) ∧
+      ∀ᵐ x ∂(positiveVolumeMeasure h₀ Θ), ψ x = (g x : WithBot ℝ)) :
+    positiveVolumeMeasure h₀ Ω {x | ψ x = ⊥} = 0 :=
+  positiveVolumeMeasure_poles_null h₀ Ω ψ hL1
+
+example (h₀ : IsKahler w₀) (hw : IsNormalizedFlow w₀ w)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) (ψ : X → WithBot ℝ)
+    (hψ : UpperSemicontinuous ψ) (hneg : ∀ x, ψ x ≤ 0)
+    (hs : ∀ x, ψ x ≠ ⊥ → ContinuousAt ψ x ∧
+      ContMDiffAt 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ (fun y ↦ (ψ y).unbotD 0) x)
+    {ε : ℝ} (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → ψ (e.val.symm z) ≠ ⊥ →
+      ε • metricMatrix w₀ e z ≤ metricMatrix χ e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((fun y ↦ (ψ y).unbotD 0) ∘ e.val.symm)) z))
+    (hL1 : ∃ (Θ : PositiveVolume n X) (g : X → ℝ), Integrable g (positiveVolumeMeasure h₀ Θ) ∧
+      ∀ᵐ x ∂(positiveVolumeMeasure h₀ Θ), ψ x = (g x : WithBot ℝ)) :
+    positiveVolumeMeasure h₀ Ω {x | ψ x = ⊥} = 0 ∧
+    ∃ (φ : ℝ → FunR) (L : X → ℝ), φ 0 = 0 ∧
+      (∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) ∧
+      (∀ x, ψ x = ⊥ → L x = 0) ∧
+      (∀ x, ψ x ≠ ⊥ → Tendsto (fun t ↦ φ t x) atTop (𝓝 (L x))) ∧
+      Integrable (fun x ↦ Real.exp (L x)) (positiveVolumeMeasure h₀ Ω) ∧
+      Tendsto (fun t ↦ ∫ x, Real.exp (φ t x) ∂(positiveVolumeMeasure h₀ Ω)) atTop
+        (𝓝 (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω))) ∧
+      Tendsto (fun t ↦ ∫ x, Real.exp (φ t x + deriv (fun s ↦ φ s x) t)
+        ∂(positiveVolumeMeasure h₀ Ω)) atTop
+        (𝓝 (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω))) ∧
+      (0 < (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω)) ↔ Nonempty X) ∧
+      ∀ b : ↥(closedForms n X), classOf n X b = -(2 * Real.pi) • firstChernClass w₀ h₀ →
+        (∫ x, Real.exp (L x) ∂(positiveVolumeMeasure h₀ Ω)) = topPowerIntegral h₀ b :=
+  normalized_limit_mass_with_barrier h₀ hw Ω hχ ψ hψ hneg hs hε hbar hL1
+
+assert_no_sorry KAWA.normalized_mass_of_ae_exp_limit
+#print axioms KAWA.normalized_mass_of_ae_exp_limit
+assert_no_sorry KAWA.normalized_exponential_mass
+#print axioms KAWA.normalized_exponential_mass
+assert_no_sorry KAWA.positiveVolumeMeasure_poles_null
+#print axioms KAWA.positiveVolumeMeasure_poles_null
+assert_no_sorry KAWA.normalized_limit_mass_with_barrier
+#print axioms KAWA.normalized_limit_mass_with_barrier

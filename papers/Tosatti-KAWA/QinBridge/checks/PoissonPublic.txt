@@ -1,0 +1,55 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open scoped Manifold ContDiff
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w a : ↥(closedForms n X)}
+
+example [ConnectedSpace X] (hw : IsKahler w) (ha : IsExactForm a) :
+    ∃ u : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; ℝ⟯, ddC n X u = a :=
+  connected_exact_potential hw ha
+
+example [PreconnectedSpace X] (hw : IsKahler w) (ha : IsExactForm a) :
+    ∃ u : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; ℝ⟯, ddC n X u = a ∧
+      ∀ v : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; ℝ⟯, ddC n X v = a →
+        ∃ c : ℝ, ∀ x, v x = u x + c :=
+  ddbar_lemma hw ha
+
+assert_no_sorry KAWA.connected_exact_potential
+#print axioms KAWA.connected_exact_potential
+assert_no_sorry KAWA.ddbar_lemma
+#print axioms KAWA.ddbar_lemma
+
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; ℝ⟯
+
+example (hw : IsKahler w) (ha : IsExactForm a) :
+    ∃ u : FunR, ddC n X u = a ∧ ∀ v : FunR, ddC n X v = a →
+      ∀ x : X, ∃ c : ℝ, ∀ y ∈ connectedComponent x, v y = u y + c :=
+  ddbar_lemma_on_components hw ha
+
+example (hw : IsKahler w) (ha : IsExactForm a) :
+    (∃ u : FunR, ddC n X u = a ∧ ∀ v : FunR, ddC n X v = a →
+      ∃ c : ℝ, ∀ x, v x = u x + c) ↔ PreconnectedSpace X :=
+  ddbar_lemma_iff_preconnected hw ha
+
+example (hw : IsKahler w) : IsExactForm a ↔ ∃ u : FunR, a = ddC n X u :=
+  isExactForm_iff_exists_ddC hw
+
+example (hw : IsKahler w) : Function.Injective (h11ToDeRham n X) :=
+  h11ToDeRham_injective hw
+
+example (hw : IsKahler w) (ha : IsExactForm a) :
+    ∃ u : FunR, ddC n X u = a := exists_exact_potential hw ha
+assert_no_sorry KAWA.exists_exact_potential
+#print axioms KAWA.exists_exact_potential
+assert_no_sorry KAWA.ddbar_lemma_on_components
+#print axioms KAWA.ddbar_lemma_on_components
+assert_no_sorry KAWA.ddbar_lemma_iff_preconnected
+#print axioms KAWA.ddbar_lemma_iff_preconnected
+assert_no_sorry KAWA.isExactForm_iff_exists_ddC
+#print axioms KAWA.isExactForm_iff_exists_ddC
+assert_no_sorry KAWA.h11ToDeRham_injective
+#print axioms KAWA.h11ToDeRham_injective

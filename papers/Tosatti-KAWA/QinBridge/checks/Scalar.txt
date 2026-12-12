@@ -1,0 +1,39 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+open DifferentialGeometry.Geometry.Operator
+open scoped Manifold ContDiff
+
+attribute [local instance] KAWA.realEuclideanModel_manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w a : ↥(closedForms n X)}
+local notation "J" => realEuclideanModel n
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (hw : IsKahler w) (ha : IsExactForm a) :
+    (∫ x, smoothRealModelEquiv ((2 : ℝ) • metricTrace hw a) x
+      ∂(riemannianVolumeMeasure J X (realMetric hw))) = 0 :=
+  integral_twice_trace_eq_zero hw ha
+
+example (hw : IsKahler w) (ha : IsExactForm a) (u : C^∞⟮J, X; ℝ⟯) :
+    (∀ x, Formula.divergenceG (realMetric hw) (gradG (I := J) (realMetric hw) u) x =
+      smoothRealModelEquiv ((2 : ℝ) • metricTrace hw a) x) ↔
+        ddC n X (smoothRealModelEquiv.symm u) = a :=
+  real_poisson_iff_potential hw ha u
+
+example (hw : IsKahler w) (ha : IsExactForm a) (hn : n = 0) : a = 0 :=
+  exact_zero_dimensional hw ha hn
+
+assert_no_sorry KAWA.integral_twice_trace_eq_zero
+#print axioms KAWA.integral_twice_trace_eq_zero
+
+assert_no_sorry KAWA.real_poisson_iff_potential
+#print axioms KAWA.real_poisson_iff_potential
+
+assert_no_sorry KAWA.exact_zero_dimensional
+#print axioms KAWA.exact_zero_dimensional

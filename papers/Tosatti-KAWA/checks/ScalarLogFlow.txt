@@ -1,0 +1,70 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set
+open scoped Manifold ContDiff
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable {T : ℝ} {w : ℝ → ↥(closedForms n X)} {w₀ χ : ↥(closedForms n X)}
+variable {f : X × ℝ → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (hf : SmoothScalarFamily (n := n) f T) (x : X) :
+    ContDiffOn ℝ ∞ (fun t ↦ f (x,t)) (Ico 0 T) := hf.contDiffOn_time x
+
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+
+example (hf : SmoothScalarFamily (n := n) f T) {t : ℝ} (ht : t ∈ Ico 0 T) :
+    ContMDiff 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (fun x ↦ f (x,t)) :=
+  hf.contMDiff_slice ht
+
+example (w₀ χ : ↥(closedForms n X)) {φ : ℝ → FunR}
+    (hf : SmoothScalarFamily (n := n) (fun p ↦ φ p.2 p.1) T) :
+    SmoothMetricFamily (fun t ↦ w₀ + t • χ + ddC n X (φ t)) T :=
+  smoothMetricFamily_of_potential w₀ χ hf
+
+variable [T2Space X] [CompactSpace X]
+
+example (hw : SmoothMetricFamily w T) (h₀ : IsKahler (w 0)) (Ω : PositiveVolume n X)
+    (hc : ∀ (e : Chart n X) z, z ∈ e.val.target → ContinuousOn
+      (fun t ↦ Real.log ((n.factorial : ℝ) * (metricMatrix (w t) e z).det.re /
+        Ω.density e z)) (Ico 0 T)) :
+    ∀ t ∈ Ico 0 T, IsKahler (w t) :=
+  hw.isKahler_of_continuous_logdet h₀ Ω hc
+
+example (h₀ : IsKahler w₀) (hT : 0 < T) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) :
+    (∃ w, IsKahlerRicciFlow w₀ w T) ↔
+      ∃ f : X × ℝ → ℝ, SmoothScalarFamily (n := n) f T ∧
+        (∀ x, f (x,0) = 0) ∧ ∀ t ∈ Ico 0 T, ∀ (e : Chart n X) z, z ∈ e.val.target →
+          HasDerivWithinAt (fun s ↦ f (e.val.symm z,s))
+            (Real.log ((n.factorial : ℝ) *
+              (metricMatrix w₀ e z + t • metricMatrix χ e z +
+                leviMatrix (fderiv ℝ (fderiv ℝ (fun y ↦ f (e.val.symm y,t))) z)).det.re /
+              Ω.density e z)) (Ico 0 T) t :=
+  exists_flow_iff_scalar_log h₀ hT Ω hχ
+
+assert_no_sorry KAWA.SmoothScalarFamily.contDiffOn_time
+#print axioms KAWA.SmoothScalarFamily.contDiffOn_time
+assert_no_sorry KAWA.SmoothScalarFamily.contMDiff_slice
+#print axioms KAWA.SmoothScalarFamily.contMDiff_slice
+assert_no_sorry KAWA.smoothMetricFamily_of_potential
+#print axioms KAWA.smoothMetricFamily_of_potential
+assert_no_sorry KAWA.SmoothMetricFamily.isKahler_of_continuous_logdet
+#print axioms KAWA.SmoothMetricFamily.isKahler_of_continuous_logdet
+assert_no_sorry KAWA.exists_flow_iff_scalar_log
+#print axioms KAWA.exists_flow_iff_scalar_log
+
+example (h₀ : IsKahler w₀) :
+    0 < flowTime w₀ ↔ ∃ T : ℝ, 0 < T ∧
+      ∃ f : X × ℝ → ℝ, SmoothScalarFamily (n := n) f T ∧
+        (∀ x, f (x,0) = 0) ∧ ∀ t ∈ Ico 0 T, ∀ (e : Chart n X) z, z ∈ e.val.target →
+          HasDerivWithinAt (fun s ↦ f (e.val.symm z,s))
+            (Real.log ((metricMatrix w₀ e z - t • metricMatrix (ricciForm w₀ h₀) e z +
+                leviMatrix (fderiv ℝ (fderiv ℝ (fun y ↦ f (e.val.symm y,t))) z)).det.re /
+              (metricMatrix w₀ e z).det.re)) (Ico 0 T) t :=
+  flowTime_pos_iff_scalar_log h₀
+
+assert_no_sorry KAWA.flowTime_pos_iff_scalar_log
+#print axioms KAWA.flowTime_pos_iff_scalar_log

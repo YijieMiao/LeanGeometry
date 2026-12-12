@@ -1,0 +1,24 @@
+name = "KawaQin"
+version = "0.1.0"
+defaultTargets = ["KawaQin"]
+testDriver = "KawaQinTests"
+
+[[require]]
+name = "KAWA"
+path = ".."
+
+[[require]]
+name = "DifferentialGeometry"
+git = "https://github.com/qinz1yang/differential-geometry.git"
+rev = "260d78bde1734eea2c25ed8b015c254d680f481f"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "KawaQin"
+
+[[lean_lib]]
+name = "KawaQinTests"

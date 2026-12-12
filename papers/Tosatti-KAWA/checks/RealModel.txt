@@ -1,0 +1,52 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open scoped ContDiff Manifold
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+
+noncomputable example : (Fin n → ℂ) ≃L[ℝ] EuclideanSpace ℂ (Fin n) :=
+  euclideanModelEquiv n
+
+noncomputable example : ModelWithCorners ℝ (EuclideanSpace ℂ (Fin n)) (Fin n → ℂ) :=
+  realEuclideanModel n
+
+example (v : Fin n → ℂ) (i : Fin n) : realEuclideanModel n v i = v i :=
+  realEuclideanModel_apply n v i
+
+example : (realEuclideanModel n).Boundaryless := realEuclideanModel_boundaryless n
+
+example [NeZero n] : NeZero (Module.finrank ℝ (EuclideanSpace ℂ (Fin n))) :=
+  realEuclideanModel_finrank_ne_zero n
+
+example [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] : IsManifold (realEuclideanModel n) ∞ X :=
+  realEuclideanModel_manifold
+
+noncomputable example : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; ℝ⟯ ≃ C^∞⟮realEuclideanModel n, X; ℝ⟯ :=
+  smoothRealModelEquiv
+
+example (f : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; ℝ⟯) (x : X) : smoothRealModelEquiv f x = f x :=
+  smoothRealModelEquiv_apply f x
+
+example (f : C^∞⟮realEuclideanModel n, X; ℝ⟯) (x : X) :
+    (smoothRealModelEquiv (n := n) (X := X)).symm f x = f x :=
+  smoothRealModelEquiv_symm_apply f x
+assert_no_sorry KAWA.euclideanModelEquiv
+#print axioms KAWA.euclideanModelEquiv
+assert_no_sorry KAWA.realEuclideanModel
+#print axioms KAWA.realEuclideanModel
+assert_no_sorry KAWA.realEuclideanModel_apply
+#print axioms KAWA.realEuclideanModel_apply
+assert_no_sorry KAWA.realEuclideanModel_boundaryless
+#print axioms KAWA.realEuclideanModel_boundaryless
+assert_no_sorry KAWA.realEuclideanModel_finrank_ne_zero
+#print axioms KAWA.realEuclideanModel_finrank_ne_zero
+assert_no_sorry KAWA.realEuclideanModel_manifold
+#print axioms KAWA.realEuclideanModel_manifold
+assert_no_sorry KAWA.smoothRealModelEquiv
+#print axioms KAWA.smoothRealModelEquiv
+assert_no_sorry KAWA.smoothRealModelEquiv_apply
+#print axioms KAWA.smoothRealModelEquiv_apply
+assert_no_sorry KAWA.smoothRealModelEquiv_symm_apply
+#print axioms KAWA.smoothRealModelEquiv_symm_apply

@@ -1,0 +1,31 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set TopologicalSpace
+open scoped Manifold ContDiff
+
+universe u
+
+variable {n : ℕ} {X : Type u} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w a : ↥(closedForms n X)}
+
+example (U : Opens X) [hU : Nonempty U] [CompactSpace U]
+    (hw : IsKahler w) (ha : IsExactForm a) :
+    ∃ w' a' : ↥(closedForms n U), IsKahler w' ∧ IsExactForm a' ∧
+      ∀ e : Chart n U, ∃ f : Chart n X, e.val = f.val.subtypeRestr hU ∧
+        ∀ z ∈ e.val.target, w'.val e z = w.val f z ∧ a'.val e z = a.val f z :=
+  exists_kahler_exact_restriction U hw ha
+
+example (h : ∀ (Y : Type u) [TopologicalSpace Y] [ChartedSpace (Fin n → ℂ) Y]
+    [IsManifold 𝓘(ℂ, Fin n → ℂ) ω Y] [T2Space Y] [CompactSpace Y] [ConnectedSpace Y],
+    ∀ w' a' : ↥(closedForms n Y), IsKahler w' → IsExactForm a' →
+      ∃ φ : C^∞⟮𝓘(ℝ, Fin n → ℂ), Y; 𝓘(ℝ, ℝ), ℝ⟯, ddC n Y φ = a')
+    (hw : IsKahler w) (ha : IsExactForm a) :
+    ∃ φ : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯, ddC n X φ = a :=
+  exists_ddC_of_connected h hw ha
+
+assert_no_sorry KAWA.exists_kahler_exact_restriction
+#print axioms KAWA.exists_kahler_exact_restriction
+assert_no_sorry KAWA.exists_ddC_of_connected
+#print axioms KAWA.exists_ddC_of_connected

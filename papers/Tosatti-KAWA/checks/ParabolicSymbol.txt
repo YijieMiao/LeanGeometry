@@ -1,0 +1,51 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Matrix Set
+open scoped ComplexOrder Manifold ContDiff
+
+variable {n : ℕ}
+local notation "Cov" => ((Fin n → ℂ) →L[ℝ] ℝ)
+local notation "Mat" => Matrix (Fin n) (Fin n) ℂ
+
+example (D : Cov) :
+    leviMatrix (D.smulRight D) = vecMulVec (star (partialCoeffs D)) (partialCoeffs D) :=
+  leviMatrix_covector_square D
+
+example {A : Mat} (hA : A.PosDef) {D : Cov} (hD : D ≠ 0) :
+    0 < (A⁻¹ * leviMatrix (D.smulRight D)).trace :=
+  complexLaplacian_symbol_pos hA hD
+
+example {A : Mat} (hA : A.PosDef) (D : Cov) {ρ : ℝ} (hρ : 0 < ρ) :
+    HasDerivAt (fun t : ℝ ↦ Real.log
+      ((n.factorial : ℝ) * (A + t • leviMatrix (D.smulRight D)).det.re / ρ))
+      (A⁻¹ * leviMatrix (D.smulRight D)).trace.re 0 :=
+  kahlerLog_symbol hA D hρ
+
+example {K : Set Mat} (hK : IsCompact K) (hp : ∀ A ∈ K, A.PosDef) :
+    ∃ c : ℝ, 0 < c ∧ ∀ A ∈ K, ∀ D : Cov,
+      c * ‖D‖ ^ 2 ≤ (A⁻¹ * leviMatrix (D.smulRight D)).trace.re :=
+  complexLaplacian_symbol_lower_bound hK hp
+
+example {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+    [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+    {w : ℝ → ↥(closedForms n X)} {T : ℝ} (hw : SmoothMetricFamily w T)
+    (hp : ∀ t ∈ Ico 0 T, IsKahler (w t)) (e : Chart n X)
+    {S : Set (ℝ × (Fin n → ℂ))} (hS : IsCompact S) (hs : S ⊆ Ico 0 T ×ˢ e.val.target) :
+    ∃ c : ℝ, 0 < c ∧ ∀ p ∈ S, ∀ D : Cov, ∀ Ω : PositiveVolume n X,
+      let A := metricMatrix (w p.1) e p.2
+      c * ‖D‖ ^ 2 ≤ deriv (fun r : ℝ ↦ Real.log
+        ((n.factorial : ℝ) * (A + r • leviMatrix (D.smulRight D)).det.re /
+          Ω.density e p.2)) 0 :=
+  hw.kahlerLog_symbol_lower_bound hp e hS hs
+
+assert_no_sorry KAWA.leviMatrix_covector_square
+#print axioms KAWA.leviMatrix_covector_square
+assert_no_sorry KAWA.complexLaplacian_symbol_pos
+#print axioms KAWA.complexLaplacian_symbol_pos
+assert_no_sorry KAWA.kahlerLog_symbol
+#print axioms KAWA.kahlerLog_symbol
+assert_no_sorry KAWA.complexLaplacian_symbol_lower_bound
+#print axioms KAWA.complexLaplacian_symbol_lower_bound
+assert_no_sorry KAWA.SmoothMetricFamily.kahlerLog_symbol_lower_bound
+#print axioms KAWA.SmoothMetricFamily.kahlerLog_symbol_lower_bound

@@ -1,0 +1,15 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Polynomial MeasureTheory
+example {α : Type*} [MeasurableSpace α] {μ : Measure α} {n : ℕ}
+    {p : α → Polynomial ℝ}
+    (hdeg : ∀ x, (p x).degree < ↑(n+1))
+    (hi : ∀ t, Integrable (fun x ↦ (p x).eval t) μ)
+    {c : ℝ} (hc : ∀ t, (∫ x, (p x).eval t ∂μ) = c)
+    {k : ℕ} (hk : k ≠ 0) :
+    (∫ x, (p x).coeff k ∂μ) = 0 :=
+  integral_coeff_eq_zero_of_constant hdeg hi hc hk
+
+assert_no_sorry KAWA.integral_coeff_eq_zero_of_constant
+#print axioms KAWA.integral_coeff_eq_zero_of_constant

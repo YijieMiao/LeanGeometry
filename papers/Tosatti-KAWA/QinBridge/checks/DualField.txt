@@ -1,0 +1,39 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Bundle DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+open scoped Manifold ContDiff
+
+attribute [local instance] KAWA.realEuclideanModel_manifold
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w a : ↥(closedForms n X)}
+local notation "V" => (Fin n → ℂ)
+local notation "J" => realEuclideanModel n
+
+example (hw : IsKahler w) (b : ↥(smoothOneForms n X))
+    (g : SmoothRiemannianMetric J X) (x : X) :
+    Formula.divergenceG g (kahlerDualField hw b) x =
+      LinearMap.trace ℝ V
+        (fderiv ℝ (kahlerDual hw b (achart V x)) (chartAt V x x)).toLinearMap +
+      fderiv ℝ (fun y ↦ Real.log (chartDensityOnE g x (euclideanModelEquiv n y)))
+        (chartAt V x x) (kahlerDual hw b (achart V x) (chartAt V x x)) :=
+  kahlerDualField_divergence hw b g x
+
+example (hw : IsKahler w) (b : ↥(smoothOneForms n X)) (g : SmoothRiemannianMetric J X) (x : X)
+    (ha : a.val (achart V x) (chartAt V x x) =
+      extDeriv (b.val (achart V x)) (chartAt V x x)) :
+    Formula.divergenceG g (kahlerDualField hw b) x - metricTrace hw a x =
+      fderiv ℝ (fun y ↦ Real.log (chartDensityOnE g x (euclideanModelEquiv n y)))
+        (chartAt V x x) (kahlerDual hw b (achart V x) (chartAt V x x)) -
+      fderiv ℝ (fun y ↦ Real.log (metricMatrix w (achart V x) y).det.re)
+        (chartAt V x x) (kahlerDual hw b (achart V x) (chartAt V x x)) :=
+  kahlerDualField_divergence_sub_metricTrace hw b g x ha
+
+assert_no_sorry KAWA.kahlerDualField_divergence
+assert_no_sorry KAWA.kahlerDualField_divergence_sub_metricTrace
+#print axioms KAWA.kahlerDualField_divergence
+#print axioms KAWA.kahlerDualField_divergence_sub_metricTrace

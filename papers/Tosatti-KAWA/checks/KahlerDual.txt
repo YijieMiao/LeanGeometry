@@ -1,0 +1,62 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA
+open scoped Manifold ContDiff
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [CompactSpace X] [T2Space X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+  {w : ↥(closedForms n X)} (hw : IsKahler w) (b : ↥(smoothOneForms n X))
+  (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target)
+local notation "V" => (Fin n → ℂ)
+
+include hw hz in
+example : (w.val e z).curryLeft.IsInvertible :=
+  kahler_contraction_invertible hw e hz
+
+noncomputable example : Chart n X → V → V := kahlerDual hw b
+
+include hz
+
+example : (w.val e z).curryLeft (kahlerDual hw b e z) = b.val e z :=
+  kahlerDual_contraction hw b e hz
+
+example (u : V) (hu : (w.val e z).curryLeft u = b.val e z) :
+    u = kahlerDual hw b e z :=
+  kahlerDual_unique hw b e hz hu
+
+example : ContDiffAt ℝ ∞ (kahlerDual hw b e) z :=
+  kahlerDual_smooth hw b e hz
+
+example (f : Chart n X) (hx : e.val.symm z ∈ f.val.source) :
+    fderiv ℂ (f.val ∘ e.val.symm) z (kahlerDual hw b e z) =
+      kahlerDual hw b f (f.val (e.val.symm z)) :=
+  kahlerDual_change hw b e f hz hx
+
+example (v p : V) :
+    extDeriv (b.val e) z ![v, p] =
+      fderiv ℝ (w.val e) z (kahlerDual hw b e z) ![v, p] +
+      w.val e z ![fderiv ℝ (kahlerDual hw b e) z v, p] +
+      w.val e z ![v, fderiv ℝ (kahlerDual hw b e) z p] :=
+  kahlerDual_cartan hw b e hz v p
+
+example (φ : C^∞⟮𝓘(ℝ, V), X; ℝ⟯) (v : V) :
+    2 * w.val e z ![kahlerDual hw (globalDC n X φ) e z, Complex.I • v] =
+      fderiv ℝ (φ ∘ e.val.symm) z v :=
+  kahlerDual_globalDC hw φ e hz v
+
+assert_no_sorry KAWA.kahler_contraction_invertible
+#print axioms KAWA.kahler_contraction_invertible
+assert_no_sorry KAWA.kahlerDual
+#print axioms KAWA.kahlerDual
+assert_no_sorry KAWA.kahlerDual_contraction
+#print axioms KAWA.kahlerDual_contraction
+assert_no_sorry KAWA.kahlerDual_unique
+#print axioms KAWA.kahlerDual_unique
+assert_no_sorry KAWA.kahlerDual_smooth
+#print axioms KAWA.kahlerDual_smooth
+assert_no_sorry KAWA.kahlerDual_change
+#print axioms KAWA.kahlerDual_change
+assert_no_sorry KAWA.kahlerDual_cartan
+#print axioms KAWA.kahlerDual_cartan
+assert_no_sorry KAWA.kahlerDual_globalDC
+#print axioms KAWA.kahlerDual_globalDC

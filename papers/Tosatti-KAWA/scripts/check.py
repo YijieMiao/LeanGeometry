@@ -9,14 +9,19 @@ import subprocess
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--kernel", action="store_true", help="also run leanchecker per nonempty module")
+parser.add_argument("--audit-only", action="store_true", help="only audit declarations and dependency edges")
 parser.add_argument("--jobs", type=int, default=2)
 args = parser.parse_args()
-os.chdir(Path(__file__).resolve().parents[1])
+is_bridge = Path("KawaQin.lean").is_file()
+if not is_bridge:
+    os.chdir(Path(__file__).resolve().parents[1])
 if "LEAN_PATH" not in os.environ:
     raise SystemExit("Use lake env python3 scripts/check.py")
 os.environ["LEAN_NUM_THREADS"] = "1"
 expected = {"KAWANegative", "LeanWorkspace.KAWA"}
 expected.update("LeanWorkspace.KAWA." + p.stem for p in Path("LeanWorkspace/KAWA").glob("*.lean"))
+if is_bridge:
+    expected = {"KawaQin"} | {"KawaQin." + p.stem for p in Path("KawaQin").glob("*.lean")}
 logs = Path(".lake/audit")
 logs.mkdir(parents=True, exist_ok=True)
 
@@ -78,9 +83,13 @@ for m,n,a in sorted(rows):
 (logs / "axioms.tsv").write_text("".join(table))
 edges = lean(Path("checks/edges.txt"))
 pairs = sorted(re.findall(r"^EDGE (\S+) (\S+)$", edges, re.M))
-if not any(a == "KAWA.negative_uniform_rescaled" for a,_ in pairs):
-    raise SystemExit("Missing negative curvature dependencies")
+witness = "KAWA.integral_metricTrace_exact" if is_bridge else "KAWA.negative_uniform_rescaled"
+if not any(a == witness for a,_ in pairs):
+    raise SystemExit("Missing dependencies for " + witness)
 (logs / "edges.tsv").write_text("declaration\tuses\n" + "".join(f"{a}\t{b}\n" for a,b in pairs))
+if args.audit_only:
+    print(f"{len(rows)} declarations in {len(modules)} modules, {len(pairs)} edges. No test files replayed.")
+    raise SystemExit(0)
 tests = sorted(set(Path("checks").glob("*.txt")) - {Path("checks/edges.txt"), Path("checks/inspect.txt")})
 tests.extend(sorted(Path("review").glob("*.txt")))
 with ThreadPoolExecutor(max_workers=args.jobs) as pool:

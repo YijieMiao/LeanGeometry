@@ -1,0 +1,97 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Bundle Manifold Complex
+open scoped Manifold ContDiff
+
+variable {n : ℕ}
+local notation "V" => (Fin n → ℂ)
+local notation "E" => EuclideanSpace ℂ (Fin n)
+local notation "J" => realEuclideanModel n
+
+noncomputable example :
+    (V [⋀^Fin 2]→L[ℝ] ℝ) →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
+  realMetricPairing
+
+example (a : V [⋀^Fin 2]→L[ℝ] ℝ) (u v : E) :
+    realMetricPairing a u v =
+      a ![(euclideanModelEquiv n).symm u, I • (euclideanModelEquiv n).symm v] :=
+  realMetricPairing_apply a u v
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+
+noncomputable example (w : ↥(closedForms n X)) (x : X) :
+    TangentSpace J x →L[ℝ] TangentSpace J x →L[ℝ] ℝ :=
+  realMetricAt w x
+
+example (w : ↥(closedForms n X)) (x : X) (u v : TangentSpace J x) :
+    realMetricAt w x u v =
+      w.val (achart V x) (chartAt V x x)
+        ![(euclideanModelEquiv n).symm u, I • (euclideanModelEquiv n).symm v] :=
+  realMetricAt_apply w x u v
+
+example (w : ↥(closedForms n X)) (x : X) (u v : TangentSpace J x) :
+    realMetricAt w x u v = realMetricAt w x v u :=
+  realMetricAt_symm w x u v
+
+variable [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+
+attribute [local instance] realEuclideanModel_manifold
+
+example {p x : X} (hx : x ∈ (chartAt V p).source) (u : E) :
+    (euclideanModelEquiv n).symm ((trivializationAt E (TangentSpace J) p).symmL ℝ x u) =
+      fderiv ℂ (chartAt V x ∘ (chartAt V p).symm) (chartAt V p x)
+        ((euclideanModelEquiv n).symm u) :=
+  realModel_symmL hx u
+
+example (w : ↥(closedForms n X)) {p x : X} (hx : x ∈ (chartAt V p).source) (u v : E) :
+    realMetricAt w x ((trivializationAt E (TangentSpace J) p).symmL ℝ x u)
+      ((trivializationAt E (TangentSpace J) p).symmL ℝ x v) =
+      realMetricPairing (w.val (achart V p) (chartAt V p x)) u v :=
+  realMetricAt_chart w hx u v
+
+variable [CompactSpace X] [T2Space X] {w : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (x : X) (u : TangentSpace J x) (hu : u ≠ 0) :
+    0 < realMetricAt w x u u :=
+  realMetricAt_pos hw x u hu
+
+noncomputable example (hw : IsKahler w) :
+    Bundle.ContMDiffRiemannianMetric J ∞ E (TangentSpace J : X → Type _) :=
+  realMetric hw
+
+example (hw : IsKahler w) (x : X) (u v : TangentSpace J x) :
+    (realMetric hw).inner x u v =
+      w.val (achart V x) (chartAt V x x)
+        ![(euclideanModelEquiv n).symm u, I • (euclideanModelEquiv n).symm v] :=
+  realMetric_inner hw x u v
+
+example (hw : IsKahler w) {p x : X} (hx : x ∈ (chartAt V p).source) (u v : E) :
+    (realMetric hw).inner x ((trivializationAt E (TangentSpace J) p).symmL ℝ x u)
+      ((trivializationAt E (TangentSpace J) p).symmL ℝ x v) =
+      w.val (achart V p) (chartAt V p x)
+        ![(euclideanModelEquiv n).symm u, I • (euclideanModelEquiv n).symm v] :=
+  realMetric_inner_chart hw hx u v
+
+assert_no_sorry KAWA.realMetricPairing
+#print axioms KAWA.realMetricPairing
+assert_no_sorry KAWA.realMetricPairing_apply
+#print axioms KAWA.realMetricPairing_apply
+assert_no_sorry KAWA.realMetricAt
+#print axioms KAWA.realMetricAt
+assert_no_sorry KAWA.realMetricAt_apply
+#print axioms KAWA.realMetricAt_apply
+assert_no_sorry KAWA.realMetricAt_symm
+#print axioms KAWA.realMetricAt_symm
+assert_no_sorry KAWA.realModel_symmL
+#print axioms KAWA.realModel_symmL
+assert_no_sorry KAWA.realMetricAt_chart
+#print axioms KAWA.realMetricAt_chart
+assert_no_sorry KAWA.realMetricAt_pos
+#print axioms KAWA.realMetricAt_pos
+assert_no_sorry KAWA.realMetric
+#print axioms KAWA.realMetric
+assert_no_sorry KAWA.realMetric_inner
+#print axioms KAWA.realMetric_inner
+assert_no_sorry KAWA.realMetric_inner_chart
+#print axioms KAWA.realMetric_inner_chart

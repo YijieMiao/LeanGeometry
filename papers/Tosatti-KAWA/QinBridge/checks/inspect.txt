@@ -1,0 +1,18 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open Lean Elab Command
+run_cmd do
+  let env ← getEnv
+  for modName in env.header.moduleNames, mod in env.header.moduleData do
+    if (`KawaQin).isPrefixOf modName then
+      logInfo m!"MODULE {modName} {mod.constNames.size}"
+      for name in mod.constNames do
+        let ax ← liftCoreM (Lean.collectAxioms name)
+        for a in ax do
+          unless [``propext, ``Classical.choice, ``Quot.sound].contains a do
+            throwError "Forbidden axiom {a} at {name}"
+        logInfo m!"AX {modName} {name} {ax}"
+        let id := mkIdent name
+        do
+          elabCommand (← `(assert_no_sorry $id:ident))
+        elabCommand (← `(#print axioms $id:ident))

@@ -1,0 +1,24 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff
+
+attribute [local instance] realEuclideanModel_manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w a : ↥(closedForms n X)}
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (hw : IsKahler w) (ha : IsNef n X (classOf n X a))
+    (hI : (∫ x, metricTrace hw a x ∂(riemannianVolumeMeasure
+      (realEuclideanModel n) X (realMetric hw))) = 0) :
+    classOf n X a = 0 := nef_class_zero_of_trace_integral_zero hw ha hI
+
+example (hn : 0 < n) (hw : IsKahler w) (ha : IsNef n X (classOf n X a)) :
+    firstMixedIntegral hn hw a = 0 ↔ classOf n X a = 0 :=
+  firstMixed_eq_zero_iff_of_nef hn hw ha
+
+assert_no_sorry KAWA.firstMixed_eq_zero_iff_of_nef
+#print axioms KAWA.nef_class_zero_of_trace_integral_zero

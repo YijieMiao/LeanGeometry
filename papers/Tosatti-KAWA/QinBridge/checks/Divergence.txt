@@ -1,0 +1,36 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Bundle DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+open scoped Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+example (x : M) (U : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (y : E) :
+    fieldInChart x U y = (trivializationAt E (TangentSpace I) x
+      ⟨(extChartAt I x).symm y, U ((extChartAt I x).symm y)⟩).2 :=
+  rfl
+
+example [I.Boundaryless] (x : M) (U : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
+    {y : E} (hy : y ∈ (extChartAt I x).target) :
+    DifferentiableAt ℝ (fieldInChart x U) y :=
+  fieldInChart_differentiableAt x U hy
+
+example [I.Boundaryless] (g : SmoothRiemannianMetric I M)
+    (U : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
+    Formula.divergenceG g U x =
+      LinearMap.trace ℝ E (fderiv ℝ (fieldInChart x U) (extChartAt I x x)).toLinearMap +
+      fderiv ℝ (fun y ↦ Real.log (chartDensityOnE g x y)) (extChartAt I x x)
+        (fieldInChart x U (extChartAt I x x)) :=
+  divergenceG_eq_trace_add_log_density g U x
+
+assert_no_sorry KAWA.fieldInChart
+assert_no_sorry KAWA.fieldInChart_differentiableAt
+assert_no_sorry KAWA.divergenceG_eq_trace_add_log_density
+#print axioms KAWA.fieldInChart
+#print axioms KAWA.fieldInChart_differentiableAt
+#print axioms KAWA.divergenceG_eq_trace_add_log_density

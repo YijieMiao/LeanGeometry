@@ -1,0 +1,25 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+
+open KAWA MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff
+attribute [local instance] realEuclideanModel_manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w a : ↥(closedForms n X)}
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (hw : IsKahler w) (ha : IsNef n X (classOf n X a)) (t : ℝ) (ht : 0 ≤ t) :
+    classOf n X (w + t • a) ∈ kahlerCone n X := kahler_ray_of_nef hw ha t ht
+
+example (hw : IsKahler w) (ha : IsNef n X (classOf n X a)) :
+    0 ≤ ∫ x, metricTrace hw a x ∂(riemannianVolumeMeasure (realEuclideanModel n) X (realMetric hw)) :=
+  integral_trace_nonneg_of_nef hw ha
+
+example (hw : IsKahler w) (ha : IsNef n X (classOf n X a))
+    (h : metricTrace hw a = 0) : a = 0 := zero_of_primitive_nef hw ha h
+
+assert_no_sorry KAWA.zero_of_primitive_nef
+#print axioms KAWA.integral_trace_nonneg_of_nef

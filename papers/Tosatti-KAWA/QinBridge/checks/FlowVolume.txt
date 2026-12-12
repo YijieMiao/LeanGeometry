@@ -1,0 +1,45 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff ENNReal
+attribute [local instance] realEuclideanModel_manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ a : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+  {τ : ℝ≥0∞} {t : ℝ}
+private local instance : MeasurableSpace X := borel X
+private local instance : BorelSpace X := ⟨rfl⟩
+
+example (hw : IsKahlerRicciFlowOn w₀ w τ) (h₀ : IsKahler w₀)
+    (ha : classOf n X a = -((2 * Real.pi) • firstChernClass w₀ h₀))
+    (ht : 0 ≤ t) (ht' : ENNReal.ofReal t < τ) :
+    (n.factorial : ℝ) * kahlerMetricVolume (hw.kahler_at_time ht ht') =
+      topPowerIntegral h₀ (w₀ + t • a) := hw.volume_formula h₀ ha ht ht'
+
+example (hw : IsKahlerRicciFlowOn w₀ w τ) (h₀ : IsKahler w₀) :
+    ∃ p : Polynomial ℝ, p.degree < ↑(n + 1) ∧ ∀ (s : ℝ) (hs : 0 ≤ s)
+      (hs' : ENNReal.ofReal s < τ), p.eval s = kahlerMetricVolume (hw.kahler_at_time hs hs') :=
+  hw.volume_polynomial h₀
+
+example (hw : IsKahlerRicciFlowOn w₀ w τ) (h₀ : IsKahler w₀)
+    (hc : firstChernClass w₀ h₀ = 0) (ht : 0 ≤ t) (ht' : ENNReal.ofReal t < τ) :
+    kahlerMetricVolume (hw.kahler_at_time ht ht') = kahlerMetricVolume h₀ :=
+  hw.volume_constant_of_firstChern_zero h₀ hc ht ht'
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (h₀ : IsKahler w₀)
+    (ha : classOf n X a = -((2 * Real.pi) • firstChernClass w₀ h₀))
+    {C : ℝ} (hC : ∀ (s : ℝ) (hs : 0 ≤ s), kahlerMetricVolume
+      (hw.kahler_at_time hs ENNReal.ofReal_lt_top) ≤ C) :
+    (∫ x, metricTrace h₀ a x ∂(riemannianVolumeMeasure (realEuclideanModel n) X
+      (realMetric h₀))) = 0 :=
+  hw.integral_slope_zero_of_bounded_volume h₀ ha hC
+
+example (h₀ : IsKahler w₀)
+    (hk : ∀ s : ℝ, 0 ≤ s → classOf n X (w₀ + s • a) ∈ kahlerCone n X)
+    {C : ℝ} (hC : ∀ s : ℝ, 0 ≤ s → topPowerIntegral h₀ (w₀ + s • a) ≤ C)
+    (hc : ∀ x : X, ∃ c : ℝ, ∀ y ∈ connectedComponent x, metricTrace h₀ a y = c) :
+    a = 0 := zero_of_bounded_kahler_ray_constant_trace h₀ hk hC hc
+
+assert_no_sorry KAWA.zero_of_bounded_kahler_ray_constant_trace
+#print axioms KAWA.IsKahlerRicciFlowOn.volume_polynomial

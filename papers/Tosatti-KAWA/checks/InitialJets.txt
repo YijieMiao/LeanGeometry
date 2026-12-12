@@ -1,0 +1,98 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set
+open scoped Manifold ContDiff
+
+example {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {s : Set ℝ} {U : Set E} {f : ℝ → E → F}
+    (hf : LocallySmoothOnProduct s U f) (hs : UniqueDiffOn ℝ s) :
+    LocallySmoothOnProduct s U (fun t y ↦ derivWithin (fun r ↦ f r y) s t) :=
+  hf.derivWithin_time hs
+
+example {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {s : Set ℝ} {U : Set E} {f : ℝ → E → F}
+    (hf : LocallySmoothOnProduct s U f) (hs : UniqueDiffOn ℝ s) (j : ℕ) :
+    LocallySmoothOnProduct s U (fun t y ↦ iteratedDerivWithin j (fun r ↦ f r y) s t) :=
+  hf.iteratedDerivWithin_time hs j
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+    [IsManifold 𝓘(ℂ, V(n)) ω X] {T : ℝ} {w₀ χ : ↥(closedForms n X)}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example {f : X × ℝ → ℝ} (hf : SmoothScalarFamily (n := n) f T)
+    {t : ℝ} (ht : t ∈ Ico 0 T) (j : ℕ) :
+    ContMDiff 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞
+      (fun x ↦ iteratedDerivWithin j (fun r ↦ f (x,r)) (Ico 0 T) t) :=
+  hf.contMDiff_timeJet ht j
+
+variable [T2Space X] [CompactSpace X]
+
+example (hT : 0 < T) (hb : ∀ t ∈ Ico 0 T, IsKahler (w₀ + t • χ))
+    (Ω : PositiveVolume n X) (k : ℕ) :
+    ∃ φ : ℝ → FunR, SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+      φ 0 = 0 ∧ (∀ t ∈ Ico 0 T, IsKahler (w₀ + t • χ + ddC n X (φ t))) ∧
+      ∀ x : X, ∀ j ≤ k, iteratedDerivWithin j (fun t ↦
+        derivWithin (fun s ↦ φ s x) (Ico 0 T) t -
+          kahlerLog (w₀ + t • χ + ddC n X (φ t)) Ω x) (Ico 0 T) 0 = 0 :=
+  exists_smooth_potential_residual_jet hT hb Ω k
+
+assert_no_sorry KAWA.LocallySmoothOnProduct.derivWithin_time
+#print axioms KAWA.LocallySmoothOnProduct.derivWithin_time
+assert_no_sorry KAWA.LocallySmoothOnProduct.iteratedDerivWithin_time
+#print axioms KAWA.LocallySmoothOnProduct.iteratedDerivWithin_time
+assert_no_sorry KAWA.SmoothScalarFamily.contMDiff_timeJet
+#print axioms KAWA.SmoothScalarFamily.contMDiff_timeJet
+assert_no_sorry KAWA.exists_smooth_potential_residual_jet
+#print axioms KAWA.exists_smooth_potential_residual_jet
+
+example {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {s : Set ℝ} {U : Set E} {f : ℝ → E → F}
+    (hf : LocallySmoothOnProduct s U f) (hs : UniqueDiffOn ℝ s) (hU : IsOpen U)
+    {t : ℝ} {z : E} (ht : t ∈ s) (hz : z ∈ U) (j : ℕ) :
+    iteratedDerivWithin j (fun r ↦ fderiv ℝ (f r) z) s t =
+      fderiv ℝ (fun y ↦ iteratedDerivWithin j (fun r ↦ f r y) s t) z :=
+  hf.iteratedDerivWithin_fderiv_space hs hU ht hz j
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) :
+    ∃ F : ℕ → FunR, F 0 = 0 ∧ F 1 = volumeLogRatio (kahlerVolume w₀ h₀) Ω ∧
+      F 2 = -scalarCurvature w₀ h₀ ∧
+      (∀ S : ℝ, 0 < S → ∀ φ : ℝ → FunR,
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) S →
+        φ 0 = 0 → (∀ t ∈ Ico 0 S, ∀ x : X, HasDerivWithinAt (fun r ↦ φ r x)
+          (kahlerLog (w₀ + t • χ + ddC n X (φ t)) Ω x) (Ico 0 S) t) →
+        ∀ j : ℕ, ∀ x : X, iteratedDerivWithin j (fun t ↦ φ t x) (Ico 0 S) 0 = F j x) ∧
+      ∀ T : ℝ, 0 < T → (∀ t ∈ Ico 0 T, IsKahler (w₀ + t • χ)) → ∀ k : ℕ,
+        ∃ ψ : ℝ → FunR, SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ ψ p.2 p.1) T ∧
+          ψ 0 = 0 ∧ (∀ t ∈ Ico 0 T, IsKahler (w₀ + t • χ + ddC n X (ψ t))) ∧
+          (∀ j ≤ k+1, ∀ x : X, iteratedDerivWithin j (fun t ↦ ψ t x) (Ico 0 T) 0 = F j x) ∧
+          ∀ j ≤ k, ∀ x : X, iteratedDerivWithin j (fun t ↦
+            derivWithin (fun s ↦ ψ s x) (Ico 0 T) t -
+              kahlerLog (w₀ + t • χ + ddC n X (ψ t)) Ω x) (Ico 0 T) 0 = 0 :=
+  exists_compatible_initial_jets h₀ Ω hχ
+
+assert_no_sorry KAWA.LocallySmoothOnProduct.iteratedDerivWithin_fderiv_space
+#print axioms KAWA.LocallySmoothOnProduct.iteratedDerivWithin_fderiv_space
+assert_no_sorry KAWA.exists_compatible_initial_jets
+#print axioms KAWA.exists_compatible_initial_jets
+
+example (hT : 0 < T) (hb : ∀ t ∈ Icc 0 T, IsKahler (w₀ + t • χ))
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) :
+    ∃ S : ℝ, T < S ∧ ∀ k : ℕ, ∃ ψ : ℝ → FunR,
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ ψ p.2 p.1) S ∧
+      ψ 0 = 0 ∧ (∀ t ∈ Ico 0 S, IsKahler (w₀ + t • χ + ddC n X (ψ t))) ∧
+      (∀ R : ℝ, 0 < R → ∀ φ : ℝ → FunR,
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) R →
+        φ 0 = 0 → (∀ t ∈ Ico 0 R, ∀ x : X, HasDerivWithinAt (fun r ↦ φ r x)
+          (kahlerLog (w₀ + t • χ + ddC n X (φ t)) Ω x) (Ico 0 R) t) →
+        ∀ j ≤ k / 2 + 1, ∀ x : X, iteratedDerivWithin j (fun t ↦ ψ t x) (Ico 0 S) 0 =
+          iteratedDerivWithin j (fun t ↦ φ t x) (Ico 0 R) 0) ∧
+      let H : X × ℝ → ℝ := fun p ↦ derivWithin (fun s ↦ ψ s p.1) (Ico 0 S) p.2 -
+        kahlerLog (w₀ + p.2 • χ + ddC n X (ψ p.2)) Ω p.1
+      SmoothScalarFamily (n := n) H S ∧
+        ∀ j ≤ k / 2, ∀ x : X, iteratedDerivWithin j (fun t ↦ H (x,t)) (Ico 0 S) 0 = 0 :=
+  exists_trial_potential_past_endpoint hT hb Ω hχ
+
+assert_no_sorry KAWA.exists_trial_potential_past_endpoint
+#print axioms KAWA.exists_trial_potential_past_endpoint

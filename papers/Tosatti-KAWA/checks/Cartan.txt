@@ -1,0 +1,30 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Filter
+open scoped Topology
+
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {w : E → E [⋀^Fin 2]→L[ℝ] ℝ} {U : E → E} {z : E}
+    (hw : DifferentiableAt ℝ w z) (hc : extDeriv w z = 0)
+    (hU : DifferentiableAt ℝ U z) (v p : E) :
+    extDeriv (fun y ↦ (w y).curryLeft (U y)) z ![v, p] =
+      fderiv ℝ w z (U z) ![v, p] + w z ![fderiv ℝ U z v, p] +
+        w z ![v, fderiv ℝ U z p] :=
+  extDeriv_contraction_closed hw hc hU v p
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+local notation "V" => (Fin n → ℂ)
+
+example (w : ↥(closedForms n X)) (b : ↥(smoothOneForms n X)) (e : Chart n X)
+    {z : V} (hz : z ∈ e.val.target) {U : V → V} (hU : DifferentiableAt ℝ U z)
+    (hb : b.val e =ᶠ[𝓝 z] fun y ↦ (w.val e y).curryLeft (U y)) (v p : V) :
+    extDeriv (b.val e) z ![v, p] =
+      fderiv ℝ (w.val e) z (U z) ![v, p] + w.val e z ![fderiv ℝ U z v, p] +
+        w.val e z ![v, fderiv ℝ U z p] :=
+  chart_cartan_identity w b e hz hU hb v p
+
+assert_no_sorry KAWA.extDeriv_contraction_closed
+assert_no_sorry KAWA.chart_cartan_identity
+#print axioms KAWA.extDeriv_contraction_closed
+#print axioms KAWA.chart_cartan_identity

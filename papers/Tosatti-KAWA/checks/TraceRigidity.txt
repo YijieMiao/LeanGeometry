@@ -1,0 +1,44 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA MeasureTheory Filter
+open scoped Manifold ContDiff Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w b : ↥(closedForms n X)}
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (hw : IsKahler w) (hb : IsKahler b) (x : X) :
+    metricTrace hb (b - w) x ≤ metricTrace hw (b - w) x :=
+  metricTrace_difference_le hw hb x
+
+example (hw : IsKahler w) (hb : IsKahler b) :
+    metricTrace hb (b - w) = metricTrace hw (b - w) ↔ b = w :=
+  metricTrace_difference_eq_iff hw hb
+
+variable [MeasurableSpace X] [BorelSpace X]
+
+example (hw : IsKahler w) (a : ↥(closedForms n X)) (h : metricTrace hw a = 0)
+    (ha : a ≠ 0) :
+    ∀ᶠ t : ℝ in 𝓝[>] 0, ∃ hp : IsKahler (w + t • a),
+      ∀ μ : Measure X, IsFiniteMeasure μ → Measure.IsOpenPosMeasure μ →
+        (∫ x, metricTrace hp a x ∂μ) < 0 :=
+  primitive_negative_integral hw a h ha
+
+example (hw : IsKahler w)
+    (hStokes : ∀ (b : ↥(closedForms n X)) (hb : IsKahler b),
+      ∃ μ : Measure X, IsFiniteMeasure μ ∧ Measure.IsOpenPosMeasure μ ∧
+        ∀ a : ↥(closedForms n X), IsExactForm a → (∫ x, metricTrace hb a x ∂μ) = 0)
+    (a : ↥(closedForms n X)) (ha : IsExactForm a) (u : FunR) :
+    complexLaplacian hw u = metricTrace hw a ↔ ddC n X u = a :=
+  poisson_iff_ddC_of_stokes hw hStokes a ha u
+
+assert_no_sorry KAWA.metricTrace_difference_le
+#print axioms KAWA.metricTrace_difference_le
+assert_no_sorry KAWA.metricTrace_difference_eq_iff
+#print axioms KAWA.metricTrace_difference_eq_iff
+assert_no_sorry KAWA.primitive_negative_integral
+#print axioms KAWA.primitive_negative_integral
+assert_no_sorry KAWA.poisson_iff_ddC_of_stokes
+#print axioms KAWA.poisson_iff_ddC_of_stokes

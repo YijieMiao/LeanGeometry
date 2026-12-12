@@ -1,0 +1,40 @@
+import KawaQin
+import Mathlib.Util.AssertNoSorry
+open KAWA
+open scoped Manifold ContDiff ENNReal
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)}
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (h₀ : IsKahler w₀) :
+    (∃ C : ℝ, 0 < C ∧ ∀ (t : ℝ) (ht : 0 ≤ t),
+      kahlerMetricVolume (hw.kahler_at_time ht ENNReal.ofReal_lt_top) ≤ C) ↔
+        firstChernClass w₀ h₀ = 0 :=
+  hw.bounded_volume_iff_firstChern_zero h₀
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (h₀ : IsKahler w₀) :
+    (∃ C : ℝ, 0 < C ∧ ∀ (t : ℝ) (ht : 0 ≤ t),
+      kahlerMetricVolume (hw.kahler_at_time ht ENNReal.ofReal_lt_top) ≤ C) ↔
+        h11ToDeRham n X (firstChernClass w₀ h₀) = 0 :=
+  hw.bounded_volume_iff_deRham_firstChern_zero h₀
+
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.bounded_volume_iff_firstChern_zero
+#print axioms KAWA.IsKahlerRicciFlowOn.bounded_volume_iff_deRham_firstChern_zero
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (h₀ : IsKahler w₀) :
+    (∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t → topPowerIntegral h₀ (w t) ≤ C) ↔
+      h11ToDeRham n X (firstChernClass w₀ h₀) = 0 :=
+  hw.bounded_topPower_iff_deRham_firstChern_zero h₀
+
+example {a : ↥(closedForms n X)} (h₀ : IsKahler w₀)
+    (hk : ∀ t : ℝ, 0 ≤ t → classOf n X (w₀ + t • a) ∈ kahlerCone n X)
+    {C : ℝ} (hC : ∀ t : ℝ, 0 ≤ t → topPowerIntegral h₀ (w₀ + t • a) ≤ C) :
+    classOf n X a = 0 :=
+  class_zero_of_bounded_kahler_ray h₀ hk hC
+
+assert_no_sorry KAWA.class_zero_of_bounded_kahler_ray
+#print axioms KAWA.class_zero_of_bounded_kahler_ray
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.bounded_topPower_iff_deRham_firstChern_zero
+#print axioms KAWA.IsKahlerRicciFlowOn.bounded_topPower_iff_deRham_firstChern_zero
+#print axioms KAWA.IsKahlerRicciFlowOn.bounded_volume_iff_firstChern_zero
+assert_no_sorry KAWA.IsKahlerRicciFlowOn.bounded_volume_iff_deRham_firstChern_zero

@@ -1,0 +1,325 @@
+module	declaration	visibility	axioms
+KawaQin.Big	KAWA.IsKahlerRicciFlow.noncollapsed_iff_nefAndBig	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.IsNefAndBig	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.IsNefAndBig.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.h11_exists_representative	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.isNefAndBig_iff	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.isNefAndBig_independent	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.nef_topSelfIntersection_nonneg	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.topSelfIntersection	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.topSelfIntersection._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.topSelfIntersection._proof_2	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.topSelfIntersection._proof_3	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.topSelfIntersection._proof_4	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.topSelfIntersection_classOf	public	propext, Classical.choice, Quot.sound
+KawaQin.Big	KAWA.topSelfIntersection_independent	public	propext, Classical.choice, Quot.sound
+KawaQin.CalabiYau	KAWA.IsKahlerRicciFlowOn.bounded_topPower_iff_deRham_firstChern_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.CalabiYau	KAWA.IsKahlerRicciFlowOn.bounded_volume_iff_deRham_firstChern_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.CalabiYau	KAWA.IsKahlerRicciFlowOn.bounded_volume_iff_firstChern_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.CalabiYau	KAWA.class_zero_of_bounded_kahler_ray	public	propext, Classical.choice, Quot.sound
+KawaQin.Coefficient	KAWA.integral_coeff_eq_zero_of_constant	public	propext, Classical.choice, Quot.sound
+KawaQin.ComponentTrace	KAWA.exists_componentwise_constant_trace	public	propext, Classical.choice, Quot.sound
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA._aux_KawaQin_ComponentTrace___macroRules__private_KawaQin_ComponentTrace_0_KAWA_termJ_1	private	[]
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA._aux_KawaQin_ComponentTrace___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.component_trace_germ	private	propext, Classical.choice, Quot.sound
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.component_trace_glue	private	propext, Classical.choice, Quot.sound
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.constant_trace_of_poisson	private	propext, Classical.choice, Quot.sound
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.exists_centered_trace	private	propext, Classical.choice, Quot.sound
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.exists_constant_trace_connected	private	propext, Classical.choice, Quot.sound
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.termJ	private	[]
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.«_aux_KawaQin_ComponentTrace___macroRules__private_KawaQin_ComponentTrace_0_KAWA_termV(_)_1»	private	[]
+KawaQin.ComponentTrace	_private.KawaQin.ComponentTrace.0.KAWA.«termV(_)»	private	[]
+KawaQin.ComponentTrace	_private.LeanWorkspace.KAWA.ComponentPotential.0.KAWA.restrictedData.congr_simp	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	KAWA.ddbar_disjoint_union_counterexample	public	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	KAWA.ddbar_two_point_counterexample	public	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.baseChart	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.baseChart._proof_1	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.baseChart.eq_1	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.base_overlap	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.base_target	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.choose_base	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.doubled_closed	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.zero_form_counterexample	private	propext, Classical.choice, Quot.sound
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.«_aux_KawaQin_Disconnected___macroRules__private_KawaQin_Disconnected_0_KAWA_termFunR(_,_)_1»	private	[]
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.«_aux_KawaQin_Disconnected___macroRules__private_KawaQin_Disconnected_0_KAWA_termV(_)_1»	private	[]
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.«termFunR(_,_)»	private	[]
+KawaQin.Disconnected	_private.KawaQin.Disconnected.0.KAWA.«termV(_)»	private	[]
+KawaQin.Divergence	KAWA.divergenceG_eq_trace_add_log_density	public	propext, Classical.choice, Quot.sound
+KawaQin.Divergence	KAWA.fieldInChart	public	propext, Classical.choice, Quot.sound
+KawaQin.Divergence	KAWA.fieldInChart._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Divergence	KAWA.fieldInChart_differentiableAt	public	propext, Classical.choice, Quot.sound
+KawaQin.DualField	KAWA.kahlerDualField_divergence	public	propext, Classical.choice, Quot.sound
+KawaQin.DualField	KAWA.kahlerDualField_divergence_sub_metricTrace	public	propext, Classical.choice, Quot.sound
+KawaQin.DualField	_private.KawaQin.DualField.0.KAWA._aux_KawaQin_DualField___macroRules__private_KawaQin_DualField_0_KAWA_termJ_1	private	[]
+KawaQin.DualField	_private.KawaQin.DualField.0.KAWA._aux_KawaQin_DualField___macroRules__private_KawaQin_DualField_0_KAWA_termV_1	private	[]
+KawaQin.DualField	_private.KawaQin.DualField.0.KAWA._aux_KawaQin_DualField___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.DualField	_private.KawaQin.DualField.0.KAWA.termJ	private	[]
+KawaQin.DualField	_private.KawaQin.DualField.0.KAWA.termV	private	[]
+KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.class_eq_ray	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.integral_slope_zero_of_bounded_volume	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.kahler_at_time	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.ray_control_of_volume_bound	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.volume_constant_of_firstChern_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.volume_formula	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowVolume	KAWA.IsKahlerRicciFlowOn.volume_polynomial	public	propext, Classical.choice, Quot.sound
+KawaQin.FlowVolume	_private.KawaQin.FlowVolume.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.FlowVolume	_private.KawaQin.FlowVolume.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.GeneralMass	KAWA.normalized_exponential_mass	public	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	KAWA.normalized_limit_mass_with_barrier	public	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	KAWA.normalized_mass_of_ae_exp_limit	public	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	KAWA.positiveVolumeMeasure_poles_null	public	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA._aux_KawaQin_GeneralMass___macroRules__private_KawaQin_GeneralMass_0_KAWA_termFunR_1	private	[]
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.mass_limit_of_derivative_bounds	private	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.normalized_exp_integral_deriv	private	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.normalized_exp_potential_tendsto	private	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.normalized_exponential_mass._simp_1_1	private	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.normalized_limit_mass_with_barrier._simp_1_1	private	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.normalized_limit_mass_with_barrier._simp_1_2	private	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.normalized_speed_estimate	private	propext, Classical.choice, Quot.sound
+KawaQin.GeneralMass	_private.KawaQin.GeneralMass.0.KAWA.termFunR	private	[]
+KawaQin.Gradient	KAWA.divergenceG_gradG_eq_twice_complexLaplacian	public	propext, Classical.choice, Quot.sound
+KawaQin.Gradient	KAWA.divergenceG_gradG_eq_twice_dual_globalDC	public	propext, Classical.choice, Quot.sound
+KawaQin.Gradient	KAWA.gradG_eq_dual_globalDC	public	propext, Classical.choice, Quot.sound
+KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA._aux_KawaQin_Gradient___macroRules__private_KawaQin_Gradient_0_KAWA_termFunR_1	private	[]
+KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA._aux_KawaQin_Gradient___macroRules__private_KawaQin_Gradient_0_KAWA_termJ_1	private	[]
+KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA._aux_KawaQin_Gradient___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA.termFunR	private	[]
+KawaQin.Gradient	_private.KawaQin.Gradient.0.KAWA.termJ	private	[]
+KawaQin.Mixed	KAWA.IsKahlerRicciFlowOn.firstMixed_zero_of_bounded_volume	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.firstMixedIntegral	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.firstMixedIntegral.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.firstMixedIntegral_eq	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.mixedRatio	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.mixedRatio._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.mixedRatio._proof_2	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.mixedRatio._proof_3	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.mixedRatio.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.mixedRatio_eq_trace	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	KAWA.realFormTrace.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.Mixed	_private.KawaQin.Mixed.0.KAWA._aux_KawaQin_Mixed___macroRules__private_KawaQin_Mixed_0_KAWA_termV_1	private	[]
+KawaQin.Mixed	_private.KawaQin.Mixed.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.Mixed	_private.KawaQin.Mixed.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.Mixed	_private.KawaQin.Mixed.0.KAWA.termV	private	[]
+KawaQin.NefRigidity	KAWA.firstMixed_eq_zero_iff_of_nef	public	propext, Classical.choice, Quot.sound
+KawaQin.NefRigidity	KAWA.nef_class_zero_of_trace_integral_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.NefRigidity	_private.KawaQin.NefRigidity.0.KAWA._aux_KawaQin_NefRigidity___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
+KawaQin.NefRigidity	_private.KawaQin.NefRigidity.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.NefRigidity	_private.KawaQin.NefRigidity.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.NefRigidity	_private.KawaQin.NefRigidity.0.KAWA.«_aux_KawaQin_NefRigidity___macroRules__private_KawaQin_NefRigidity_0_KAWA_termμ(_)_1»	private	[]
+KawaQin.NefRigidity	_private.KawaQin.NefRigidity.0.KAWA.«termμ(_)»	private	[]
+KawaQin.NefTrace	KAWA.integral_trace_nonneg_of_nef	public	propext, Classical.choice, Quot.sound
+KawaQin.NefTrace	KAWA.integral_trace_of_class_eq	public	propext, Classical.choice, Quot.sound
+KawaQin.NefTrace	KAWA.kahler_ray_of_nef	public	propext, Classical.choice, Quot.sound
+KawaQin.NefTrace	KAWA.zero_of_primitive_nef	public	propext, Classical.choice, Quot.sound
+KawaQin.NefTrace	_private.KawaQin.NefTrace.0.KAWA._aux_KawaQin_NefTrace___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
+KawaQin.NefTrace	_private.KawaQin.NefTrace.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.NefTrace	_private.KawaQin.NefTrace.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.NefTrace	_private.KawaQin.NefTrace.0.KAWA.«_aux_KawaQin_NefTrace___macroRules__private_KawaQin_NefTrace_0_KAWA_termμ(_)_1»	private	[]
+KawaQin.NefTrace	_private.KawaQin.NefTrace.0.KAWA.«termμ(_)»	private	[]
+KawaQin.NegativeBarrier	KAWA.negative_class_barrier	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeBarrier	_private.KawaQin.NegativeBarrier.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.NegativeBarrier	_private.KawaQin.NegativeBarrier.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.NegativeMass	KAWA.integral_positiveVolumeMeasure_exp_pos_iff	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	KAWA.negative_class_limit_mass	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	KAWA.negative_density_and_mass_tendsto	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	KAWA.negative_normalized_speed_lower	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	KAWA.negative_normalized_speed_tendsto	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	KAWA.negative_potential_mass	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	KAWA.normalized_exp_integral_eq_topPowerIntegral	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	KAWA.normalized_topPowerIntegral_tendsto	public	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA._aux_KawaQin_NegativeMass___macroRules__private_KawaQin_NegativeMass_0_KAWA_termFunR_1	private	[]
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.exp_uniform_limit	private	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.integral_uniform_limit	private	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.negative_speed_barrier	private	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.negative_speed_barrier._simp_1_1	private	propext
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.negative_speed_bound	private	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.negative_speed_eq	private	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.negative_time_for_speed	private	propext, Classical.choice, Quot.sound
+KawaQin.NegativeMass	_private.KawaQin.NegativeMass.0.KAWA.termFunR	private	[]
+KawaQin.Noncollapse	KAWA.IsKahlerRicciFlow.collapsed_iff_topPower_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.Noncollapse	KAWA.IsKahlerRicciFlow.continuous_volume_extension	public	propext, Classical.choice, Quot.sound
+KawaQin.Noncollapse	KAWA.IsKahlerRicciFlow.noncollapsed_iff_topPower_pos	public	propext, Classical.choice, Quot.sound
+KawaQin.Noncollapse	_private.KawaQin.Noncollapse.0.KAWA.endpoint_pos_iff	private	propext, Classical.choice, Quot.sound
+KawaQin.Potential	KAWA.connected_exact_potential	public	propext, Classical.choice, Quot.sound
+KawaQin.Potential	KAWA.ddbar_lemma	public	propext, Classical.choice, Quot.sound
+KawaQin.Potential	KAWA.ddbar_lemma_iff_preconnected	public	propext, Classical.choice, Quot.sound
+KawaQin.Potential	KAWA.ddbar_lemma_on_components	public	propext, Classical.choice, Quot.sound
+KawaQin.Potential	KAWA.exists_exact_potential	public	propext, Classical.choice, Quot.sound
+KawaQin.Potential	KAWA.h11ToDeRham_injective	public	propext, Classical.choice, Quot.sound
+KawaQin.Potential	KAWA.isExactForm_iff_exists_ddC	public	propext, Classical.choice, Quot.sound
+KawaQin.Potential	_private.KawaQin.Potential.0.KAWA._aux_KawaQin_Potential___macroRules__private_KawaQin_Potential_0_KAWA_termFunR_1	private	[]
+KawaQin.Potential	_private.KawaQin.Potential.0.KAWA._aux_KawaQin_Potential___macroRules__private_KawaQin_Potential_0_KAWA_termJ_1	private	[]
+KawaQin.Potential	_private.KawaQin.Potential.0.KAWA._aux_KawaQin_Potential___macroRules__private_KawaQin_Potential_0_KAWA_termV_1	private	[]
+KawaQin.Potential	_private.KawaQin.Potential.0.KAWA._aux_KawaQin_Potential___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.Potential	_private.KawaQin.Potential.0.KAWA.termFunR	private	[]
+KawaQin.Potential	_private.KawaQin.Potential.0.KAWA.termJ	private	[]
+KawaQin.Potential	_private.KawaQin.Potential.0.KAWA.termV	private	[]
+KawaQin.Scalar	KAWA.exact_zero_dimensional	public	propext, Classical.choice, Quot.sound
+KawaQin.Scalar	KAWA.integral_twice_trace_eq_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.Scalar	KAWA.real_poisson_iff_potential	public	propext, Classical.choice, Quot.sound
+KawaQin.Scalar	_private.KawaQin.Scalar.0.KAWA._aux_KawaQin_Scalar___macroRules__private_KawaQin_Scalar_0_KAWA_termJ_1	private	[]
+KawaQin.Scalar	_private.KawaQin.Scalar.0.KAWA._aux_KawaQin_Scalar___macroRules__private_KawaQin_Scalar_0_KAWA_termV_1	private	[]
+KawaQin.Scalar	_private.KawaQin.Scalar.0.KAWA._aux_KawaQin_Scalar___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.Scalar	_private.KawaQin.Scalar.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.Scalar	_private.KawaQin.Scalar.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.Scalar	_private.KawaQin.Scalar.0.KAWA.termJ	private	[]
+KawaQin.Scalar	_private.KawaQin.Scalar.0.KAWA.termV	private	[]
+KawaQin.Stokes	DifferentialGeometry.Analysis.Integration.Measure.Chart.chartDensity.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	DifferentialGeometry.Analysis.Integration.Measure.Chart.chartDensityOnE.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	KAWA.exact_poisson_iff_ddC	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	KAWA.exact_primitive_eq_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	KAWA.integral_metricTrace_exact	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	KAWA.kahlerDualField.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	KAWA.kahler_divergence_eq_trace	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	KAWA.realMetric.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	KAWA.realMetric_chartGram	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	KAWA.realMetric_log_density	public	propext, Classical.choice, Quot.sound
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA._aux_KawaQin_Stokes___macroRules__private_KawaQin_Stokes_0_KAWA_termE_1	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA._aux_KawaQin_Stokes___macroRules__private_KawaQin_Stokes_0_KAWA_termJ_1	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA._aux_KawaQin_Stokes___macroRules__private_KawaQin_Stokes_0_KAWA_termV_1	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA._aux_KawaQin_Stokes___unexpand_EuclideanSpace_1	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA._aux_KawaQin_Stokes___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA.termE	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA.termJ	private	[]
+KawaQin.Stokes	_private.KawaQin.Stokes.0.KAWA.termV	private	[]
+KawaQin.TensorLimit	KAWA.integral_mul_complexLaplacian_comm	public	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	KAWA.negative_normalized_tensor_cluster	public	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	KAWA.negative_rescaled_convergence_of_subsequences	public	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	KAWA.negative_rescaled_tensor_cluster	public	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	KAWA.negative_rescaled_weak_trace_limit	public	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	KAWA.normalized_trace_integral_tendsto	public	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA._aux_KawaQin_TensorLimit___macroRules__private_KawaQin_TensorLimit_0_KAWA_termFunR_1	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA._aux_KawaQin_TensorLimit___macroRules__private_KawaQin_TensorLimit_0_KAWA_termJ_1	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA._aux_KawaQin_TensorLimit___macroRules__private_KawaQin_TensorLimit_0_KAWA_termV_1	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA._aux_KawaQin_TensorLimit___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA._aux_KawaQin_TensorLimit___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.identify_tensor_limit	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.negative_normalized_tensor_cluster._abel_1_1	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.paired_tendsto	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tensor_limit_log	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tensor_limit_matrix	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tensor_limit_trace	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.termFunR	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.termJ	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.termV	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_1	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_2	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_3	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_4	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_5	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_6	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_7	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_8	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing._proof_9	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.tracePairing_apply	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.trace_bound_of_metric_bound	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.zero_of_tracePairings	private	propext, Classical.choice, Quot.sound
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.«_aux_KawaQin_TensorLimit___macroRules__private_KawaQin_TensorLimit_0_KAWA_termμ(_)_1»	private	[]
+KawaQin.TensorLimit	_private.KawaQin.TensorLimit.0.KAWA.«termμ(_)»	private	[]
+KawaQin.TopPower	KAWA.integral_kahlerVolume_one	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.relativeDet.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral._proof_2	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral._proof_3	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral._proof_4	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral_add_exact	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral_eq_of_class_eq	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral_eq_volume	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral_independent	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral_polynomial	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	KAWA.topPowerIntegral_variation	public	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA._aux_KawaQin_TopPower___macroRules__private_KawaQin_TopPower_0_KAWA_termJ_1	private	[]
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA._aux_KawaQin_TopPower___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA._aux_KawaQin_TopPower___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA.termJ	private	[]
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA.topPowerIntegral_add_exact._abel_1_1	private	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA.topPowerIntegral_add_exact_of_positive	private	propext, Classical.choice, Quot.sound
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA.«_aux_KawaQin_TopPower___macroRules__private_KawaQin_TopPower_0_KAWA_termμ(_)_1»	private	[]
+KawaQin.TopPower	_private.KawaQin.TopPower.0.KAWA.«termμ(_)»	private	[]
+KawaQin.VolumeNormalization	KAWA.IsKahlerRicciFlowOn.bounded_topPower_iff_bounded_volume	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.exp_volumeLogRatio_chart	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.integral_positiveVolumeMeasure_eq_integral_realMetric	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.integral_positiveVolumeMeasure_eq_integral_volumeRatio	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.integral_realMetric_eq_integral_det_ratio	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.integral_realMetric_eq_integral_volumeRatio	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.kahlerVolume.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.logDensityDiff.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure._proof_2	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure._proof_3	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure._proof_4	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure.congr_simp	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure_eq_withDensity	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure_independent	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure_isFiniteMeasure	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure_isOpenPosMeasure	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.positiveVolumeMeasure_kahlerVolume	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.realMetric_volumeDensity	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.realMetric_volumeDensity_chart	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.realMetric_volumeDensity_exp	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.realMetric_volumeDensity_of_mem	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	KAWA.realMetric_volumeMeasure_eq_withDensity	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA._aux_KawaQin_VolumeRatio___macroRules__private_KawaQin_VolumeRatio_0_KAWA_termE_1	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA._aux_KawaQin_VolumeRatio___macroRules__private_KawaQin_VolumeRatio_0_KAWA_termJ_1	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA._aux_KawaQin_VolumeRatio___macroRules__private_KawaQin_VolumeRatio_0_KAWA_termV_1	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA._aux_KawaQin_VolumeRatio___unexpand_EuclideanSpace_1	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA._aux_KawaQin_VolumeRatio___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA.exp_volumeLogRatio_mul	private	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA.measurable_positiveVolumeDensity	private	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA.measurable_volumeRatio	private	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA.termE	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA.termJ	private	[]
+KawaQin.VolumeRatio	_private.KawaQin.VolumeRatio.0.KAWA.termV	private	[]
+KawaQin.VolumeRigidity	KAWA.integral_first_variation_zero	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.kahlerMetricVolume	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.kahlerMetricVolume._proof_1	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.kahlerMetricVolume._proof_2	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.kahlerMetricVolume._proof_3	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.kahlerMetricVolume._proof_4	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.kahlerMetricVolume.eq_1	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.kahlerMetricVolume_nonneg	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.kahlerMetricVolume_pos	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.metricTrace_nonneg_of_kahler_ray	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.topPowerIntegral_nonneg_of_mem	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.topPowerIntegral_pos_of_mem	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.trace_integral_zero_of_bounded_ray	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	KAWA.zero_of_bounded_kahler_ray_constant_trace	public	propext, Classical.choice, Quot.sound
+KawaQin.VolumeRigidity	_private.KawaQin.VolumeRigidity.0.KAWA._aux_KawaQin_VolumeRigidity___macroRules__private_KawaQin_VolumeRigidity_0_KAWA_termJ_1	private	[]
+KawaQin.VolumeRigidity	_private.KawaQin.VolumeRigidity.0.KAWA._aux_KawaQin_VolumeRigidity___unexpand_DifferentialGeometry_Analysis_Integration_Measure_Riemannian_riemannianVolumeMeasure_1	private	[]
+KawaQin.VolumeRigidity	_private.KawaQin.VolumeRigidity.0.KAWA._aux_KawaQin_VolumeRigidity___unexpand_KAWA_realEuclideanModel_1	private	[]
+KawaQin.VolumeRigidity	_private.KawaQin.VolumeRigidity.0.KAWA.instBorelSpace_kawaQin	private	[]
+KawaQin.VolumeRigidity	_private.KawaQin.VolumeRigidity.0.KAWA.instMeasurableSpace_kawaQin	private	[]
+KawaQin.VolumeRigidity	_private.KawaQin.VolumeRigidity.0.KAWA.termJ	private	[]
+KawaQin.VolumeRigidity	_private.KawaQin.VolumeRigidity.0.KAWA.«_aux_KawaQin_VolumeRigidity___macroRules__private_KawaQin_VolumeRigidity_0_KAWA_termμ(_)_1»	private	[]
+KawaQin.VolumeRigidity	_private.KawaQin.VolumeRigidity.0.KAWA.«termμ(_)»	private	[]
+KawaQin.WedgeExpansion	KAWA.topWedgeCoeff_add_smul	public	propext, Classical.choice, Quot.sound
+KawaQin.WedgeExpansion	_private.KawaQin.WedgeExpansion.0.KAWA._aux_KawaQin_WedgeExpansion___macroRules__private_KawaQin_WedgeExpansion_0_KAWA_termMat_1	private	[]
+KawaQin.WedgeExpansion	_private.KawaQin.WedgeExpansion.0.KAWA._aux_KawaQin_WedgeExpansion___unexpand_Matrix_1	private	[]
+KawaQin.WedgeExpansion	_private.KawaQin.WedgeExpansion.0.KAWA.product_add_smul_transpose	private	propext, Classical.choice, Quot.sound
+KawaQin.WedgeExpansion	_private.KawaQin.WedgeExpansion.0.KAWA.termMat	private	[]
+KawaQin.WedgeSymmetry	KAWA.sum_powersetCard_topWedgeCoeff	public	propext, Classical.choice, Quot.sound
+KawaQin.WedgeSymmetry	KAWA.topWedgeCoeff_comp_perm	public	propext, Classical.choice, Quot.sound
+KawaQin.WedgeSymmetry	KAWA.topWedgeCoeff_eq_of_card_eq	public	propext, Classical.choice, Quot.sound
+KawaQin.WedgeSymmetry	_private.KawaQin.WedgeSymmetry.0.KAWA._aux_KawaQin_WedgeSymmetry___macroRules__private_KawaQin_WedgeSymmetry_0_KAWA_termMat_1	private	[]
+KawaQin.WedgeSymmetry	_private.KawaQin.WedgeSymmetry.0.KAWA._aux_KawaQin_WedgeSymmetry___unexpand_Matrix_1	private	[]
+KawaQin.WedgeSymmetry	_private.KawaQin.WedgeSymmetry.0.KAWA.termMat	private	[]
