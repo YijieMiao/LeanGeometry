@@ -1,0 +1,43 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+omit [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+
+/-- Supplement to (5.3). Scalar solutions for the same metric path and
+volume agree on every nonnegative time, regardless of the chosen extensions. -/
+private theorem normalized_same_path_ode_unique (Ω : PositiveVolume n X)
+    (φ ψ : ℝ → FunR) (hi : φ 0 = ψ 0)
+    (hφ : ∀ T : ℝ, 0 < T → ∀ s ∈ Ico 0 T, ∀ x : X, HasDerivWithinAt (fun r ↦ φ r x)
+      (kahlerLog (w s) Ω x - φ s x) (Ico 0 T) s)
+    (hψ : ∀ T : ℝ, 0 < T → ∀ s ∈ Ico 0 T, ∀ x : X, HasDerivWithinAt (fun r ↦ ψ r x)
+      (kahlerLog (w s) Ω x - ψ s x) (Ico 0 T) s) :
+    Set.EqOn φ ψ (Ici 0) := by
+  intro t ht
+  have ht₀ : 0 ≤ t := ht
+  let T := t + 1
+  have htT : t ∈ Ico 0 T := ⟨ht₀,lt_add_one t⟩
+  have hT := ht₀.trans_lt htT.2
+  ext x
+  let f := fun s ↦ Real.exp s * (φ s x - ψ s x)
+  have hd (s : ℝ) (hs : s ∈ Ico 0 T) : HasDerivWithinAt f 0 (Ico 0 T) s := by
+    have h := (Real.hasDerivAt_exp s).hasDerivWithinAt.fun_mul
+      ((hφ T hT s hs x).fun_sub (hψ T hT s hs x))
+    convert h using 1
+    ring
+  have h := (hasDerivWithinAt_ico_iff (T := T) f (fun _ ↦ 0) continuousOn_const).mp hd t htT
+  simpa only [f,hi,sub_self,mul_zero,sub_zero,intervalIntegral.integral_zero,
+    mul_eq_zero,(Real.exp_pos t).ne',false_or,sub_eq_zero] using h
+
+assert_no_sorry normalized_same_path_ode_unique
+#print axioms normalized_same_path_ode_unique

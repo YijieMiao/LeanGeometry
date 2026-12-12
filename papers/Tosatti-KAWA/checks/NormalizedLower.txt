@@ -1,0 +1,75 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology ComplexOrder MatrixOrder
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ χ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t ε : ℝ}
+  {u : X → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example {A : Type*} [TopologicalSpace A] [CompactSpace A]
+    {v : A → ℝ} {f : A × ℝ → ℝ} {x : A} (hv : Continuous v)
+    (hc : ContinuousOn f (univ ×ˢ Icc 0 T)) (hx : 0 < v x) (hT : 0 ≤ T) :
+    ∃ y : A, 0 < v y ∧ ∃ s ∈ Icc 0 T,
+      ∀ z : A, 0 < v z → ∀ r ∈ Icc 0 T, Real.log (v z) + f (z,r) ≤ Real.log (v y) + f (y,s) :=
+  exists_singular_max_on hv hc hx hT
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (hu : Continuous u) (hn : ∀ x, 0 ≤ u x)
+    (hb : ∀ x, u x ≤ 1)
+    (hreg : ∀ x, 0 < u x → ContMDiffAt 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (Real.log ∘ u) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → 0 < u (e.val.symm z) →
+      ε • metricMatrix w₀ e z ≤ metricMatrix χ e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((Real.log ∘ u) ∘ e.val.symm)) z)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), IsNormalizedFlow w₀ w →
+      ∀ t : ℝ, 0 ≤ t → ∀ x : X, 0 < u x → Real.log (u x) ≤ kahlerLog (w t) Ω x + C :=
+  normalized_weight_log_lower h₀ Ω hχ hu hn hb hreg hε hbar
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (ψ : X → WithBot ℝ) (hψ : UpperSemicontinuous ψ)
+    (hneg : ∀ x, ψ x ≤ 0)
+    (hs : ∀ x, ψ x ≠ ⊥ → ContinuousAt ψ x ∧
+      ContMDiffAt 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (fun y ↦ (ψ y).unbotD 0) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → ψ (e.val.symm z) ≠ ⊥ →
+      ε • metricMatrix w₀ e z ≤ metricMatrix χ e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((fun y ↦ (ψ y).unbotD 0) ∘ e.val.symm)) z)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), IsNormalizedFlow w₀ w →
+      ∀ t : ℝ, 0 ≤ t → ∀ x : X, ψ x ≤ ((kahlerLog (w t) Ω x + C : ℝ) : WithBot ℝ) :=
+  normalized_log_lower h₀ Ω hχ ψ hψ hneg hs hε hbar
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (ψ : X → WithBot ℝ) (hψ : UpperSemicontinuous ψ)
+    (hneg : ∀ x, ψ x ≤ 0)
+    (hs : ∀ x, ψ x ≠ ⊥ → ContinuousAt ψ x ∧
+      ContMDiffAt 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (fun y ↦ (ψ y).unbotD 0) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → ψ (e.val.symm z) ≠ ⊥ →
+      ε • metricMatrix w₀ e z ≤ metricMatrix χ e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((fun y ↦ (ψ y).unbotD 0) ∘ e.val.symm)) z)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), ∀ φ : ℝ → FunR,
+      φ 0 = 0 →
+      (∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) →
+      ∀ T : ℝ, 0 < T → ∀ t ∈ Ico 0 T, ∀ x : X,
+        ψ x ≤ ((φ t x + derivWithin (fun s ↦ φ s x) (Ico 0 T) t + C : ℝ) : WithBot ℝ) :=
+  normalized_sum_lower h₀ Ω hχ ψ hψ hneg hs hε hbar
+
+assert_no_sorry exists_singular_max_on
+assert_no_sorry normalized_weight_log_lower
+assert_no_sorry normalized_log_lower
+assert_no_sorry normalized_sum_lower
+#print axioms exists_singular_max_on
+#print axioms normalized_weight_log_lower
+#print axioms normalized_log_lower
+#print axioms normalized_sum_lower

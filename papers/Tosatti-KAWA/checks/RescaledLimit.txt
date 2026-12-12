@@ -1,0 +1,31 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped ContDiff Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  (U : TopologicalSpace.Opens X) (w : ℝ → ↥(closedForms n X)) (L : RawForm n X)
+
+example : SmoothLimitOn U w L ↔ ∀ e : Chart n X,
+    (∀ z ∈ e.val.target ∩ e.val.symm ⁻¹' (U : Set X), ContDiffAt ℝ ∞ (L e) z) ∧
+    ∀ (k : ℕ) (K : Set (Fin n → ℂ)), IsCompact K →
+      K ⊆ e.val.target ∩ e.val.symm ⁻¹' (U : Set X) →
+      TendstoUniformlyOn (fun t ↦ iteratedFDeriv ℝ k ((w t).val e))
+        (iteratedFDeriv ℝ k (L e)) atTop K := Iff.rfl
+
+example {v : ℝ → ↥(closedForms n X)} (h : SmoothLimitOn U w L) (he : w =ᶠ[atTop] v) :
+    SmoothLimitOn U v L :=
+  h.congr he
+
+example :
+    SmoothLimitOn U (fun s ↦ (1 / s) • w s) L ↔
+      SmoothLimitOn U (fun t ↦ Real.exp (-t) • w (Real.exp t - 1)) L :=
+  rescaled_limit_iff U w L
+
+assert_no_sorry SmoothLimitOn
+assert_no_sorry SmoothLimitOn.congr
+assert_no_sorry rescaled_limit_iff
+#print axioms SmoothLimitOn
+#print axioms SmoothLimitOn.congr
+#print axioms rescaled_limit_iff

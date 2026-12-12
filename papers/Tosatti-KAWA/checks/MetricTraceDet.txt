@@ -1,0 +1,26 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA
+open scoped ContDiff Manifold
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {a b : ↥(closedForms n X)}
+
+example (hn : 0 < n) (ha : IsKahler a) (hb : IsKahler b)
+    (e : Chart n X) (z : Fin n → ℂ) (hz : z ∈ e.val.target) :
+    metricTrace ha b (e.val.symm z) ≤
+      (metricTrace hb a (e.val.symm z)) ^ (n - 1) / ((n - 1).factorial : ℝ) *
+      ((kahlerVolume b hb).density e z / (kahlerVolume a ha).density e z) :=
+  metricTrace_le_density_ratio hn ha hb e hz
+
+example (hn : 0 < n) (ha : IsKahler a) (hb : IsKahler b) (x : X) :
+    metricTrace ha b x ≤
+      (metricTrace hb a x) ^ (n - 1) / ((n - 1).factorial : ℝ) *
+      Real.exp (volumeLogRatio (kahlerVolume b hb) (kahlerVolume a ha) x) :=
+  metricTrace_le_exp_log_ratio hn ha hb x
+
+assert_no_sorry KAWA.metricTrace_le_density_ratio
+#print axioms KAWA.metricTrace_le_density_ratio
+assert_no_sorry KAWA.metricTrace_le_exp_log_ratio
+#print axioms KAWA.metricTrace_le_exp_log_ratio

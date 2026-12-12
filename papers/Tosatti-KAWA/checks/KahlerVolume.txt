@@ -1,0 +1,23 @@
+import LeanWorkspace.KAWA
+
+open KAWA
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [CompactSpace X] [T2Space X]
+variable {w b : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (Ω : PositiveVolume n X) (e : Chart n X)
+    {z : V(n)} (hz : z ∈ e.val.target) :
+    (kahlerVolume w hw).density e z = (n.factorial : ℝ) * (metricMatrix w e z).det.re ∧
+    kahlerLog w Ω (e.val.symm z) =
+      Real.log ((n.factorial : ℝ) * (metricMatrix w e z).det.re / Ω.density e z) :=
+  ⟨kahlerVolume_apply hw e hz, kahlerLog_chart hw Ω e hz⟩
+
+example (hw : IsKahler w) (hb : IsKahler b) (e : Chart n X)
+    {z : V(n)} (hz : z ∈ e.val.target) :
+    volumeLogRatio (kahlerVolume b hb) (kahlerVolume w hw) (e.val.symm z) =
+      Real.log ((metricMatrix b e z).det.re / (metricMatrix w e z).det.re) :=
+  kahlerVolume_log_ratio hb hw e hz

@@ -1,0 +1,25 @@
+import LeanWorkspace.KAWA
+
+open KAWA
+open scoped Manifold ContDiff
+private abbrev TestQuotient {E : Type*} [AddCommGroup E] [Module ℝ E] (p : Submodule ℝ E) := E ⧸ p
+variable (n : ℕ) (X : Type*) [TopologicalSpace X] [T2Space X] [CompactSpace X]
+  [ChartedSpace (Fin n → ℂ) X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+
+-- Lemma 2.2, with both predicates unpacked. Choose the potential after the tolerance.
+example (w a : ↥(closedForms n X)) (hw : IsKahler w) :
+    let Q := Submodule.mkQ (R := ℝ) (M := ↥(closedForms n X)) (ddC n X).range
+    Q a ∈ @closure _ (moduleTopology ℝ (TestQuotient (E := ↥(closedForms n X)) (ddC n X).range))
+      (Q '' {b | IsKahler b}) ↔
+      ∀ ε : ℝ, 0 < ε →
+        ∃ φ : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯,
+          IsKahler (a + ddC n X φ + ε • w) :=
+  KAWA.nef_iff n X w a hw
+
+-- Corollary 2.3, for arbitrary classes with an existential Kähler representative.
+example (α β : TestQuotient (E := ↥(closedForms n X)) (ddC n X).range) :
+    let Q := Submodule.mkQ (R := ℝ) (M := ↥(closedForms n X)) (ddC n X).range
+    α ∈ @closure _ (moduleTopology ℝ (TestQuotient (E := ↥(closedForms n X)) (ddC n X).range))
+      (Q '' {w | IsKahler w}) →
+    (∃ w, IsKahler w ∧ Q w = β) → ∃ b, IsKahler b ∧ Q b = α + β :=
+  KAWA.nef_add_kahler n X α β

@@ -1,0 +1,21 @@
+import LeanWorkspace.KAWA
+
+open KAWA
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+
+example (Ω : PositiveVolume n X) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target) :
+    (ricciVolume Ω).val e z =
+      -extDeriv (fun y ↦ dC (Fin n) (fderiv ℝ (Real.log ∘ Ω.density e) y)) z :=
+  ricciVolume_apply Ω e hz
+
+example (Ω Θ : PositiveVolume n X) :
+    ricciVolume Ω - ricciVolume Θ = ddC n X (volumeLogRatio Θ Ω) :=
+  ricciVolume_sub Ω Θ
+
+example (Ω Θ : PositiveVolume n X) :
+    classOf n X (ricciVolume Ω) = classOf n X (ricciVolume Θ) :=
+  ricciVolume_class_eq Ω Θ

@@ -1,0 +1,69 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set
+open scoped Manifold ContDiff Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ α β χ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T : ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example : BoundedApprox w₀ α ↔
+    ∃ C : ℝ, 0 < C ∧ ∀ ε : ℝ, 0 < ε → ∃ η : FunR,
+      IsKahler (α + ddC n X η + ε • w₀) ∧ ∀ x : X, |η x| ≤ C :=
+  Iff.rfl
+
+example (h₀ : IsKahler w₀) : BoundedApprox w₀ α ↔
+    ∃ C : ℝ, 0 < C ∧ ∀ ε : ℝ, 0 < ε → ∃ η : FunR,
+      (∀ (e : Chart n X) z, z ∈ e.val.target → ∀ v : Fin n → ℂ,
+        -ε * w₀.val e z ![v, Complex.I • v] ≤
+        (α + ddC n X η).val e z ![v, Complex.I • v]) ∧
+      (⨆ x : X, |η x|) ≤ C :=
+  boundedApprox_iff_weak h₀
+
+example (ha : BoundedApprox w₀ α) (h : classOf n X α = classOf n X β) :
+    BoundedApprox w₀ β :=
+  ha.congr h
+
+example (h₀ : IsKahler w₀) (ha : BoundedApprox w₀ α) :
+    IsNef n X (classOf n X α) :=
+  ha.nef h₀
+
+example (h₀ : IsKahler w₀) (hT : 0 < T) (hw : IsKahlerRicciFlow w₀ w T)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    (hl : ∃ C : ℝ, 0 < C ∧ ∀ t ∈ Ico 0 T, ∀ x : X,
+      -C ≤ flowPotential hw.1 hw.2.2.choose Ω t x) :
+    BoundedApprox w₀ (w₀ + T • χ) :=
+  bounded_approx_of_lower h₀ hT hw Ω hχ hl
+
+assert_no_sorry BoundedApprox
+assert_no_sorry boundedApprox_iff_weak
+assert_no_sorry BoundedApprox.congr
+assert_no_sorry BoundedApprox.nef
+assert_no_sorry bounded_approx_of_lower
+#print axioms BoundedApprox
+#print axioms boundedApprox_iff_weak
+#print axioms BoundedApprox.congr
+#print axioms BoundedApprox.nef
+#print axioms bounded_approx_of_lower
+
+example (h₀ : IsKahler w₀) (h : classOf n X α = classOf n X β)
+    (hp : ∀ (e : Chart n X) z, z ∈ e.val.target → ∀ v : Fin n → ℂ,
+      0 ≤ β.val e z ![v, Complex.I • v]) : BoundedApprox w₀ α :=
+  bounded_approx_of_semipositive_rep h₀ h hp
+
+example (h₀ : IsKahler w₀) (hp : IsKahler β) (h : classOf n X α = classOf n X β) :
+    BoundedApprox w₀ α :=
+  bounded_approx_of_kahler_rep h₀ hp h
+
+example (ha : BoundedApprox w₀ α) (hb : IsKahler β) :
+    BoundedApprox β α :=
+  ha.change_reference hb
+
+assert_no_sorry bounded_approx_of_semipositive_rep
+assert_no_sorry bounded_approx_of_kahler_rep
+assert_no_sorry BoundedApprox.change_reference
+#print axioms bounded_approx_of_semipositive_rep
+#print axioms bounded_approx_of_kahler_rep
+#print axioms BoundedApprox.change_reference

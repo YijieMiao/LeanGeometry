@@ -1,0 +1,19 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA Set Filter
+open scoped Topology
+
+example {X : Type*} [TopologicalSpace X] [CompactSpace X] {δ S K : ℝ}
+    {u : X → ℝ} {f d : ℝ → X → ℝ}
+    (hu : Continuous u) (hb : ∀ x, u x ≤ 1) (hδ : 0 < δ) (hS : 0 ≤ S) (hK : 0 ≤ K)
+    (hc : ∀ T : ℝ, 0 ≤ T → ContinuousOn (fun p : X × ℝ ↦ f p.2 p.1) (univ ×ˢ Icc 0 T))
+    (hd : ∀ t : ℝ, 0 < t → ∀ x, HasDerivAt (fun r ↦ f r x) (d t x) t)
+    (hm : ∀ t : ℝ, S ≤ t → ∀ x, 0 < u x →
+      (∀ y, 0 < u y → f t y + δ * Real.log (u y) ≤ f t x + δ * Real.log (u x)) →
+      d t x + f t x + δ * Real.log (u x) ≤ K) :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ t : ℝ, 0 ≤ t → ∀ x, 0 < u x →
+      f t x + δ * Real.log (u x) ≤ K + D * Real.exp (-t) :=
+  asymptotic_comparison hu hb hδ hS hK hc hd hm
+
+assert_no_sorry asymptotic_comparison
+#print axioms asymptotic_comparison

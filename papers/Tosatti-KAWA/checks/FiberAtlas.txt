@@ -1,0 +1,49 @@
+import LeanWorkspace.KAWA
+open KAWA IsManifold Set
+open scoped Manifold ContDiff
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n m : ℕ} {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [ChartedSpace V(n) X] [ChartedSpace V(m) Y]
+    [IsManifold 𝓘(ℂ, V(n)) ω X] [IsManifold 𝓘(ℂ, V(m)) ω Y]
+    {f : X → Y} {y : Y}
+
+example (hf : ContMDiff 𝓘(ℂ, V(n)) 𝓘(ℂ, V(m)) ω f)
+    (hs : ∀ x : X, Function.Surjective (mfderiv 𝓘(ℂ, V(n)) 𝓘(ℂ, V(m)) f x))
+    (hy : y ∈ range f) :
+    ∃ (P : V(n) ≃L[ℂ] (V(m) × V(n - m)))
+      (z : {p // f p = y} → OpenPartialHomeomorph X V(n))
+      (u : {p // f p = y} → OpenPartialHomeomorph {p // f p = y} V(n - m)),
+      (∀ x, x ∈ (u x).source ∧ IsFiberSlice f y P (z x) (u x)) ∧
+      ∃ c : ChartedSpace V(n - m) {p // f p = y},
+        letI := c
+        IsManifold 𝓘(ℂ, V(n - m)) ω {p // f p = y} ∧
+        (∀ x, chartAt V(n - m) x = u x) ∧ atlas V(n - m) {p // f p = y} = range u :=
+  submersion_fiber_atlas hf hs hy
+
+open Filter
+open scoped Topology
+variable {d : ℕ} {P : V(n) ≃L[ℂ] (V(m) × V(d))}
+  {z z' : OpenPartialHomeomorph X V(n)}
+  {u u' : OpenPartialHomeomorph {p // f p = y} V(d)}
+
+example : IsFiberSlice f y P z u ↔ z ∈ maximalAtlas 𝓘(ℂ, V(n)) ω X ∧
+    (∀ p ∈ z.source, f p ∈ (chartAt V(m) y).source ∧ (P (z p)).1 = chartAt V(m) y (f p)) ∧
+    (∀ p : {p // f p = y}, p ∈ u.source ↔ p.val ∈ z.source) ∧
+    ∀ p ∈ u.source, u p = (P (z p.val)).2 := Iff.rfl
+
+example (h : IsFiberSlice f y P z u) {p : {p // f p = y}} (hp : p ∈ u.source) :
+    P (z p.val) = (chartAt V(m) y y, u p) := fiber_slice_value h hp
+
+example (h : IsFiberSlice f y P z u) (h' : IsFiberSlice f y P z' u')
+    {v : V(d)} (hv : v ∈ u.target) (hv' : u.symm v ∈ u'.source) :
+    u' ∘ u.symm =ᶠ[𝓝 v] (fun t ↦ (P (z' (z.symm (P.symm (chartAt V(m) y y, t))))).2) :=
+  fiber_slice_transition h h' hv hv'
+
+example (hz : z ∈ maximalAtlas 𝓘(ℂ, V(n)) ω X) (hz' : z' ∈ maximalAtlas 𝓘(ℂ, V(n)) ω X)
+    {p : X} (hp : p ∈ z.source) (hp' : p ∈ z'.source) : ContDiffAt ℂ ω (z' ∘ z.symm) (z p) :=
+  analytic_maximal_transition hz hz' hp hp'
+
+example (h : IsFiberSlice f y P z u) (h' : IsFiberSlice f y P z' u')
+    {v : V(d)} (hv : v ∈ u.target) (hv' : u.symm v ∈ u'.source) :
+    ContDiffAt ℂ ω (u' ∘ u.symm) v :=
+  fiber_slice_analytic h h' hv hv'

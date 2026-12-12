@@ -1,0 +1,28 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+open scoped ComplexOrder MatrixOrder
+variable {χ : ↥(closedForms n X)} {ε S : ℝ} {u : X → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example [NeZero n] (h₀ : IsKahler w₀) (hb : IsKahler b) (e : Chart n X)
+    {z : V(n)} (hz : z ∈ e.val.target) :
+    let H := metricMatrix w₀ e z
+    let G := metricMatrix b e z
+    let A := relativeMetricDerivative w₀ b e z
+    let S := metricTrace h₀ b
+    let D := fun k ↦ partialCoeffs (fderiv ℝ (S ∘ e.val.symm) z) k
+    traceTensorSquare H G A -
+        (gradientNormSq hb S (e.val.symm z) / S (e.val.symm z) : ℝ) =
+      traceTensorSquare H G (fun k ↦ A k - (D k / S (e.val.symm z)) • G) :=
+  relative_trace_square_identity h₀ hb e hz

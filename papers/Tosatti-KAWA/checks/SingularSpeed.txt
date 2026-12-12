@@ -1,0 +1,42 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+open scoped ComplexOrder MatrixOrder
+variable {χ : ↥(closedForms n X)} {ε S : ℝ} {u : X → ℝ}
+
+example (hT : 0 < T) (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    (hu : Continuous u) (hn : ∀ x, 0 ≤ u x) (hb : ∀ x, u x ≤ 1)
+    (hreg : ∀ x, 0 < u x → ContMDiffAt 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (Real.log ∘ u) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → 0 < u (e.val.symm z) →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + T • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((Real.log ∘ u) ∘ e.val.symm)) z)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), IsKahlerRicciFlow w₀ w T →
+      ∀ t ∈ Ico 0 T, ∀ x : X, 0 < u x → C * Real.log (u x) - C ≤ kahlerLog (w t) Ω x :=
+  singular_speed_lower hT h₀ Ω hχ hu hn hb hreg hε hbar
+
+example (hT : 0 < T) (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    (hu : Continuous u) (hn : ∀ x, 0 ≤ u x) (hb : ∀ x, u x ≤ 1)
+    (hreg : ∀ x, 0 < u x → ContMDiffAt 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (Real.log ∘ u) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → 0 < u (e.val.symm z) →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + T • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((Real.log ∘ u) ∘ e.val.symm)) z)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)) (hw : IsKahlerRicciFlow w₀ w T),
+      ∀ t (ht : t ∈ Ico 0 T),
+        (∀ x : X, 0 < u x → C * Real.log (u x) - C ≤
+          derivWithin (fun s ↦ flowPotential hw.1 hw.2.2.choose Ω s x) (Ico 0 T) t) ∧
+        ∀ (e : Chart n X) z, z ∈ e.val.target →
+          C⁻¹ * u (e.val.symm z) ^ C * (kahlerVolume w₀ h₀).density e z ≤
+            (kahlerVolume (w t) (hw.2.2.choose t ht)).density e z :=
+  singular_speed_volume hT h₀ Ω hχ hu hn hb hreg hε hbar

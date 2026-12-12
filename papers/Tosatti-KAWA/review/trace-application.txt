@@ -1,0 +1,26 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set
+open scoped ContDiff Manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+    [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+    {w₀ : ↥(closedForms n X)}
+
+/- Joint application using the two independent public theorems. -/
+private theorem apply_trace_estimates (h₀ : IsKahler w₀) (hpos : 0 < flowTime w₀)
+    (hgap : flowTime w₀ < classTime n X w₀ (firstChernClass w₀ h₀)) :
+    let T := (flowTime w₀).toReal
+    ∃ M C : ℝ, 0 < M ∧ 0 < C ∧
+      ∀ (w : ℝ → ↥(closedForms n X)), IsKahlerRicciFlow w₀ w T → ∀ t ∈ Ico 0 T,
+        (⨆ x : X, metricTrace h₀ (w t) x) ≤ M ∧
+        ∀ (e : Chart n X) z, z ∈ e.val.target → ∀ v : Fin n → ℂ,
+          C⁻¹ * w₀.val e z ![v, Complex.I • v] ≤ (w t).val e z ![v, Complex.I • v] ∧
+          (w t).val e z ![v, Complex.I • v] ≤ C * w₀.val e z ![v, Complex.I • v] := by
+  intro T
+  obtain ⟨M,hM,h⟩ := initial_trace_bound h₀ hpos hgap
+  obtain ⟨C,hC,hc⟩ := initial_metric_equivalence h₀ hpos hgap
+  exact ⟨M,C,hM,hC,fun w hw t ht ↦ ⟨h w hw t ht, hc w hw t ht⟩⟩
+
+assert_no_sorry apply_trace_estimates
+#print axioms apply_trace_estimates

@@ -1,0 +1,48 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open Set KAWA Filter
+open scoped Topology Manifold ContDiff Matrix.Norms.Elementwise
+
+variable {n : ℕ}
+local notation "V(" m ")" => (Fin m → ℂ)
+
+example {f : V(n) → ℝ} {S : V(n) → ℂ} {z : V(n)}
+    (hf : ContDiffAt ℝ 2 f z) (hp : 0 < f z)
+    (hS : (fun y ↦ (f y : ℂ)) =ᶠ[𝓝 z] S) (k l : Fin n) :
+    leviMatrix (fderiv ℝ (fderiv ℝ (Real.log ∘ f)) z) l k =
+      wirtingerBar (fun y ↦ wirtinger S y (Pi.single k 1)) z (Pi.single l 1) / S z -
+      wirtinger S z (Pi.single k 1) * star (wirtinger S z (Pi.single l 1)) / (S z)^2 :=
+  leviMatrix_log_of_eventuallyEq hf hp hS k l
+
+variable [NeZero n] {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ w : ↥(closedForms n X)}
+
+example (h₀ : IsKahler w₀) (hp : IsKahler w) (e : Chart n X) {z : V(n)}
+    (hz : z ∈ e.val.target) :
+    let S := fun y ↦ ((metricMatrix w₀ e y)⁻¹ * metricMatrix w e y).trace
+    let D := fun (k : Fin n) y ↦ wirtinger S y (Pi.single k 1)
+    let G := metricMatrix w e z
+    (complexLaplacian hp (logMetricTrace h₀ hp) (e.val.symm z) : ℂ) =
+      (∑ k, ∑ l, G⁻¹ k l * wirtingerBar (D k) z (Pi.single l 1)) / S z -
+      (∑ k, ∑ l, G⁻¹ k l * D k z * star (D l z)) / (S z)^2 :=
+  complexLaplacian_logMetricTrace h₀ hp e hz
+
+assert_no_sorry leviMatrix_log_of_eventuallyEq
+assert_no_sorry complexLaplacian_logMetricTrace
+#print axioms leviMatrix_log_of_eventuallyEq
+#print axioms complexLaplacian_logMetricTrace
+
+omit [NeZero n] in
+example (h₀ : IsKahler w₀) (hp : IsKahler w) (e : Chart n X) {z : V(n)}
+    (hz : z ∈ e.val.target) :
+    let S := fun y ↦ ((metricMatrix w₀ e y)⁻¹ * metricMatrix w e y).trace
+    let D := fun (k : Fin n) y ↦ wirtinger S y (Pi.single k 1)
+    let G := metricMatrix w e z
+    (complexLaplacian hp (metricTrace h₀ w) (e.val.symm z) : ℂ) =
+      ∑ k, ∑ l, G⁻¹ k l * wirtingerBar (D k) z (Pi.single l 1) :=
+  complexLaplacian_metricTrace h₀ hp e hz
+
+assert_no_sorry complexLaplacian_metricTrace
+#print axioms complexLaplacian_metricTrace

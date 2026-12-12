@@ -1,0 +1,40 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+open scoped ComplexOrder MatrixOrder
+variable {χ : ↥(closedForms n X)} {ε S : ℝ} {u : X → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (hT : 0 < T) (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    (ψ : X → WithBot ℝ) (hψ : UpperSemicontinuous ψ) (hneg : ∀ x, ψ x ≤ 0)
+    (hs : ∀ x, ψ x ≠ ⊥ → ContinuousAt ψ x ∧
+      ContMDiffAt 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (fun y ↦ (ψ y).unbotD 0) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → ψ (e.val.symm z) ≠ ⊥ →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + T • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((fun y ↦ (ψ y).unbotD 0) ∘ e.val.symm)) z)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (φ : ℝ → FunR),
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T → φ 0 = 0 →
+      (∀ t ∈ Ico 0 T, IsKahler (w₀ + t • χ + ddC n X (φ t)) ∧
+        ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+          (kahlerLog (w₀ + t • χ + ddC n X (φ t)) Ω x) (Ico 0 T) t) →
+      ∀ t ∈ Ico 0 T,
+        (∀ (x : X) (a : ℝ), ψ x = (a : WithBot ℝ) →
+          C * a - C ≤ derivWithin (fun s ↦ φ s x) (Ico 0 T) t) ∧
+        ∀ (e : Chart n X) z, z ∈ e.val.target →
+          C⁻¹ * singularExp (ψ (e.val.symm z)) ^ C * (kahlerVolume w₀ h₀).density e z ≤
+            (Nat.factorial n : ℝ) * (metricMatrix (w₀ + t • χ + ddC n X (φ t)) e z).det.re :=
+  scalar_singular_speed_volume hT h₀ Ω hχ ψ hψ hneg hs hε hbar
+
+assert_no_sorry scalar_singular_speed_volume
+#print axioms scalar_singular_speed_volume

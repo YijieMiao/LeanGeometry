@@ -1,0 +1,65 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Matrix
+open scoped Manifold ContDiff
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [CompactSpace X] [T2Space X]
+  {w : ↥(closedForms n X)} (hw : IsKahler w)
+  (f : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯)
+  (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target)
+
+example (u v : Fin n → ℂ) :
+    let α := holomorphicPart (fderiv ℝ (f ∘ e.val.symm) z)
+    (gradientForm f e z ![u,v] : ℂ) = Complex.I * (α u * star (α v) - α v * star (α u)) :=
+  gradientWedge_complex _ u v
+
+include hw hz in
+example :
+    let p := partialCoeffs (fderiv ℝ (f ∘ e.val.symm) z)
+    realFormTrace hw (gradientForm_isReal11 f) (e.val.symm z) =
+      gradientNormSq hw f (e.val.symm z) ∧
+    (gradientNormSq hw f (e.val.symm z) : ℂ) =
+      ∑ i, ∑ j, (metricMatrix w e z)⁻¹ i j * p i * star (p j) ∧
+    0 ≤ gradientNormSq hw f (e.val.symm z) ∧
+    (gradientNormSq hw f (e.val.symm z) = 0 ↔ fderiv ℝ (f ∘ e.val.symm) z = 0) :=
+  ⟨trace_gradientForm_eq_normSq hw f _, gradientNormSq_coordinates hw f e hz,
+    gradientNormSq_nonneg_and_eq_zero hw f e hz⟩
+
+assert_no_sorry KAWA.holomorphicPart
+#print axioms KAWA.holomorphicPart
+assert_no_sorry KAWA.holomorphicPart_add_star
+#print axioms KAWA.holomorphicPart_add_star
+assert_no_sorry KAWA.partialCoeffs
+#print axioms KAWA.partialCoeffs
+assert_no_sorry KAWA.partialCoeffs_dotProduct
+#print axioms KAWA.partialCoeffs_dotProduct
+assert_no_sorry KAWA.partialCoeffs_eq_zero_iff
+#print axioms KAWA.partialCoeffs_eq_zero_iff
+assert_no_sorry KAWA.gradientWedge
+#print axioms KAWA.gradientWedge
+assert_no_sorry KAWA.gradientWedge_apply
+#print axioms KAWA.gradientWedge_apply
+assert_no_sorry KAWA.gradientWedge_complex
+#print axioms KAWA.gradientWedge_complex
+assert_no_sorry KAWA.gradientWedge_matrix
+#print axioms KAWA.gradientWedge_matrix
+assert_no_sorry KAWA.gradientForm
+#print axioms KAWA.gradientForm
+assert_no_sorry KAWA.gradientForm_isReal11
+#print axioms KAWA.gradientForm_isReal11
+assert_no_sorry KAWA.gradientForm_matrix
+#print axioms KAWA.gradientForm_matrix
+assert_no_sorry KAWA.gradientNormSq
+#print axioms KAWA.gradientNormSq
+assert_no_sorry KAWA.gradientForm_trace
+#print axioms KAWA.gradientForm_trace
+assert_no_sorry KAWA.trace_gradientForm_eq_normSq
+#print axioms KAWA.trace_gradientForm_eq_normSq
+assert_no_sorry KAWA.gradientNormSq_coordinates
+#print axioms KAWA.gradientNormSq_coordinates
+assert_no_sorry KAWA.gradientNormSq_smooth
+#print axioms KAWA.gradientNormSq_smooth
+assert_no_sorry KAWA.gradientNormSq_nonneg_and_eq_zero
+#print axioms KAWA.gradientNormSq_nonneg_and_eq_zero

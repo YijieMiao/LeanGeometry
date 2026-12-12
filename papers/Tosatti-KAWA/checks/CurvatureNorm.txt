@@ -1,0 +1,66 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open Matrix KAWA
+open scoped Manifold ContDiff Kronecker Matrix.Norms.Frobenius ComplexOrder
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w : ↥(closedForms n X)}
+local notation "M" => Matrix (Fin n) (Fin n) ℂ
+
+example {G B : M} (hG : G.PosDef) : Bᴴ * G * B = 1 ↔ B * Bᴴ = G⁻¹ :=
+  metric_frame_iff hG
+
+example {G : M} (hG : G.PosDef) : ∃ B : M, Bᴴ * G * B = 1 :=
+  exists_metric_frame hG
+
+example (e : Chart n X) (z : Fin n → ℂ) (i j k l : Fin n) :
+    curvatureComponents w e z (j,l) (i,k) = loweredCurvature w e z k l j i := rfl
+
+example (hw : IsKahler w) (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target)
+    {B : M} (hB : Bᴴ * metricMatrix w e z * B = 1) :
+    curvatureNorm w e z = ‖(B ⊗ₖ B)ᴴ * curvatureComponents w e z * (B ⊗ₖ B)‖ :=
+  curvatureNorm_eq_frobenius hw e hz hB
+
+example (hw : IsKahler w) (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target)
+    {B : M} (hB : Bᴴ * metricMatrix w e z * B = 1) :
+    (curvatureNorm w e z)^2 =
+      ∑ j, ∑ l, ∑ i, ∑ k, ‖((B ⊗ₖ B)ᴴ * curvatureComponents w e z * (B ⊗ₖ B)) (j,l) (i,k)‖^2 :=
+  curvatureNorm_sq_eq_sum hw e hz hB
+
+example (hw : IsKahler w) (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target)
+    {B : M} (hB : Bᴴ * metricMatrix w e z * B = 1) :
+    (scalarCurvature w hw (e.val.symm z) : ℂ) =
+      ((B ⊗ₖ B)ᴴ * curvatureComponents w e z * (B ⊗ₖ B)).trace :=
+  scalarCurvature_eq_frame_trace hw e hz hB
+
+example (hw : IsKahler w) (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target) :
+    |scalarCurvature w hw (e.val.symm z)| ≤ (n : ℝ)^2 * curvatureNorm w e z :=
+  scalarCurvature_abs_le_curvatureNorm hw e hz
+
+assert_no_sorry metric_frame_iff
+assert_no_sorry exists_metric_frame
+assert_no_sorry curvatureComponents
+assert_no_sorry curvatureNorm
+assert_no_sorry curvatureNorm_eq_frobenius
+assert_no_sorry curvatureNorm_sq_eq_sum
+assert_no_sorry scalarCurvature_eq_frame_trace
+assert_no_sorry scalarCurvature_abs_le_curvatureNorm
+#print axioms metric_frame_iff
+#print axioms exists_metric_frame
+#print axioms curvatureComponents
+#print axioms curvatureNorm
+#print axioms curvatureNorm_eq_frobenius
+#print axioms curvatureNorm_sq_eq_sum
+#print axioms scalarCurvature_eq_frame_trace
+#print axioms scalarCurvature_abs_le_curvatureNorm
+
+example (hw : IsKahler w) (e f : Chart n X)
+    {z y : Fin n → ℂ} (hz : z ∈ e.val.target) (hy : y ∈ f.val.target)
+    {A : M} (hG : metricMatrix w e z = Aᴴ * metricMatrix w f y * A)
+    (hR : curvatureComponents w e z =
+      (A ⊗ₖ A)ᴴ * curvatureComponents w f y * (A ⊗ₖ A)) :
+    curvatureNorm w e z = curvatureNorm w f y :=
+  curvatureNorm_eq_of_transform hw e f hz hy hG hR
+assert_no_sorry curvatureNorm_eq_of_transform
+#print axioms curvatureNorm_eq_of_transform

@@ -1,0 +1,47 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open scoped ComplexOrder Matrix.Norms.Frobenius
+
+-- KAWA p. 63. Check the formula even when no local name for S is in scope.
+example (d : ℕ) (x : Fin d → ℝ) (j : ℕ) (hj : 1 ≤ j) (hjd : j ≤ d) :
+    KAWA.normalizedESymm x j hj hjd =
+      (∑ s ∈ Finset.univ.powersetCard j, ∏ i ∈ s, x i) / (d.choose j : ℝ) := rfl
+
+-- The same constant must work for every positive definite H and every admissible δ.
+example : ∀ d : ℕ, 2 ≤ d → ∃ c : ℝ, 0 < c ∧
+    ∀ (H : Matrix (Fin d) (Fin d) ℂ) (hH : H.PosDef),
+    ∀ δ : ℝ, 0 < δ → δ < 1 →
+      Matrix.trace H ≤ Complex.ofReal (d + δ : ℝ) →
+      Complex.ofReal (1 - δ) ≤ Matrix.det H →
+      let x := hH.isHermitian.eigenvalues
+      let S := fun k : ℕ ↦
+        (∑ s ∈ Finset.univ.powersetCard k, ∏ i ∈ s, x i) / (d.choose k : ℝ)
+      (∀ i j : ℕ, 1 ≤ i → i ≤ j → j ≤ d →
+        1 - δ ≤ S j ^ (j : ℝ)⁻¹ ∧
+        S j ^ (j : ℝ)⁻¹ ≤ S i ^ (i : ℝ)⁻¹ ∧
+        S i ^ (i : ℝ)⁻¹ ≤ 1 + δ / d) ∧
+      |S 1 - 1| + |S 2 - 1| ≤ c * δ :=
+  KAWA.maclaurin_estimate
+
+-- Check both norm identities and the endpoint of the same proof.
+example (d : ℕ) (hd : 2 ≤ d) (H : Matrix (Fin d) (Fin d) ℂ) (hH : H.PosDef)
+    (δ : ℝ) (hδ : 0 < δ) (hδ' : δ < 1)
+    (ht : H.trace ≤ Complex.ofReal (d + δ : ℝ)) (hp : Complex.ofReal (1 - δ) ≤ H.det) :
+    let x := hH.isHermitian.eigenvalues
+    let S := fun k : ℕ ↦
+      (∑ s ∈ Finset.univ.powersetCard k, ∏ i ∈ s, x i) / (d.choose k : ℝ)
+    ‖H - 1‖ ^ 2 = ∑ i, (x i - 1) ^ 2 ∧
+    ∑ i, (x i - 1) ^ 2 =
+      (d : ℝ) ^ 2 * S 1 ^ 2 - 2 * d * S 1 - d * ((d : ℝ) - 1) * S 2 + d ∧
+    ‖H - 1‖ ^ 2 ≤ 5 * (d : ℝ) ^ 2 * δ :=
+  ⟨KAWA.frobenius_sub_one_sq_eq H hH.isHermitian,
+    KAWA.sum_sq_sub_one_eq_normalizedESymm hd hH.isHermitian.eigenvalues,
+    KAWA.frobenius_sub_one_sq_le_of_maclaurin hd H hH δ hδ hδ' ht hp⟩
+
+assert_no_sorry KAWA.normalizedESymm
+assert_no_sorry KAWA.maclaurin_estimate
+assert_no_sorry KAWA.frobenius_sub_one_sq_le_of_maclaurin
+#print axioms KAWA.normalizedESymm
+#print axioms KAWA.maclaurin_estimate
+#print axioms KAWA.frobenius_sub_one_sq_le_of_maclaurin

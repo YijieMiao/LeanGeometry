@@ -1,0 +1,34 @@
+import LeanWorkspace.KAWA
+
+open KAWA
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [CompactSpace X] [T2Space X]
+variable {w b : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target) :
+    (ricciForm w hw).val e z =
+      -extDeriv (fun y ↦ dC (Fin n) (fderiv ℝ
+        (fun u ↦ Real.log (metricMatrix w e u).det.re) y)) z :=
+  ricciForm_apply hw e hz
+
+example (hw : IsKahler w) (hb : IsKahler b) :
+    ricciForm w hw - ricciForm b hb =
+      ddC n X (volumeLogRatio (kahlerVolume b hb) (kahlerVolume w hw)) :=
+  ricciForm_sub hw hb
+
+example (hw : IsKahler w) (hb : IsKahler b) :
+    firstChernClass w hw = firstChernClass b hb := firstChernClass_eq hw hb
+
+example (hw : IsKahler w) (Ω : PositiveVolume n X) :
+    classOf n X (ricciVolume Ω) = (2 * Real.pi) • firstChernClass w hw :=
+  ricciVolume_class hw Ω
+
+example (hw : IsKahler w) (χ : ↥(closedForms n X))
+    (hχ : classOf n X χ = -(2 * Real.pi) • firstChernClass w hw) (Ω : PositiveVolume n X) :
+    ∃ F : C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯,
+      χ = -ricciVolume Ω + ddC n X F ∧ ricciVolume (scaleVolume Ω F) = -χ :=
+  prescribed_ricci_volume hw χ hχ Ω

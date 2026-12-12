@@ -1,0 +1,57 @@
+import LeanWorkspace.KAWA
+open KAWA Set IsManifold
+open scoped Manifold ContDiff
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "I(" m ")" => 𝓘(ℂ, V(m))
+variable {n m : ℕ} {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+  [ChartedSpace V(n) X] [ChartedSpace V(m) Y] [IsManifold I(n) ω X] [IsManifold I(m) ω Y]
+  {f : X → Y}
+
+example (hf : ContMDiff I(n) I(m) ω f)
+    (hs : ∀ x, Function.Surjective (mfderiv I(n) I(m) f x))
+    (hp : IsProperMap f) (hc : ∀ y, IsConnected (f ⁻¹' {y})) (y : Y) :
+    let B := {p // f p = y}
+    ∃ c : ChartedSpace V(n - m) B, letI := c
+      IsManifold I(n - m) ω B ∧ ContMDiff I(n - m) I(n) ω (Subtype.val : B → X) ∧
+      (∀ p : B, ∃ (P : V(n) ≃L[ℂ] (V(m) × V(n - m))) (a : OpenPartialHomeomorph X V(n)),
+        IsFiberSlice f y P a (chartAt V(n - m) p)) ∧
+      ∃ L : ∀ p : B, (TangentSpace I(n - m) p [⋀^Fin (n - m)]→ₗ[ℂ] ℂ) ≃ₗ[ℂ]
+          (TangentSpace I(n) p.val [⋀^Fin n]→ₗ[ℂ] ℂ),
+        ∀ z ∈ maximalAtlas I(n) ω X, ∀ u ∈ maximalAtlas I(n - m) ω B,
+          ContMDiffOn I(n - m) 𝓘(ℂ, ℂ) ω (fun q : B ↦ canonicalCoeff z q.val
+            (L q (canonicalFrame u q))) (u.source ∩ Subtype.val ⁻¹' z.source) ∧
+          ContMDiffOn I(n - m) 𝓘(ℂ, ℂ) ω (fun q : B ↦ canonicalCoeff u q
+            ((L q).symm (canonicalFrame z q.val))) (u.source ∩ Subtype.val ⁻¹' z.source) :=
+  fiber_adjunction hf hs hp hc y
+
+example (hf : ContMDiff I(n) I(m) ω f)
+    (hs : ∀ x, Function.Surjective (mfderiv I(n) I(m) f x)) (y : Y) :
+    let B := {p // f p = y}
+    ∃ c : ChartedSpace V(n - m) B, letI := c
+      IsManifold I(n - m) ω B ∧ ContMDiff I(n - m) I(n) ω (Subtype.val : B → X) ∧
+      (∀ p : B, ∃ (P : V(n) ≃L[ℂ] (V(m) × V(n - m))) (a : OpenPartialHomeomorph X V(n)),
+        IsFiberSlice f y P a (chartAt V(n - m) p)) ∧
+      ∃ L : ∀ p : B, (TangentSpace I(n - m) p [⋀^Fin (n - m)]→ₗ[ℂ] ℂ) ≃ₗ[ℂ]
+          (TangentSpace I(n) p.val [⋀^Fin n]→ₗ[ℂ] ℂ),
+        ∀ z ∈ maximalAtlas I(n) ω X, ∀ u ∈ maximalAtlas I(n - m) ω B,
+          ContMDiffOn I(n - m) 𝓘(ℂ, ℂ) ω (fun q : B ↦ canonicalCoeff z q.val
+            (L q (canonicalFrame u q))) (u.source ∩ Subtype.val ⁻¹' z.source) ∧
+          ContMDiffOn I(n - m) 𝓘(ℂ, ℂ) ω (fun q : B ↦ canonicalCoeff u q
+            ((L q).symm (canonicalFrame z q.val))) (u.source ∩ Subtype.val ⁻¹' z.source) :=
+  fiber_adjunction_all hf hs y
+
+example (hf : ContMDiff I(n) I(m) ω f)
+    (hs : ∀ x, Function.Surjective (mfderiv I(n) I(m) f x)) (y : Y) (hy : y ∈ range f) :
+    let B := {p // f p = y}
+    ∃ c : ChartedSpace V(n - m) B, letI := c
+      IsManifold I(n - m) ω B ∧ ContMDiff I(n - m) I(n) ω (Subtype.val : B → X) ∧
+      (∀ p : B, ∃ (P : V(n) ≃L[ℂ] (V(m) × V(n - m))) (a : OpenPartialHomeomorph X V(n)),
+        IsFiberSlice f y P a (chartAt V(n - m) p)) ∧
+      ∃ L : ∀ p : B, (TangentSpace I(n - m) p [⋀^Fin (n - m)]→ₗ[ℂ] ℂ) ≃ₗ[ℂ]
+          (TangentSpace I(n) p.val [⋀^Fin n]→ₗ[ℂ] ℂ),
+        ∀ z ∈ maximalAtlas I(n) ω X, ∀ u ∈ maximalAtlas I(n - m) ω B,
+          ContMDiffOn I(n - m) 𝓘(ℂ, ℂ) ω (fun q : B ↦ canonicalCoeff z q.val
+            (L q (canonicalFrame u q))) (u.source ∩ Subtype.val ⁻¹' z.source) ∧
+          ContMDiffOn I(n - m) 𝓘(ℂ, ℂ) ω (fun q : B ↦ canonicalCoeff u q
+            ((L q).symm (canonicalFrame z q.val))) (u.source ∩ Subtype.val ⁻¹' z.source) :=
+  fiber_adjunction_of_mem_range hf hs hy

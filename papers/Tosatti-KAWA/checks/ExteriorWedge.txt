@@ -1,0 +1,45 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA ExteriorAlgebra Complex Matrix
+open scoped Manifold ContDiff
+variable {M : Type*} [AddCommGroup M] [Module ℂ M] {n : ℕ} (d b : Fin n → M)
+
+example :
+    (List.ofFn fun i ↦ I • (ι ℂ (d i) * ι ℂ (b i))).prod =
+      (I ^ n * (-1 : ℂ) ^ n.choose 2) • (ιMulti ℂ n d * ιMulti ℂ n b) :=
+  exteriorFrame_eq d b
+
+example (G : Fin n → Matrix (Fin n) (Fin n) ℂ) :
+    (List.ofFn fun k ↦ ∑ j, ∑ i, G k i j • (I • (ι ℂ (d i) * ι ℂ (b j)))).prod =
+      topWedgeCoeff G • exteriorFrame d b :=
+  exterior_product_eq d b G
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [T2Space X] [CompactSpace X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+  {w : ↥(closedForms n X)} (hw : IsKahler w) (e : Chart n X)
+  {z : Fin n → ℂ} (hz : z ∈ e.val.target)
+
+include hz in
+example :
+    exterior11 d b (metricMatrix w e z)ᵀ ^ n =
+      ((kahlerVolume w hw).density e z : ℂ) • exteriorFrame d b :=
+  kahlerVolume_exterior d b hw e hz
+
+include hz in
+example (hn : 0 < n) {a : RawForm n X} (ha : IsReal11 a) :
+    (n : ℂ) • (exterior11 d b (formMatrix a e z)ᵀ * exterior11 d b (metricMatrix w e z)ᵀ ^ (n-1)) =
+      (realFormTrace hw ha (e.val.symm z) : ℂ) • (exterior11 d b (metricMatrix w e z)ᵀ ^ n) :=
+  wedgeTrace_exterior d b hn hw ha e hz
+
+assert_no_sorry KAWA.exteriorFrame
+#print axioms KAWA.exteriorFrame
+assert_no_sorry KAWA.exteriorFrame_eq
+#print axioms KAWA.exteriorFrame_eq
+assert_no_sorry KAWA.exterior11
+#print axioms KAWA.exterior11
+assert_no_sorry KAWA.exterior_product_eq
+#print axioms KAWA.exterior_product_eq
+assert_no_sorry KAWA.kahlerVolume_exterior
+#print axioms KAWA.kahlerVolume_exterior
+assert_no_sorry KAWA.wedgeTrace_exterior
+#print axioms KAWA.wedgeTrace_exterior

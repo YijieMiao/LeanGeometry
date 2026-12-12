@@ -1,0 +1,30 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+open scoped ComplexOrder MatrixOrder
+variable {χ : ↥(closedForms n X)} {ε S : ℝ} {u : X → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+open Matrix
+example (hw : IsKahler b) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target) (k l : Fin n) :
+    (loweredCurvature b e z k l)ᴴ = loweredCurvature b e z l k :=
+  loweredCurvature_adjoint hw e hz k l
+
+example (hw : IsKahler b) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target) :
+    (curvatureComponents b e z).IsHermitian :=
+  curvatureComponents_hermitian hw e hz
+
+example (hw : IsKahler b) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target) (ξ η : V(n)) :
+    (bisectionalCurvature b e z ξ η : ℂ) =
+      ∑ j, ∑ l, ∑ i, ∑ k, loweredCurvature b e z k l j i * ξ i * star (ξ j) * η k * star (η l) :=
+  bisectionalCurvature_apply hw e hz ξ η

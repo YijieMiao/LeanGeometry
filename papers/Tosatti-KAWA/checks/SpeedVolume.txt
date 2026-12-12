@@ -1,0 +1,44 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set
+open scoped ContDiff Manifold Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T A : ℝ}
+
+example (hw : IsKahlerRicciFlow w₀ w T) (h₀ : IsKahler w₀)
+    (Ω : PositiveVolume n X) (u : X → ℝ) (hu : ∀ x, 0 ≤ u x) (hu' : ∀ x, u x ≤ 1) :
+    (∃ C : ℝ, 0 < C ∧ ∀ t ∈ Ico 0 T, ∀ x : X, 0 < u x →
+      C * Real.log (u x) - C ≤ kahlerLog (w t) Ω x) ↔
+    (∃ C : ℝ, 0 < C ∧ ∀ t (ht : t ∈ Ico 0 T), ∀ (e : Chart n X) z, z ∈ e.val.target →
+      C⁻¹ * u (e.val.symm z) ^ C * (kahlerVolume w₀ h₀).density e z ≤
+        (kahlerVolume (w t) (hw.2.2.choose t ht)).density e z) :=
+  speed_lower_iff_volume_lower hw h₀ Ω u hu hu'
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (hA : 0 < A) :
+    ∃ C : ℝ, A ≤ C ∧ ∀ (b : ↥(closedForms n X)) (hb : IsKahler b),
+      ∀ (e : Chart n X) z, z ∈ e.val.target → ∀ r : ℝ, 0 ≤ r → r ≤ 1 →
+        ((0 < r → A * Real.log r - A ≤ kahlerLog b Ω (e.val.symm z)) →
+          C⁻¹ * r ^ C * (kahlerVolume w₀ h₀).density e z ≤ (kahlerVolume b hb).density e z) ∧
+        (A⁻¹ * r ^ A * (kahlerVolume w₀ h₀).density e z ≤ (kahlerVolume b hb).density e z →
+          0 < r → C * Real.log r - C ≤ kahlerLog b Ω (e.val.symm z)) :=
+  speed_volume_constants h₀ Ω hA
+
+example (hw : IsKahlerRicciFlow w₀ w T) (h₀ : IsKahler w₀)
+    (Ω : PositiveVolume n X) (u : X → ℝ) (hu : ∀ x, 0 ≤ u x) (hu' : ∀ x, u x ≤ 1) :
+    (∃ C : ℝ, 0 < C ∧ ∀ t ∈ Ico 0 T, ∀ x : X, 0 < u x →
+      C * Real.log (u x) - C ≤ derivWithin (fun s ↦ flowPotential hw.1 hw.2.2.choose Ω s x) (Ico 0 T) t) ↔
+    (∃ C : ℝ, 0 < C ∧ ∀ t (ht : t ∈ Ico 0 T), ∀ (e : Chart n X) z, z ∈ e.val.target →
+      C⁻¹ * u (e.val.symm z) ^ C * (kahlerVolume w₀ h₀).density e z ≤
+        (kahlerVolume (w t) (hw.2.2.choose t ht)).density e z) :=
+  potential_speed_lower_iff_volume_lower hw h₀ Ω u hu hu'
+
+assert_no_sorry speed_volume_constants
+assert_no_sorry speed_lower_iff_volume_lower
+assert_no_sorry potential_speed_lower_iff_volume_lower
+#print axioms speed_volume_constants
+#print axioms speed_lower_iff_volume_lower
+#print axioms potential_speed_lower_iff_volume_lower

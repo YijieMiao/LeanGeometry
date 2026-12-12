@@ -1,0 +1,24 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+example (hb : IsKahler b) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target)
+    (i j k l : Fin n) :
+    loweredCurvature b e z k l j i = loweredCurvature b e z i j l k :=
+  loweredCurvature_pair hb e hz i j k l
+
+example (h₀ : IsKahler w₀) (hb : IsKahler b) (e : Chart n X)
+    {z : V(n)} (hz : z ∈ e.val.target) :
+    (∑ k, ∑ l, (metricMatrix b e z)⁻¹ k l *
+      ((metricMatrix w₀ e z)⁻¹ * loweredCurvature b e z k l).trace) =
+    (metricTrace h₀ (ricciForm b hb) (e.val.symm z) : ℂ) :=
+  contraction_trace_ricci h₀ hb e hz

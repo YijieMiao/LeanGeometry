@@ -1,0 +1,35 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+example (h₀ : IsKahler w₀) (hb : IsKahler b) (e : Chart n X)
+    {z : V(n)} (hz : z ∈ e.val.target) :
+    let H := metricMatrix w₀ e z
+    let G := metricMatrix b e z
+    let A := relativeMetricDerivative w₀ b e z
+    (complexLaplacian hb (metricTrace h₀ b) (e.val.symm z) : ℂ) =
+      traceTensorSquare H G A - (metricTrace h₀ (ricciForm b hb) (e.val.symm z) : ℂ) +
+        ∑ k, ∑ l, G⁻¹ k l * (H⁻¹ * G * H⁻¹ * loweredCurvature w₀ e z k l).trace :=
+  relative_trace_laplacian h₀ hb e hz
+
+example [NeZero n] (h₀ : IsKahler w₀) (hb : IsKahler b) (e : Chart n X)
+    {z : V(n)} (hz : z ∈ e.val.target) :
+    gradientNormSq hb (metricTrace h₀ b) (e.val.symm z) / metricTrace h₀ b (e.val.symm z) ≤
+      (traceTensorSquare (metricMatrix w₀ e z) (metricMatrix b e z)
+        (relativeMetricDerivative w₀ b e z)).re :=
+  relative_trace_gradient_le h₀ hb e hz
+
+example [NeZero n] (h₀ : IsKahler w₀) (hb : IsKahler b) (x : X) :
+    complexLaplacian hb (logMetricTrace h₀ hb) x =
+      complexLaplacian hb (metricTrace h₀ b) x / metricTrace h₀ b x -
+        gradientNormSq hb (metricTrace h₀ b) x / (metricTrace h₀ b x)^2 :=
+  relative_log_trace_laplacian h₀ hb x

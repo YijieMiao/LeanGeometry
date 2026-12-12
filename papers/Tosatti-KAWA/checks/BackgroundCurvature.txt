@@ -1,0 +1,31 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Matrix Filter
+open scoped ContDiff Manifold Topology Matrix.Norms.Elementwise ComplexOrder MatrixOrder
+
+variable {n : ℕ}
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ : ↥(closedForms n X)}
+
+example (h₀ : IsKahler w₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : X, ∃ (e : Chart n X) (z : Fin n → ℂ),
+      z ∈ e.val.target ∧ e.val.symm z = x ∧
+      ∀ G : Matrix (Fin n) (Fin n) ℂ, G.PosDef →
+        let H := metricMatrix w₀ e z;
+        -C * (H⁻¹ * G).trace.re * (G⁻¹ * H).trace.re ≤
+          (∑ k, ∑ l, G⁻¹ k l * (H⁻¹ * G * H⁻¹ * loweredCurvature w₀ e z k l).trace).re :=
+  background_curvature_bound h₀
+
+assert_no_sorry background_curvature_bound
+#print axioms background_curvature_bound
+
+example (h₀ : IsKahler w₀) (e : Chart n X) {z : Fin n → ℂ}
+    (hz : z ∈ e.val.target) (k l j i : Fin n) :
+    ContDiffAt ℝ ∞ (fun y ↦ loweredCurvature w₀ e y k l j i) z :=
+  loweredCurvature_entry_smooth h₀ e hz k l j i
+
+assert_no_sorry loweredCurvature_entry_smooth
+#print axioms loweredCurvature_entry_smooth

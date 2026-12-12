@@ -1,0 +1,55 @@
+import LeanWorkspace.KAWA
+noncomputable section
+open KAWA IsManifold Module
+open scoped Manifold ContDiff
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "I(" m ")" => 𝓘(ℂ, V(m))
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold I(n) ω X] {a b c : OpenPartialHomeomorph X V(n)} {p : X}
+
+example (a b : OpenPartialHomeomorph X V(n)) (p : X) :
+    canonicalTransition a b p = LinearMap.det (fderiv ℂ (b ∘ a.symm) (a p)).toLinearMap := rfl
+
+example (ha : a ∈ maximalAtlas I(n) ω X) (hb : b ∈ maximalAtlas I(n) ω X)
+    (hc : c ∈ maximalAtlas I(n) ω X) (hx : p ∈ a.source) (hy : p ∈ b.source) (hz : p ∈ c.source) :
+    canonicalTransition a b p * canonicalTransition b c p = canonicalTransition a c p :=
+  canonicalTransition_mul ha hb hc hx hy hz
+
+example (ha : a ∈ maximalAtlas I(n) ω X) (hb : b ∈ maximalAtlas I(n) ω X)
+    (hx : p ∈ a.source) (hy : p ∈ b.source) :
+    ContMDiffAt I(n) 𝓘(ℂ, ℂ) ω (canonicalTransition a b) p :=
+  canonicalTransition_analytic ha hb hx hy
+
+example (ha : a ∈ maximalAtlas I(n) ω X) (hx : p ∈ a.source) :
+    (TangentSpace I(n) p [⋀^Fin n]→ₗ[ℂ] ℂ) ≃ₗ[ℂ] ℂ :=
+  canonicalCoordinates ha hx
+
+example (ha : a ∈ maximalAtlas I(n) ω X) (hb : b ∈ maximalAtlas I(n) ω X)
+    (hx : p ∈ a.source) (hy : p ∈ b.source) (A : CanonicalLine n X p) :
+    canonicalCoeff a p A = canonicalTransition a b p * canonicalCoeff b p A :=
+  canonicalCoeff_change ha hb hx hy A
+
+example (ha : a ∈ maximalAtlas I(n) ω X) (hb : b ∈ maximalAtlas I(n) ω X)
+    (hx : p ∈ a.source) (hy : p ∈ b.source) :
+    canonicalCoeff a p (canonicalFrame b p) = canonicalTransition a b p :=
+  canonicalCoeff_frame ha hb hx hy
+
+example (a : OpenPartialHomeomorph X V(n)) (p : X) (A : CanonicalLine n X p) :
+    canonicalCoeff a p A =
+      A (fun i ↦ (tangentSpaceCastModel I(n) p).symm
+        ((fderiv ℂ (chartAt V(n) p ∘ a.symm) (a p)) (Pi.single i 1))) :=
+  canonicalCoeff_eval a p A
+
+example (hx : p ∈ a.source) : canonicalTransition a a p = 1 := canonicalTransition_self hx
+
+example (ha : a ∈ maximalAtlas I(n) ω X) (hx : p ∈ a.source) (A : CanonicalLine n X p) :
+    canonicalCoordinates ha hx A = canonicalCoeff a p A :=
+  canonicalCoordinates_apply ha hx A
+
+example (ha : a ∈ maximalAtlas I(n) ω X) (hx : p ∈ a.source) (t : ℂ) :
+    (canonicalCoordinates ha hx).symm t = t • canonicalFrame a p :=
+  canonicalCoordinates_symm_apply ha hx t
+
+example (p : X) :
+    canonicalCenterBasis n p =
+      (Pi.basisFun ℂ (Fin n)).map (tangentSpaceCastModel I(n) p).symm.toLinearEquiv := rfl

@@ -1,0 +1,78 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped Manifold ContDiff ENNReal Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {τ : ℝ≥0∞}
+
+example : flowTime w₀ = sSup (ENNReal.ofReal '' {S : ℝ |
+    0 < S ∧ ∃ v : ℝ → ↥(closedForms n X), IsKahlerRicciFlow w₀ v S}) :=
+  rfl
+
+example : 0 < flowTime w₀ ↔ ∃ S : ℝ, 0 < S ∧ ∃ v, IsKahlerRicciFlow w₀ v S :=
+  flowTime_pos_iff
+
+example (h₀ : IsKahler w₀) : flowTime w₀ ≤ classTime n X w₀ (firstChernClass w₀ h₀) :=
+  flowTime_le_classTime h₀
+
+example : ∃ w : ℝ → ↥(closedForms n X), w 0 = w₀ ∧ IsKahlerRicciFlowOn w₀ w (flowTime w₀) :=
+  exists_flow_on_flowTime w₀
+
+example : (∃ w, IsKahlerRicciFlowOn w₀ w τ) ↔ τ ≤ flowTime w₀ :=
+  exists_flow_iff_le_flowTime
+
+example : IsForwardMaximal w₀ w τ ↔
+    0 < τ ∧ IsKahlerRicciFlowOn w₀ w τ ∧
+      ¬ ∃ (σ : ℝ≥0∞) (v : ℝ → ↥(closedForms n X)), τ < σ ∧
+        IsKahlerRicciFlowOn w₀ v σ ∧ EqOn v w {t : ℝ | 0 ≤ t ∧ ENNReal.ofReal t < τ} :=
+  Iff.rfl
+
+example : IsForwardMaximal w₀ w τ ↔
+    0 < τ ∧ IsKahlerRicciFlowOn w₀ w τ ∧ τ = flowTime w₀ :=
+  isForwardMaximal_iff
+
+example : (∃ w, IsForwardMaximal w₀ w τ) ↔ 0 < τ ∧ τ = flowTime w₀ :=
+  exists_forwardMaximal_iff
+
+example : (∃ w, IsKahlerRicciFlowOn w₀ w ⊤) ↔ flowTime w₀ = ⊤ :=
+  exists_immortal_iff_flowTime_eq_top
+
+example (h₀ : IsKahler w₀) (h : flowTime w₀ = classTime n X w₀ (firstChernClass w₀ h₀)) :
+    (∃ w, IsKahlerRicciFlowOn w₀ w ⊤) ↔ IsNef n X (-firstChernClass w₀ h₀) :=
+  exists_immortal_iff_nef_of_flowTime_eq h₀ h
+
+example (h₀ : IsKahler w₀) :
+    (∃ w, IsForwardMaximal w₀ w (classTime n X w₀ (firstChernClass w₀ h₀))) ↔
+      flowTime w₀ = classTime n X w₀ (firstChernClass w₀ h₀) :=
+  exists_forwardMaximal_at_classTime_iff h₀
+
+assert_no_sorry flowTime
+assert_no_sorry flowTime_le_classTime
+assert_no_sorry exists_flow_on_flowTime
+assert_no_sorry exists_flow_iff_le_flowTime
+assert_no_sorry IsForwardMaximal
+assert_no_sorry isForwardMaximal_iff
+assert_no_sorry exists_forwardMaximal_iff
+assert_no_sorry exists_immortal_iff_nef_of_flowTime_eq
+assert_no_sorry exists_forwardMaximal_at_classTime_iff
+#print axioms exists_flow_on_flowTime
+#print axioms exists_flow_iff_le_flowTime
+#print axioms isForwardMaximal_iff
+#print axioms exists_forwardMaximal_at_classTime_iff
+
+example (hw : IsForwardMaximal w₀ w τ)
+    {v : ℝ → ↥(closedForms n X)} {σ : ℝ≥0∞} (hv : IsKahlerRicciFlowOn w₀ v σ) :
+    σ ≤ τ ∧ EqOn v w {t : ℝ | 0 ≤ t ∧ ENNReal.ofReal t < σ} :=
+  hw.extends_solution hv
+
+example (hw : IsForwardMaximal w₀ w τ)
+    {v : ℝ → ↥(closedForms n X)} {σ : ℝ≥0∞} (hv : IsForwardMaximal w₀ v σ) :
+    σ = τ ∧ EqOn v w {t : ℝ | 0 ≤ t ∧ ENNReal.ofReal t < τ} :=
+  hw.unique hv
+
+assert_no_sorry IsForwardMaximal.extends_solution
+assert_no_sorry IsForwardMaximal.unique
+#print axioms IsForwardMaximal.unique

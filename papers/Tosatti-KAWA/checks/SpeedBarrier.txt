@@ -1,0 +1,21 @@
+import LeanWorkspace.KAWA
+
+open KAWA Set
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [T2Space X] [CompactSpace X]
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+variable {T : ℝ} {w : ℝ → ↥(closedForms n X)} {w₀ χ : ↥(closedForms n X)}
+
+example (h₀ : IsKahler w₀) (χ : ↥(closedForms n X)) :
+    ∃ r : ℝ, r < 0 ∧ IsKahler (w₀ + r • χ) :=
+  negative_background_time h₀ χ
+
+example {r S M N A b y t : ℝ} (hr : r < 0) (hS : T < S) (ht : t ∈ Ico 0 T)
+    (hM : 0 ≤ M) (hN : 0 ≤ N) (hA : 0 < A) (hb : b ≤ A)
+    (hl : -((S - t) * y + b) ≤ M) (hu : -((r - t) * y + b) ≤ N) :
+    |y| ≤ max ((M + A) / (S - T)) ((N + A) / (-r)) :=
+  speed_bound_of_barriers hr hS ht hM hN hA hb hl hu

@@ -1,0 +1,47 @@
+import LeanWorkspace.KAWA
+open KAWA IsManifold
+open scoped ContDiff Manifold
+variable {n m : ℕ} {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [ChartedSpace (Fin n → ℂ) X] [ChartedSpace (Fin m → ℂ) Y]
+    [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [IsManifold 𝓘(ℂ, Fin m → ℂ) ω Y]
+    {f : X → Y}
+
+example (hf : ContMDiff 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) ω f)
+    (hs : ∀ x : X, Function.Surjective (mfderiv 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) f x))
+    (x : X) :
+    ∃ (h : m ≤ n) (U : Set X) (z : OpenPartialHomeomorph X (Fin n → ℂ))
+        (y : OpenPartialHomeomorph Y (Fin m → ℂ)),
+      IsOpen U ∧ x ∈ U ∧ IsOpen (f '' U) ∧ z.source = U ∧ y.source = f '' U ∧
+      z ∈ maximalAtlas 𝓘(ℂ, Fin n → ℂ) ω X ∧ y ∈ maximalAtlas 𝓘(ℂ, Fin m → ℂ) ω Y ∧
+      ∀ p ∈ U, ∀ i : Fin m, y (f p) i = z p (Fin.castLE h i) :=
+  holomorphic_submersion_coordinates hf hs x
+
+example {x : X} (hf : ContMDiffAt 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) ω f x)
+    (hs : Function.Surjective (mfderiv 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) f x)) :
+    ∃ (h : m ≤ n) (U : Set X) (z : OpenPartialHomeomorph X (Fin n → ℂ))
+        (y : OpenPartialHomeomorph Y (Fin m → ℂ)),
+      IsOpen U ∧ x ∈ U ∧ IsOpen (f '' U) ∧ z.source = U ∧ y.source = f '' U ∧
+      z ∈ maximalAtlas 𝓘(ℂ, Fin n → ℂ) ω X ∧ y ∈ maximalAtlas 𝓘(ℂ, Fin m → ℂ) ω Y ∧
+      ∀ p ∈ U, ∀ i : Fin m, y (f p) i = z p (Fin.castLE h i) :=
+  holomorphic_submersion_coordinates_at hf hs
+
+example (hf : ContMDiff 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) ω f)
+    (hs : ∀ x : X, Function.Surjective (mfderiv 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) f x)) :
+    IsOpenMap f :=
+  holomorphic_submersion_isOpenMap hf hs
+
+example (hf : ContMDiff 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) ω f)
+    (hs : ∀ x : X, Function.Surjective (mfderiv 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) f x)) :
+    ∀ x, Manifold.IsSubmersionAtOfComplement (Fin (n - m) → ℂ)
+      𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) ω f x :=
+  holomorphic_submersion_of_surjective_mfderiv hf hs
+
+example (hf : ContMDiff 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) ω f)
+    (hs : ∀ x : X, Function.Surjective (mfderiv 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin m → ℂ) f x))
+    {y : Y} (hy : y ∈ Set.range f) :
+    ∃ P : (Fin n → ℂ) ≃L[ℂ] (Fin m → ℂ) × (Fin (n - m) → ℂ),
+      ∀ x : {p // f p = y}, ∃ z : OpenPartialHomeomorph X (Fin n → ℂ),
+        x.val ∈ z.source ∧ z ∈ maximalAtlas 𝓘(ℂ, Fin n → ℂ) ω X ∧
+        ∀ p ∈ z.source, f p ∈ (chartAt (Fin m → ℂ) y).source ∧
+          (P (z p)).1 = chartAt (Fin m → ℂ) y (f p) :=
+  submersion_fiber_charts hf hs hy

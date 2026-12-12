@@ -1,0 +1,31 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+open scoped ComplexOrder MatrixOrder
+variable {χ : ↥(closedForms n X)} {ε S : ℝ} {u : X → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)) (φ : ℝ → FunR), φ 0 = 0 →
+      (∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) →
+      ∀ T : ℝ, 0 < T → ∀ t ∈ Ico 0 T, ∀ x : X,
+        derivWithin (fun s ↦ φ s x) (Ico 0 T) t ≤ C * (1 + t) * Real.exp (-t) :=
+  normalized_speed_upper h₀ Ω hχ
+
+assert_no_sorry normalized_speed_upper
+#print axioms normalized_speed_upper

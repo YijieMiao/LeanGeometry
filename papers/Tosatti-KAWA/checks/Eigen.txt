@@ -1,0 +1,20 @@
+import LeanWorkspace.KAWA
+open scoped ComplexOrder Matrix.Norms.Frobenius
+open Filter
+
+example : ∀ n : ℕ, ∀ vals : Fin n → ℝ, ∀ M m : ℝ, 0 < M → 0 < m →
+    (∀ i, 0 < vals i) → (∀ i, vals i ≤ M) → m ≤ ∏ i, vals i →
+    ∀ j, m / M ^ (n - 1) ≤ vals j := KAWA.eigenvalue_lower_bound
+
+example (n : ℕ) (M m : ℝ) (hM : 0 < M) (hm : 0 < m)
+    (B : Matrix (Fin n) (Fin n) ℂ) (hB : B.PosDef)
+    (ht : B.trace ≤ Complex.ofReal M) (hd : Complex.ofReal m ≤ B.det) :
+    ∀ i, m / M ^ (n - 1) ≤ hB.isHermitian.eigenvalues i ∧ hB.isHermitian.eigenvalues i ≤ M :=
+  KAWA.spectrum_bounds n M m hM hm B hB ht hd
+
+example (d : ℕ) (K η : ℝ) (hK : 0 < K) (hη : 0 < η) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ t : ℝ in atTop, ∀ B : Matrix (Fin d) (Fin d) ℂ, B.PosDef →
+      B.trace ≤ Complex.ofReal (d + K * Real.exp (-η*t) : ℝ) →
+      Complex.ofReal (1 - K * Real.exp (-η*t)) ≤ B.det →
+      ‖B - 1‖ ≤ C * Real.exp (-(η/2)*t) :=
+  KAWA.exponential_matrix_convergence d K η hK hη

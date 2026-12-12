@@ -2,6 +2,8 @@
 
 LeanGeometry 使用 Lean 4 形式化几何分析文献。公共入口提供 Huisken（1990）定理 3.1 和推论 3.2、Mathlib 与 Qin 的度量和联络，以及 TauCeti 的曲线能量第一变分、OpenGA 的参数化曲面质量、Scott 的 Brunn–Minkowski 与高斯 Poincaré 不等式。[研究进度](docs/research-progress.md)
 
+另有独立的 [Tosatti · KAWA 讲义形式化](papers/Tosatti-KAWA/)，使用 Lean 4.36.0。请在子目录中构建，逐项证明状态见[清单](papers/Tosatti-KAWA/docs/Checklist.md)。
+
 ## 构建与测试
 
 在装有 Git、Python 3 和 Elan 的终端进入仓库根目录。Elan 选择 Lean 4.35.0。Lake 获取固定提交的上游库。Qin 和 OpenGA 的选定旧式模块由仓内构建规则从官方 Git 对象生成。[工具链](lean-toolchain) · [Lake 配置](lakefile.toml) · [依赖锁文件](lake-manifest.json)

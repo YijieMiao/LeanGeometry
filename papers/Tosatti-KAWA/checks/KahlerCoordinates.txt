@@ -1,0 +1,127 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Matrix Complex
+open scoped ContDiff Manifold Matrix.Norms.Elementwise ComplexOrder
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  (g : KahlerMetric n X) (e : Chart n X) (z : e.val.target)
+
+example (w : ↥(closedForms n X)) (hw : IsKahler w) : KahlerMetric n X := ⟨w, hw⟩
+
+example : (g.matrix e z).PosDef := g.matrix_posDef e z
+
+example (i j k : Fin n) :
+    g.chernSymbol e z i k j = ∑ l, (g.matrix e z)⁻¹ k l *
+      KahlerMetric.partialZ e (fun y ↦ g.matrix e y l j) z (Pi.single i 1) :=
+  g.chernSymbol_coordinates e z i j k
+
+example (i j k : Fin n) :
+    g.chernSymbol e z i k j = g.chernSymbol e z j k i :=
+  g.chernSymbol_symm e z i j k
+
+example (i j k l : Fin n) :
+    g.chernCurvature e z k l j i = -KahlerMetric.partialBar e
+      (fun y ↦ g.chernSymbol e y k j i) z (Pi.single l 1) :=
+  g.chernCurvature_coordinates e z i j k l
+
+example (i j k l : Fin n) :
+    g.loweredCurvature e z k l j i =
+      ∑ p, g.matrix e z j p * g.chernCurvature e z k l p i :=
+  g.loweredCurvature_coordinates e z i j k l
+
+example (i j : Fin n) :
+    g.ricciTensor e z j i =
+      ∑ k, ∑ l, (g.matrix e z)⁻¹ k l * g.loweredCurvature e z i j l k :=
+  g.ricciTensor_contraction e z i j
+
+example (i j : Fin n) :
+    g.ricciTensor e z j i = -KahlerMetric.partialZ e
+      (fun y ↦ KahlerMetric.partialBar e (fun p ↦ (g.logDet e p : ℂ)) y (Pi.single j 1))
+      z (Pi.single i 1) :=
+  g.ricciTensor_log_det e z i j
+
+example : metricMatrix (ricciForm g.val g.property) e z.val = g.ricciTensor e z :=
+  g.ricciForm_matrix e z
+
+example (Ω : PositiveVolume n X) : ⇑(g.kahlerLog Ω) = KAWA.kahlerLog g.val Ω :=
+  g.kahlerLog_eq Ω
+
+example (Ω : PositiveVolume n X) :
+    g.kahlerLog Ω (e.val.symm z.val) =
+      Real.log ((n.factorial : ℝ) * (g.matrix e z).det.re / Ω.density e z.val) :=
+  g.kahlerLog_chart Ω e z
+
+example (i j k l : Fin n) :
+    g.loweredCurvature e z k l j i =
+      -KahlerMetric.partialZ e
+        (fun y ↦ KahlerMetric.partialBar e (fun p ↦ g.matrix e p j i) y (Pi.single l 1))
+        z (Pi.single k 1) +
+      ∑ p, ∑ q, (g.matrix e z)⁻¹ p q *
+        KahlerMetric.partialZ e (fun y ↦ g.matrix e y q i) z (Pi.single k 1) *
+        KahlerMetric.partialBar e (fun y ↦ g.matrix e y j p) z (Pi.single l 1) :=
+  g.loweredCurvature_formula e z i j k l
+
+example :
+    (scalarCurvature g.val g.property (e.val.symm z.val) : ℂ) =
+      ∑ i, ∑ j, (g.matrix e z)⁻¹ i j * g.ricciTensor e z j i :=
+  g.scalarCurvature_coordinates e z
+
+assert_no_sorry KAWA.KahlerMetric
+#print axioms KAWA.KahlerMetric
+assert_no_sorry KAWA.KahlerMetric.partialZ
+#print axioms KAWA.KahlerMetric.partialZ
+assert_no_sorry KAWA.KahlerMetric.partialBar
+#print axioms KAWA.KahlerMetric.partialBar
+assert_no_sorry KAWA.KahlerMetric.partialZ_eq
+#print axioms KAWA.KahlerMetric.partialZ_eq
+assert_no_sorry KAWA.KahlerMetric.partialBar_eq
+#print axioms KAWA.KahlerMetric.partialBar_eq
+assert_no_sorry KAWA.KahlerMetric.matrix
+#print axioms KAWA.KahlerMetric.matrix
+assert_no_sorry KAWA.KahlerMetric.matrix_posDef
+#print axioms KAWA.KahlerMetric.matrix_posDef
+assert_no_sorry KAWA.KahlerMetric.logDet
+#print axioms KAWA.KahlerMetric.logDet
+assert_no_sorry KAWA.KahlerMetric.exp_logDet
+#print axioms KAWA.KahlerMetric.exp_logDet
+assert_no_sorry KAWA.KahlerMetric.kahlerLog
+#print axioms KAWA.KahlerMetric.kahlerLog
+assert_no_sorry KAWA.KahlerMetric.kahlerLog_eq
+#print axioms KAWA.KahlerMetric.kahlerLog_eq
+assert_no_sorry KAWA.KahlerMetric.kahlerLog_chart
+#print axioms KAWA.KahlerMetric.kahlerLog_chart
+assert_no_sorry KAWA.KahlerMetric.chernSymbol
+#print axioms KAWA.KahlerMetric.chernSymbol
+assert_no_sorry KAWA.KahlerMetric.chernCurvature
+#print axioms KAWA.KahlerMetric.chernCurvature
+assert_no_sorry KAWA.KahlerMetric.loweredCurvature
+#print axioms KAWA.KahlerMetric.loweredCurvature
+assert_no_sorry KAWA.KahlerMetric.ricciTensor
+#print axioms KAWA.KahlerMetric.ricciTensor
+assert_no_sorry KAWA.KahlerMetric.chernSymbol_eq
+#print axioms KAWA.KahlerMetric.chernSymbol_eq
+assert_no_sorry KAWA.KahlerMetric.chernCurvature_eq
+#print axioms KAWA.KahlerMetric.chernCurvature_eq
+assert_no_sorry KAWA.KahlerMetric.loweredCurvature_eq
+#print axioms KAWA.KahlerMetric.loweredCurvature_eq
+assert_no_sorry KAWA.KahlerMetric.ricciTensor_eq
+#print axioms KAWA.KahlerMetric.ricciTensor_eq
+assert_no_sorry KAWA.KahlerMetric.chernSymbol_coordinates
+#print axioms KAWA.KahlerMetric.chernSymbol_coordinates
+assert_no_sorry KAWA.KahlerMetric.chernSymbol_symm
+#print axioms KAWA.KahlerMetric.chernSymbol_symm
+assert_no_sorry KAWA.KahlerMetric.chernCurvature_coordinates
+#print axioms KAWA.KahlerMetric.chernCurvature_coordinates
+assert_no_sorry KAWA.KahlerMetric.loweredCurvature_coordinates
+#print axioms KAWA.KahlerMetric.loweredCurvature_coordinates
+assert_no_sorry KAWA.KahlerMetric.ricciTensor_contraction
+#print axioms KAWA.KahlerMetric.ricciTensor_contraction
+assert_no_sorry KAWA.KahlerMetric.ricciTensor_log_det
+#print axioms KAWA.KahlerMetric.ricciTensor_log_det
+assert_no_sorry KAWA.KahlerMetric.ricciForm_matrix
+#print axioms KAWA.KahlerMetric.ricciForm_matrix
+assert_no_sorry KAWA.KahlerMetric.loweredCurvature_formula
+#print axioms KAWA.KahlerMetric.loweredCurvature_formula
+assert_no_sorry KAWA.KahlerMetric.scalarCurvature_coordinates
+#print axioms KAWA.KahlerMetric.scalarCurvature_coordinates

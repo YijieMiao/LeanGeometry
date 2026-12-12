@@ -1,0 +1,36 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set
+
+example {X : Type*} [TopologicalSpace X] {T : ℝ} {f : X × ℝ → ℝ}
+    (hf : ContinuousOn f (univ ×ˢ Ico 0 T)) :
+    ContinuousOn (fun p : X × ℝ ↦ ∫ s in (0 : ℝ)..p.2, f (p.1, s)) (univ ×ˢ Ico 0 T) :=
+  KAWA.continuousOn_timePrimitive hf
+
+example {X : Type*} [TopologicalSpace X] {T : ℝ} {f : X × ℝ → ℝ}
+    (hf : ContinuousOn f (univ ×ˢ Ico 0 T)) (t : ℝ) (ht : t ∈ Ico 0 T) (x : X) :
+    HasDerivWithinAt (fun r ↦ ∫ s in (0 : ℝ)..r, f (x, s)) (f (x, t)) (Ico 0 T) t :=
+  KAWA.hasDerivWithinAt_timePrimitive hf t ht x
+
+assert_no_sorry KAWA.continuousOn_timePrimitive
+assert_no_sorry KAWA.hasDerivWithinAt_timePrimitive
+#print axioms KAWA.continuousOn_timePrimitive
+#print axioms KAWA.hasDerivWithinAt_timePrimitive
+
+example {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    {T : ℝ} {U : Set E} {f : ℝ → E → F}
+    (hf : LocallySmoothOnProduct (Ico 0 T) U f) (hU : IsOpen U) :
+    LocallySmoothOnProduct (Ico 0 T) U (fun t x ↦ ∫ s in (0 : ℝ)..t, f s x) :=
+  hf.timePrimitive hU
+
+example {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+    {f : X × ℝ → ℝ} {T : ℝ} (hf : SmoothScalarFamily (n := n) f T) :
+    SmoothScalarFamily (n := n) (fun p ↦ ∫ s in (0 : ℝ)..p.2, f (p.1,s)) T :=
+  hf.timePrimitive
+
+assert_no_sorry KAWA.LocallySmoothOnProduct.timePrimitive
+assert_no_sorry KAWA.SmoothScalarFamily.timePrimitive
+#print axioms KAWA.LocallySmoothOnProduct.timePrimitive
+#print axioms KAWA.SmoothScalarFamily.timePrimitive

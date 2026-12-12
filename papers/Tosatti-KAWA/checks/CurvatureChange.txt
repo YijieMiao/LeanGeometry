@@ -1,0 +1,41 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open Matrix KAWA Set
+open scoped Manifold ContDiff Kronecker Matrix.Norms.Elementwise
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (e f : Chart n X)
+    {z : Fin n → ℂ} (hz : z ∈ e.val.target) (hx : e.val.symm z ∈ f.val.source) :
+    let F := f.val ∘ e.val.symm
+    let J := LinearMap.toMatrix' (fderiv ℂ F z).toLinearMap
+    curvatureComponents w e z = (J ⊗ₖ J)ᴴ * curvatureComponents w f (F z) * (J ⊗ₖ J) :=
+  curvatureComponents_change hw e f hz hx
+
+example (hw : IsKahler w) (e f : Chart n X)
+    {z : Fin n → ℂ} (hz : z ∈ e.val.target) (hx : e.val.symm z ∈ f.val.source) :
+    curvatureNorm w e z = curvatureNorm w f (f.val (e.val.symm z)) :=
+  curvatureNorm_change hw e f hz hx
+
+example (hw : IsKahler w) (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target) :
+    riemannNorm w (e.val.symm z) = curvatureNorm w e z :=
+  riemannNorm_apply hw e hz
+
+example {w₀ : ↥(closedForms n X)} {v : ℝ → ↥(closedForms n X)} {T : ℝ}
+    (hw : IsKahlerRicciFlow w₀ v T) :
+    singularitySet v T = univ \ {x : X | ∃ U : Set X, x ∈ U ∧ IsOpen U ∧
+      ∃ C : ℝ, 0 < C ∧ ∀ t ∈ Ico 0 T, ∀ y ∈ U, riemannNorm (v t) y ≤ C} :=
+  singularitySet_eq_riemannNorm hw
+
+assert_no_sorry curvatureComponents_change
+assert_no_sorry curvatureNorm_change
+assert_no_sorry riemannNorm
+assert_no_sorry riemannNorm_apply
+assert_no_sorry singularitySet_eq_riemannNorm
+#print axioms curvatureComponents_change
+#print axioms curvatureNorm_change
+#print axioms riemannNorm
+#print axioms riemannNorm_apply
+#print axioms singularitySet_eq_riemannNorm

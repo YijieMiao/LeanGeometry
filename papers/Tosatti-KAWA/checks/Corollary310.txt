@@ -1,0 +1,24 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+example (h₀ : IsKahler w₀) (hpos : 0 < flowTime w₀)
+    (hgap : flowTime w₀ < classTime n X w₀ (firstChernClass w₀ h₀)) :
+    let T := (flowTime w₀).toReal
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), IsKahlerRicciFlow w₀ w T →
+      ∀ t ∈ Ico 0 T, ∀ (e : Chart n X) z, z ∈ e.val.target → ∀ v : Fin n → ℂ,
+        C⁻¹ * w₀.val e z ![v, Complex.I • v] ≤ (w t).val e z ![v, Complex.I • v] ∧
+        (w t).val e z ![v, Complex.I • v] ≤ C * w₀.val e z ![v, Complex.I • v] :=
+  initial_metric_equivalence h₀ hpos hgap
+
+assert_no_sorry initial_metric_equivalence
+#print axioms initial_metric_equivalence

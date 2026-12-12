@@ -1,0 +1,65 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open scoped Manifold ContDiff Matrix.Norms.Elementwise
+variable {n : ℕ}
+
+section
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (f g : E → Matrix (Fin n) (Fin n) ℂ) (x : E)
+  (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x)
+
+include hf in
+example (i j : Fin n) : DifferentiableAt ℝ (fun y ↦ f y i j) x :=
+  differentiableAt_matrix_entry hf i j
+
+include hf in
+example (i j : Fin n) (v : E) :
+    fderiv ℝ (fun y ↦ f y i j) x v = fderiv ℝ f x v i j :=
+  fderiv_matrix_entry_apply hf i j v
+
+include hf hg in
+example : DifferentiableAt ℝ (fun y ↦ f y * g y) x :=
+  differentiableAt_matrix_mul hf hg
+
+include hf hg in
+example (v : E) : fderiv ℝ (fun y ↦ f y * g y) x v =
+    fderiv ℝ f x v * g x + f x * fderiv ℝ g x v :=
+  fderiv_matrix_mul_apply hf hg v
+end
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [CompactSpace X] [T2Space X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+  (w : ↥(closedForms n X)) (hw : IsKahler w)
+  (e : Chart n X) (z : Fin n → ℂ) (hz : z ∈ e.val.target)
+
+include hw hz
+
+example (v : Fin n → ℂ) :
+    (fderiv ℝ (fun u ↦ Real.log (metricMatrix w e u).det.re) z v : ℂ) =
+      ((metricMatrix w e z)⁻¹ * fderiv ℝ (metricMatrix w e) z v).trace :=
+  metricMatrix_log_det_fderiv hw e hz v
+
+example : DifferentiableAt ℝ (fun u ↦ (metricMatrix w e u)⁻¹) z :=
+  metricMatrix_inv_differentiableAt hw e hz
+
+example (v : Fin n → ℂ) :
+    fderiv ℝ (fun u ↦ (metricMatrix w e u)⁻¹) z v =
+      -((metricMatrix w e z)⁻¹ * fderiv ℝ (metricMatrix w e) z v * (metricMatrix w e z)⁻¹) :=
+  metricMatrix_inv_fderiv hw e hz v
+
+assert_no_sorry KAWA.differentiableAt_matrix_entry
+#print axioms KAWA.differentiableAt_matrix_entry
+assert_no_sorry KAWA.fderiv_matrix_entry_apply
+#print axioms KAWA.fderiv_matrix_entry_apply
+assert_no_sorry KAWA.differentiableAt_matrix_mul
+#print axioms KAWA.differentiableAt_matrix_mul
+assert_no_sorry KAWA.fderiv_matrix_mul_apply
+#print axioms KAWA.fderiv_matrix_mul_apply
+assert_no_sorry KAWA.metricMatrix_log_det_fderiv
+#print axioms KAWA.metricMatrix_log_det_fderiv
+assert_no_sorry KAWA.metricMatrix_inv_differentiableAt
+#print axioms KAWA.metricMatrix_inv_differentiableAt
+assert_no_sorry KAWA.metricMatrix_inv_fderiv
+#print axioms KAWA.metricMatrix_inv_fderiv

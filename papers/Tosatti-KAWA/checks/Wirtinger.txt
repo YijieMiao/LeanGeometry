@@ -1,0 +1,46 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Complex
+open scoped Matrix.Norms.Elementwise
+
+section
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F]
+
+example (f : E → F) (x v : E) :
+    wirtinger f x v = (2 : ℂ)⁻¹ • (fderiv ℝ f x v - I • fderiv ℝ f x (I • v)) := rfl
+
+example (f : E → F) (x v : E) :
+    wirtingerBar f x v = (2 : ℂ)⁻¹ • (fderiv ℝ f x v + I • fderiv ℝ f x (I • v)) := rfl
+
+example {ι : Type*} [Fintype ι] {A : E → Matrix ι ι ℂ} {x : E}
+    (hA : DifferentiableAt ℝ A x) (v : E) :
+    wirtingerBar (fun y ↦ (A y).trace) x v = (wirtingerBar A x v).trace :=
+  KAWA.wirtingerBar_trace hA v
+
+example {ι κ : Type*} [Fintype ι] [Fintype κ] {A : E → Matrix ι κ ℂ} {x : E}
+    (hA : DifferentiableAt ℝ A x) (v : E) (i : ι) (j : κ) :
+    wirtinger (fun y ↦ A y i j) x v = wirtinger A x v i j :=
+  KAWA.wirtinger_apply hA v i j
+
+example {ι κ : Type*} [Fintype ι] [Fintype κ] {A : E → Matrix ι κ ℂ} {x : E}
+    (hA : DifferentiableAt ℝ A x) (v : E) (i : ι) (j : κ) :
+    wirtingerBar (fun y ↦ A y i j) x v = wirtingerBar A x v i j :=
+  KAWA.wirtingerBar_apply hA v i j
+end
+
+example {n : ℕ} {f : (Fin n → ℂ) → ℝ} {x : Fin n → ℂ}
+    (hf : ContDiffAt ℝ 2 f x) (i j : Fin n) :
+    leviMatrix (fderiv ℝ (fderiv ℝ f) x) i j =
+      wirtingerBar (fun y ↦ wirtinger (fun z ↦ (f z : ℂ)) y (Pi.single j 1)) x (Pi.single i 1) :=
+  KAWA.leviMatrix_eq_wirtingerBar_wirtinger hf i j
+
+assert_no_sorry KAWA.leviMatrix_eq_wirtingerBar_wirtinger
+assert_no_sorry KAWA.wirtingerBar_trace
+assert_no_sorry KAWA.wirtinger_apply
+assert_no_sorry KAWA.wirtingerBar_apply
+#print axioms KAWA.leviMatrix_eq_wirtingerBar_wirtinger
+#print axioms KAWA.wirtingerBar_trace
+#print axioms KAWA.wirtinger_apply
+#print axioms KAWA.wirtingerBar_apply

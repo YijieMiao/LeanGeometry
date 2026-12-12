@@ -1,0 +1,21 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open scoped Manifold ContDiff MatrixOrder ComplexOrder
+
+example {n : ℕ} {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+    [ChartedSpace (Fin n → ℂ) X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+    {f : X → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ f)
+    {x : X} (hx : IsLocalMax f x) :
+    let e := chartAt (Fin n → ℂ) x
+    let F := f ∘ e.symm
+    let H := leviMatrix (fderiv ℝ (fderiv ℝ F) (e x))
+    H ≤ 0 ∧
+    (∀ v : Fin n → ℂ, extDeriv (fun y ↦ dC (Fin n) (fderiv ℝ F y))
+      (e x) ![v, Complex.I • v] ≤ 0) ∧
+    ∀ g : Matrix (Fin n) (Fin n) ℂ, g.PosDef → (g⁻¹ * H).trace ≤ 0 :=
+  KAWA.smooth_maximum hf hx
+
+assert_no_sorry KAWA.smooth_maximum
+#print axioms KAWA.smooth_maximum

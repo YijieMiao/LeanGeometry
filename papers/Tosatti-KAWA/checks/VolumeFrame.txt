@@ -1,0 +1,80 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Complex Module
+open scoped ComplexOrder
+variable {n : ℕ}
+local notation "V" => (Fin n → ℂ)
+local notation "E" => (Pi.basisFun ℂ (Fin n))
+
+example (v w : Fin n → V) :
+    topEval (volumeFrame n) v w =
+      (I ^ n * (-1 : ℂ) ^ n.choose 2) * (E).det v * star ((E).det w) :=
+  volumeFrame_eval v w
+
+example (A : TopNN n) (L : V →ₗ[ℂ] V) (v w : Fin n → V) :
+    topEval A (L ∘ v) (L ∘ w) =
+      (normSq (LinearMap.toMatrix' L).det : ℂ) * topEval A v w :=
+  topEval_pullback A L v w
+
+example (A B : TopNN n) (L : V →ₗ[ℂ] V) :
+    (∀ v w : Fin n → V, topEval A v w = topEval B (L ∘ v) (L ∘ w)) ↔
+      topCoeff A = (normSq (LinearMap.toMatrix' L).det : ℂ) * topCoeff B :=
+  topEval_change_iff A B L
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+
+example (Ω : PositiveVolume n X) (Θ : PositiveTopForm n X)
+    (e : Chart n X) (z : V) (v w : Fin n → V) :
+    topEval ((positiveVolumeEquivTopForm Ω).form e z) v w =
+      (Ω.density e z : ℂ) *
+        ((I ^ n * (-1 : ℂ) ^ n.choose 2) * (E).det v * star ((E).det w)) ∧
+    ((positiveVolumeEquivTopForm.symm Θ).density e z : ℂ) =
+      Θ.form e z E E / (I ^ n * (-1 : ℂ) ^ n.choose 2) ∧
+    positiveVolumeEquivTopForm.symm (positiveVolumeEquivTopForm Ω) = Ω ∧
+    positiveVolumeEquivTopForm (positiveVolumeEquivTopForm.symm Θ) = Θ :=
+  ⟨positiveVolumeEquivTopForm_eval Ω e z v w,
+   positiveVolumeEquivTopForm_symm_density Θ e z,
+   positiveVolumeEquivTopForm.symm_apply_apply Ω,
+   positiveVolumeEquivTopForm.apply_symm_apply Θ⟩
+
+assert_no_sorry KAWA.TopNN
+#print axioms KAWA.TopNN
+assert_no_sorry KAWA.topEval
+#print axioms KAWA.topEval
+assert_no_sorry KAWA.volumePhase
+#print axioms KAWA.volumePhase
+assert_no_sorry KAWA.volumePhase_ne_zero
+#print axioms KAWA.volumePhase_ne_zero
+assert_no_sorry KAWA.volumeFrame
+#print axioms KAWA.volumeFrame
+assert_no_sorry KAWA.topCoeff
+#print axioms KAWA.topCoeff
+assert_no_sorry KAWA.topCoeff_smul_frame
+#print axioms KAWA.topCoeff_smul_frame
+assert_no_sorry KAWA.topCoeff_frame
+#print axioms KAWA.topCoeff_frame
+assert_no_sorry KAWA.volumeFrame_eval
+#print axioms KAWA.volumeFrame_eval
+assert_no_sorry KAWA.topEval_eq
+#print axioms KAWA.topEval_eq
+assert_no_sorry KAWA.topEval_pullback
+#print axioms KAWA.topEval_pullback
+assert_no_sorry KAWA.topEval_change_iff
+#print axioms KAWA.topEval_change_iff
+assert_no_sorry KAWA.topEval_positive_iff
+#print axioms KAWA.topEval_positive_iff
+assert_no_sorry KAWA.PositiveTopForm
+#print axioms KAWA.PositiveTopForm
+assert_no_sorry KAWA.PositiveTopForm.coeff_real
+#print axioms KAWA.PositiveTopForm.coeff_real
+assert_no_sorry KAWA.PositiveVolume.toTopForm
+#print axioms KAWA.PositiveVolume.toTopForm
+assert_no_sorry KAWA.PositiveTopForm.toVolume
+#print axioms KAWA.PositiveTopForm.toVolume
+assert_no_sorry KAWA.positiveVolumeEquivTopForm
+#print axioms KAWA.positiveVolumeEquivTopForm
+assert_no_sorry KAWA.positiveVolumeEquivTopForm_eval
+#print axioms KAWA.positiveVolumeEquivTopForm_eval
+assert_no_sorry KAWA.positiveVolumeEquivTopForm_symm_density
+#print axioms KAWA.positiveVolumeEquivTopForm_symm_density

@@ -1,0 +1,61 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set
+open scoped Matrix.Norms.Elementwise Manifold ContDiff
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b χ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+example {A : ℝ → Matrix (Fin n) (Fin n) ℂ} {B : Matrix (Fin n) (Fin n) ℂ} {s : Set ℝ}
+    (hd : HasDerivWithinAt A B s t) (hi : IsUnit (A t).det) :
+    HasDerivWithinAt (fun y ↦ (A y).det) ((A t).det * ((A t)⁻¹ * B).trace) s t :=
+  hasDerivWithinAt_det hd hi
+
+example (hw : IsKahlerRicciFlow w₀ w T) (ht : t ∈ Ico 0 T) (hp : IsKahler (w t))
+    (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target) :
+    HasDerivWithinAt (fun s ↦ metricMatrix (w s) e z)
+      (-metricMatrix (ricciForm (w t) hp) e z) (Ico 0 T) t :=
+  hw.hasDerivWithinAt_metricMatrix ht hp e hz
+
+example (hw : IsKahlerRicciFlow w₀ w T) (Ω : PositiveVolume n X)
+    (ht : t ∈ Ico 0 T) (hp : IsKahler (w t)) (x : X) :
+    HasDerivWithinAt (fun s ↦ kahlerLog (w s) Ω x) (-scalarCurvature (w t) hp x) (Ico 0 T) t :=
+  hw.hasDerivWithinAt_kahlerLog Ω ht hp x
+
+example (hw : IsKahlerRicciFlow w₀ w T) (Ω : PositiveVolume n X)
+    (ht : t ∈ Ioo 0 T) (hp : IsKahler (w t)) (x : X) :
+    HasDerivAt (fun s ↦ kahlerLog (w s) Ω x) (-scalarCurvature (w t) hp x) t :=
+  hw.hasDerivAt_kahlerLog Ω ht hp x
+
+example (hp : IsKahler b) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (x : X) :
+    -scalarCurvature b hp x - complexLaplacian hp (volumeLogRatio (kahlerVolume b hp) Ω) x =
+      metricTrace hp χ x :=
+  neg_scalar_sub_laplacian_log hp Ω hχ x
+
+example (hw : IsKahlerRicciFlow w₀ w T) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (ht : t ∈ Ioo 0 T) (hp : IsKahler (w t)) (x : X) :
+    deriv (fun s ↦ kahlerLog (w s) Ω x) t -
+      complexLaplacian hp (volumeLogRatio (kahlerVolume (w t) hp) Ω) x =
+      metricTrace hp χ x :=
+  hw.kahlerLog_heat Ω hχ ht hp x
+
+example (hw : IsKahlerRicciFlow w₀ w T) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (ht : t ∈ Ico 0 T) (hp : IsKahler (w t)) (x : X) :
+    derivWithin (fun s ↦ kahlerLog (w s) Ω x) (Ico 0 T) t -
+      complexLaplacian hp (volumeLogRatio (kahlerVolume (w t) hp) Ω) x =
+      metricTrace hp χ x :=
+  hw.kahlerLog_heat_within Ω hχ ht hp x
+
+assert_no_sorry hasDerivWithinAt_det
+assert_no_sorry IsKahlerRicciFlow.hasDerivWithinAt_metricMatrix
+assert_no_sorry IsKahlerRicciFlow.hasDerivWithinAt_kahlerLog
+assert_no_sorry IsKahlerRicciFlow.hasDerivAt_kahlerLog
+assert_no_sorry neg_scalar_sub_laplacian_log
+assert_no_sorry IsKahlerRicciFlow.kahlerLog_heat
+assert_no_sorry IsKahlerRicciFlow.kahlerLog_heat_within
+#print axioms IsKahlerRicciFlow.hasDerivWithinAt_kahlerLog
+#print axioms IsKahlerRicciFlow.kahlerLog_heat
+#print axioms IsKahlerRicciFlow.kahlerLog_heat_within

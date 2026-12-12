@@ -1,0 +1,60 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open Set Filter KAWA
+open scoped Topology
+variable {X : Type*} [TopologicalSpace X] {u : X → ℝ}
+
+example (t : ℝ) : singularExp (t : WithBot ℝ) = Real.exp t := singularExp_coe t
+example : singularExp ⊥ = 0 := singularExp_bot
+example (a : WithBot ℝ) : 0 ≤ singularExp a := singularExp_nonneg a
+example {a : WithBot ℝ} : singularExp a = 0 ↔ a = ⊥ := singularExp_eq_zero_iff
+example {a : WithBot ℝ} : 0 < singularExp a ↔ a ≠ ⊥ := singularExp_pos_iff
+example {a : WithBot ℝ} (ha : 0 < singularExp a) :
+    (Real.log (singularExp a) : WithBot ℝ) = a := log_singularExp_of_pos ha
+example {a : WithBot ℝ} : singularExp a ≤ 1 ↔ a ≤ 0 := singularExp_le_one_iff
+
+example (ψ : X → WithBot ℝ) :
+    Continuous (fun x ↦ singularExp (ψ x)) ↔ UpperSemicontinuous ψ ∧
+      ∀ x, ψ x ≠ ⊥ → ∃ g : X → ℝ, ContinuousAt g x ∧ ∀ᶠ y in 𝓝 x, ψ y = (g y : WithBot ℝ) :=
+  continuous_singularExp_iff ψ
+
+example (hu : Continuous u) (hn : ∀ x, 0 ≤ u x) :
+    ∃! ψ : X → WithBot ℝ, UpperSemicontinuous ψ ∧
+      (∀ x, ψ x ≠ ⊥ → ∃ g : X → ℝ, ContinuousAt g x ∧ ∀ᶠ y in 𝓝 x, ψ y = (g y : WithBot ℝ)) ∧
+      ∀ x, singularExp (ψ x) = u x :=
+  exists_unique_singularLog hu hn
+
+variable [CompactSpace X] {T M : ℝ} {f : X × ℝ → ℝ}
+
+example (hu : Continuous u) (hn : ∀ x, 0 ≤ u x) (hc : ContinuousOn f (univ ×ˢ Icc 0 T))
+    (h₀ : ∀ x, 0 < u x → Real.log (u x) + f (x,0) ≤ M)
+    (hd : ∀ t ∈ Ioc 0 T, ∀ x, 0 < u x →
+      (∀ y, 0 < u y → Real.log (u y) + f (y,t) ≤ Real.log (u x) + f (x,t)) →
+      ∃ d : ℝ, HasDerivWithinAt (fun s ↦ f (x,s)) d (Iio t) t ∧ d ≤ 0)
+    (x : X) (hx : 0 < u x) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    Real.log (u x) + f (x,t) ≤ M :=
+  singular_parabolic_maximum hu hn hc h₀ hd x hx ht
+
+example {ψ : X → WithBot ℝ} (hu : UpperSemicontinuous ψ)
+    (hl : ∀ x, ψ x ≠ ⊥ → ∃ g : X → ℝ, ContinuousAt g x ∧ ∀ᶠ y in 𝓝 x, ψ y = (g y : WithBot ℝ))
+    (hc : ContinuousOn f (univ ×ˢ Icc 0 T))
+    (h₀ : ∀ x, ψ x + (f (x,0) : WithBot ℝ) ≤ M)
+    (hd : ∀ t ∈ Ioc 0 T, ∀ x, ψ x ≠ ⊥ →
+      (∀ y, ψ y + (f (y,t) : WithBot ℝ) ≤ ψ x + (f (x,t) : WithBot ℝ)) →
+      ∃ d : ℝ, HasDerivWithinAt (fun s ↦ f (x,s)) d (Iio t) t ∧ d ≤ 0)
+    (x : X) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    ψ x + (f (x,t) : WithBot ℝ) ≤ M :=
+  singular_parabolic_maximum_withBot hu hl hc h₀ hd x ht
+
+assert_no_sorry singularExp
+assert_no_sorry singularExp_le_one_iff
+assert_no_sorry continuous_singularExp_iff
+assert_no_sorry exists_unique_singularLog
+assert_no_sorry singular_parabolic_maximum
+assert_no_sorry singular_parabolic_maximum_withBot
+#print axioms singularExp
+#print axioms continuous_singularExp_iff
+#print axioms exists_unique_singularLog
+#print axioms singular_parabolic_maximum
+#print axioms singular_parabolic_maximum_withBot

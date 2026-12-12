@@ -1,0 +1,77 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped Topology NNReal ENNReal
+variable {β : ℝ}
+
+example (hβ : 0 < β) (hβ' : β < 1) :
+    HolderWith 1 ⟨β, hβ.le⟩ (fun t : ℝ ↦ (max (t - 1/2) 0) ^ β) :=
+  holderCusp_holder hβ hβ'
+
+example (hβ : 0 < β) {ε : ℝ} (h : 0 < ε) (h' : ε ≤ 1/2) :
+    let d := rightTimeShift ε (holderCusp β) - holderCusp β
+    |d (1/2 + ε) - d (1/2)| / |(1/2 + ε) - 1/2| ^ β = 1 :=
+  holderCusp_quotient hβ h h'
+
+example (hβ : 0 < β) (hβ' : β < 1) :
+    ∃ f : ℝ → ℝ, HolderWith 1 ⟨β, hβ.le⟩ f ∧ (∀ t ≤ 1/2, f t = 0) ∧
+      ¬ Tendsto (fun ε ↦ timeHolderSeminorm β (rightTimeShift ε f - f))
+          (𝓝[>] (0 : ℝ)) (𝓝 0) :=
+  holder_shift_counterexample hβ hβ'
+
+variable {E : Type*} [NormedAddCommGroup E] {f : ℝ → E} {C γ : ℝ≥0}
+
+example (hf : HolderOnWith C γ f (Icc 0 1))
+    (h0 : f 0 = 0) {ε : ℝ} (hε : 0 ≤ ε) :
+    HolderOnWith (2*C) γ (rightTimeShift ε f - f) (Icc 0 1) :=
+  holderOnWith_timeShift_sub hf h0 hε
+
+example (hβ : 0 < β) (hγ : β < (γ : ℝ)) (hf : HolderOnWith C γ f (Icc 0 1))
+    (h0 : f 0 = 0) {ε : ℝ} (hε : 0 ≤ ε) :
+    timeHolderSeminorm β (rightTimeShift ε f - f) ≤
+      ENNReal.ofReal (2 * (C : ℝ) * ε ^ ((γ : ℝ) - β)) :=
+  timeHolderSeminorm_shift_le hβ hγ hf h0 hε
+
+example (hβ : 0 < β) (hγ : β < (γ : ℝ)) (hf : HolderOnWith C γ f (Icc 0 1))
+    (h0 : f 0 = 0) :
+    Tendsto (fun ε ↦ timeHolderSeminorm β (rightTimeShift ε f - f))
+      (𝓝[>] (0 : ℝ)) (𝓝 0) :=
+  timeHolderSeminorm_shift_tendsto hβ hγ hf h0
+
+example (hβ : 0 < β) (hβ' : β < 1) (hf : LipschitzOnWith C f (Icc 0 1))
+    (h0 : f 0 = 0) :
+    Tendsto (fun ε ↦ timeHolderSeminorm β (rightTimeShift ε f - f))
+      (𝓝[>] (0 : ℝ)) (𝓝 0) :=
+  timeHolderSeminorm_shift_lipschitz hβ hβ' hf h0
+
+assert_no_sorry KAWA.rightTimeShift
+#print axioms KAWA.rightTimeShift
+assert_no_sorry KAWA.timeHolderSeminorm
+#print axioms KAWA.timeHolderSeminorm
+assert_no_sorry KAWA.holderCusp
+#print axioms KAWA.holderCusp
+assert_no_sorry KAWA.holderCusp_zero
+#print axioms KAWA.holderCusp_zero
+assert_no_sorry KAWA.holderCusp_holder
+#print axioms KAWA.holderCusp_holder
+assert_no_sorry KAWA.holderCusp_quotient
+#print axioms KAWA.holderCusp_quotient
+assert_no_sorry KAWA.holderCusp_shift_lower
+#print axioms KAWA.holderCusp_shift_lower
+assert_no_sorry KAWA.holder_shift_counterexample
+#print axioms KAWA.holder_shift_counterexample
+assert_no_sorry KAWA.rightTimeShift_clamp
+#print axioms KAWA.rightTimeShift_clamp
+assert_no_sorry KAWA.norm_timeShift_sub_le
+#print axioms KAWA.norm_timeShift_sub_le
+assert_no_sorry KAWA.holderOnWith_timeShift_sub
+#print axioms KAWA.holderOnWith_timeShift_sub
+assert_no_sorry KAWA.timeShift_increment_le
+#print axioms KAWA.timeShift_increment_le
+assert_no_sorry KAWA.timeHolderSeminorm_shift_le
+#print axioms KAWA.timeHolderSeminorm_shift_le
+assert_no_sorry KAWA.timeHolderSeminorm_shift_tendsto
+#print axioms KAWA.timeHolderSeminorm_shift_tendsto
+assert_no_sorry KAWA.timeHolderSeminorm_shift_lipschitz
+#print axioms KAWA.timeHolderSeminorm_shift_lipschitz

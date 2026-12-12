@@ -1,0 +1,102 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Matrix
+open scoped ComplexOrder MatrixOrder Manifold ContDiff
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [T2Space X] [CompactSpace X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+  {w : ↥(closedForms n X)} (hw : IsKahler w) (e f : Chart n X)
+  {z : Fin n → ℂ} (hz : z ∈ e.val.target) (hx : e.val.symm z ∈ f.val.source)
+  {a : RawForm n X} (ha : IsReal11 a)
+  (u : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯)
+
+include hw ha hz hx in
+example :
+    (realFormTrace hw ha (e.val.symm z) : ℂ) =
+      (∑ i, ∑ j, (metricMatrix w e z)⁻¹ i j * formMatrix a e z j i) ∧
+    ((metricMatrix w e z)⁻¹ * formMatrix a e z).trace =
+      ((metricMatrix w f (f.val (e.val.symm z)))⁻¹ *
+        formMatrix a f (f.val (e.val.symm z))).trace ∧
+    ContMDiff 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ (realFormTrace hw ha) :=
+  ⟨realFormTrace_coordinates hw ha e hz, form_trace_change hw ha e f hz hx,
+    (realFormTrace hw ha).contMDiff⟩
+
+include hw in
+example (α β : ↥(closedForms n X)) (c : ℝ) (x : X) :
+    metricTrace hw (α + c • β) x = metricTrace hw α x + c * metricTrace hw β x ∧
+    metricTrace hw w x = (n : ℝ) := by
+  rw [map_add, map_smul]
+  exact ⟨rfl, metricTrace_self hw x⟩
+
+include hw hz in
+example :
+    complexLaplacian hw u = metricTrace hw (ddC n X u) ∧
+    (complexLaplacian hw u (e.val.symm z) : ℂ) =
+      ∑ i, ∑ j, (metricMatrix w e z)⁻¹ i j *
+        leviMatrix (fderiv ℝ (fderiv ℝ (u ∘ e.val.symm)) z) j i :=
+  ⟨complexLaplacian_eq_trace hw u, complexLaplacian_coordinates hw u e hz⟩
+
+include hw in
+example {x : X} (h : IsLocalMax u x) :
+    (∀ j : Chart n X, x ∈ j.val.source → metricMatrix (ddC n X u) j (j.val x) ≤ 0) ∧
+    complexLaplacian hw u x ≤ 0 :=
+  complexLaplacian_maximum hw u h
+
+assert_no_sorry KAWA.IsReal11
+#print axioms KAWA.IsReal11
+assert_no_sorry KAWA.closedForm_isReal11
+#print axioms KAWA.closedForm_isReal11
+assert_no_sorry KAWA.formMatrix
+#print axioms KAWA.formMatrix
+assert_no_sorry KAWA.formMatrix_closed
+#print axioms KAWA.formMatrix_closed
+assert_no_sorry KAWA.formMatrix_add
+#print axioms KAWA.formMatrix_add
+assert_no_sorry KAWA.formMatrix_smul
+#print axioms KAWA.formMatrix_smul
+assert_no_sorry KAWA.metricMatrix_add
+#print axioms KAWA.metricMatrix_add
+assert_no_sorry KAWA.metricMatrix_smul
+#print axioms KAWA.metricMatrix_smul
+assert_no_sorry KAWA.IsReal11.matrix_eval
+#print axioms KAWA.IsReal11.matrix_eval
+assert_no_sorry KAWA.formMatrix_wedge_iff
+#print axioms KAWA.formMatrix_wedge_iff
+assert_no_sorry KAWA.IsReal11.matrix_change
+#print axioms KAWA.IsReal11.matrix_change
+assert_no_sorry KAWA.IsReal11.entry_smooth
+#print axioms KAWA.IsReal11.entry_smooth
+assert_no_sorry KAWA.metricMatrix_ddC
+#print axioms KAWA.metricMatrix_ddC
+assert_no_sorry KAWA.metricMatrix_inv_smooth
+#print axioms KAWA.metricMatrix_inv_smooth
+assert_no_sorry KAWA.form_trace_real
+#print axioms KAWA.form_trace_real
+assert_no_sorry KAWA.form_trace_change
+#print axioms KAWA.form_trace_change
+assert_no_sorry KAWA.preferredTrace
+#print axioms KAWA.preferredTrace
+assert_no_sorry KAWA.realFormTrace
+#print axioms KAWA.realFormTrace
+assert_no_sorry KAWA.realFormTrace_apply
+#print axioms KAWA.realFormTrace_apply
+assert_no_sorry KAWA.realFormTrace_coordinates
+#print axioms KAWA.realFormTrace_coordinates
+assert_no_sorry KAWA.metricTrace
+#print axioms KAWA.metricTrace
+assert_no_sorry KAWA.metricTrace_apply
+#print axioms KAWA.metricTrace_apply
+assert_no_sorry KAWA.metricTrace_self
+#print axioms KAWA.metricTrace_self
+assert_no_sorry KAWA.complexLaplacian
+#print axioms KAWA.complexLaplacian
+assert_no_sorry KAWA.complexLaplacian_eq_trace
+#print axioms KAWA.complexLaplacian_eq_trace
+assert_no_sorry KAWA.complexLaplacian_apply
+#print axioms KAWA.complexLaplacian_apply
+assert_no_sorry KAWA.complexLaplacian_coordinates
+#print axioms KAWA.complexLaplacian_coordinates
+assert_no_sorry KAWA.complexLaplacian_maximum
+#print axioms KAWA.complexLaplacian_maximum
+assert_no_sorry KAWA.complexLaplacian_minimum
+#print axioms KAWA.complexLaplacian_minimum

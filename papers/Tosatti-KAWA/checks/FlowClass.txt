@@ -1,0 +1,83 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped Manifold ContDiff ENNReal Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w v : ℝ → ↥(closedForms n X)} {T : ℝ} {τ : ℝ≥0∞}
+
+example (h₀ : IsKahler w₀) :
+    classTime n X w₀ (firstChernClass w₀ h₀) = ⊤ ↔ IsNef n X (-firstChernClass w₀ h₀) :=
+  classTime_eq_top_iff_neg_firstChern_nef h₀
+
+example (h₀ : IsKahler w₀) (hb : IsKahler b) :
+    classTime n X w₀ (firstChernClass w₀ h₀) = ⊤ ↔
+      classTime n X b (firstChernClass b hb) = ⊤ :=
+  classTime_eq_top_iff_of_initial h₀ hb
+
+example (hw : IsKahlerRicciFlow w₀ w T) (hT : 0 < T) : IsKahler w₀ :=
+  hw.initial_kahler hT
+
+example (hw : IsKahlerRicciFlow w₀ w T) (h₀ : IsKahler w₀) {t : ℝ} (ht : t ∈ Ico 0 T) :
+    classOf n X (w t) = classOf n X w₀ - (2 * Real.pi * t) • firstChernClass w₀ h₀ :=
+  hw.class_eq h₀ ht
+
+example (hw : IsKahlerRicciFlow w₀ w T) (h₀ : IsKahler w₀) :
+    ENNReal.ofReal T ≤ classTime n X w₀ (firstChernClass w₀ h₀) :=
+  hw.time_le_classTime h₀
+
+example : IsKahlerRicciFlowOn w₀ w τ ↔
+    ∀ S : ℝ, 0 < S → ENNReal.ofReal S ≤ τ → IsKahlerRicciFlow w₀ w S :=
+  Iff.rfl
+
+example (hT : 0 < T) :
+    IsKahlerRicciFlowOn w₀ w (ENNReal.ofReal T) ↔ IsKahlerRicciFlow w₀ w T :=
+  isKahlerRicciFlowOn_ofReal_iff hT
+
+example (hw : IsKahlerRicciFlowOn w₀ w τ) (h₀ : IsKahler w₀)
+    {t : ℝ} (ht : 0 ≤ t) (ht' : ENNReal.ofReal t < τ) :
+    classOf n X (w t) = classOf n X w₀ - (2 * Real.pi * t) • firstChernClass w₀ h₀ :=
+  hw.class_eq h₀ ht ht'
+
+example (hw : IsKahlerRicciFlowOn w₀ w τ) (h₀ : IsKahler w₀)
+    {t : ℝ} (ht : 0 ≤ t) (ht' : ENNReal.ofReal t < τ) :
+    classOf n X w₀ - (2 * Real.pi * t) • firstChernClass w₀ h₀ ∈ kahlerCone n X :=
+  hw.class_mem h₀ ht ht'
+
+example (hw : IsKahlerRicciFlowOn w₀ w τ) (h₀ : IsKahler w₀)
+    {t : ℝ} (ht : 0 ≤ t) (ht' : ENNReal.ofReal t < τ) :
+    letI := moduleTopology ℝ (H11 n X)
+    Tendsto (fun s : ℝ ↦ (s - t)⁻¹ • (classOf n X (w s) - classOf n X (w t)))
+      (𝓝[{s : ℝ | 0 ≤ s ∧ ENNReal.ofReal s < τ} \ {t}] t)
+      (𝓝 (-(2 * Real.pi) • firstChernClass w₀ h₀)) :=
+  hw.tendsto_class_slope h₀ ht ht'
+
+example (hw : IsKahlerRicciFlowOn w₀ w τ) (h₀ : IsKahler w₀) :
+    τ ≤ classTime n X w₀ (firstChernClass w₀ h₀) :=
+  hw.time_le_classTime h₀
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (h₀ : IsKahler w₀) :
+    IsNef n X (-firstChernClass w₀ h₀) :=
+  hw.nef_of_immortal h₀
+
+assert_no_sorry classTime_eq_top_iff_neg_firstChern_nef
+assert_no_sorry classTime_eq_top_iff_of_initial
+assert_no_sorry IsKahlerRicciFlow.class_eq
+assert_no_sorry IsKahlerRicciFlow.time_le_classTime
+assert_no_sorry IsKahlerRicciFlowOn.class_eq
+assert_no_sorry IsKahlerRicciFlowOn.class_mem
+assert_no_sorry IsKahlerRicciFlowOn.tendsto_class_slope
+assert_no_sorry IsKahlerRicciFlowOn.time_le_classTime
+assert_no_sorry IsKahlerRicciFlowOn.nef_of_immortal
+#print axioms IsKahlerRicciFlowOn.class_eq
+#print axioms IsKahlerRicciFlowOn.time_le_classTime
+#print axioms IsKahlerRicciFlowOn.nef_of_immortal
+
+example (hw : IsKahlerRicciFlowOn w₀ w τ) (hv : IsKahlerRicciFlowOn w₀ v τ)
+    {t : ℝ} (ht : 0 ≤ t) (ht' : ENNReal.ofReal t < τ) : w t = v t :=
+  hw.unique hv ht ht'
+
+assert_no_sorry IsKahlerRicciFlowOn.unique
+#print axioms IsKahlerRicciFlowOn.unique

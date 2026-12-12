@@ -1,0 +1,68 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open Set Filter KAWA MeasureTheory
+open scoped Topology ContDiff
+variable {X : Type*} [TopologicalSpace X] {ψ : X → WithBot ℝ}
+
+example (hu : UpperSemicontinuous ψ)
+    (hl : ∀ x, ψ x ≠ ⊥ → ∃ g : X → ℝ, ContinuousAt g x ∧ ∀ᶠ y in 𝓝 x, ψ y = (g y : WithBot ℝ)) :
+    Continuous (fun x ↦ singularExp (ψ x)) :=
+  continuous_singularExp_of_local hu hl
+
+example (hu : UpperSemicontinuous ψ) (hl : ∀ x, ψ x ≠ ⊥ → ContinuousAt ψ x) :
+    Continuous (singularExp ∘ ψ) :=
+  continuous_singularExp_of_upperSemicontinuous hu hl
+
+example (hu : UpperSemicontinuous ψ) (hl : ∀ x, ψ x ≠ ⊥ → ContinuousAt ψ x) :
+    IsClosed {x | ψ x = ⊥} :=
+  isClosed_singularSet hu hl
+
+example (a : WithBot ℝ) (b : ℝ) :
+    singularExp (a + ((-b : ℝ) : WithBot ℝ)) = singularExp a * Real.exp (-b) :=
+  singularExp_shift a b
+
+example [CompactSpace X] (hu : UpperSemicontinuous ψ) :
+    ∃ b : ℝ, 0 < b ∧ (∀ x, ψ x ≤ (b : WithBot ℝ)) ∧
+      UpperSemicontinuous (fun x ↦ ψ x + ((-b : ℝ) : WithBot ℝ)) ∧
+      (∀ x, ψ x + ((-b : ℝ) : WithBot ℝ) ≤ 0) ∧
+      (∀ x, ψ x + ((-b : ℝ) : WithBot ℝ) = ⊥ ↔ ψ x = ⊥) :=
+  singular_normalization hu
+
+example [CompactSpace X] (hu : UpperSemicontinuous ψ)
+    (hl : ∀ x, ψ x ≠ ⊥ → ContinuousAt ψ x) :
+    ∃ (b : ℝ) (u : X → ℝ), 0 < b ∧ Continuous u ∧ (∀ x, u x ∈ Icc 0 1) ∧
+      (∀ x, u x = singularExp (ψ x + ((-b : ℝ) : WithBot ℝ))) ∧
+      (∀ x, u x = 0 ↔ ψ x = ⊥) ∧ (∀ x, 0 < u x ↔ ψ x ≠ ⊥) ∧
+      ∀ x, ψ x ≠ ⊥ → ∀ᶠ y in 𝓝 x, Real.log (u y) = (ψ y).unbotD 0 - b :=
+  singular_normalized_weight hu hl
+
+example {Y : Type*} [MeasurableSpace Y] {μ : Measure Y} [IsFiniteMeasure μ]
+    {φ : Y → WithBot ℝ} {g : Y → ℝ} (hg : Integrable g μ)
+    (he : ∀ᵐ y ∂μ, φ y = (g y : WithBot ℝ)) (b : ℝ) :
+    Integrable (fun y ↦ g y - b) μ ∧
+      ∀ᵐ y ∂μ, φ y + ((-b : ℝ) : WithBot ℝ) = ((g y - b : ℝ) : WithBot ℝ) :=
+  singular_shift_integrable hg he b
+
+example {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : V → ℝ} {z : V}
+    (hg : ContDiffAt ℝ ∞ g z) (b : ℝ) :
+    ContDiffAt ℝ ∞ (fun y ↦ g y - b) z ∧
+    fderiv ℝ (fderiv ℝ (fun y ↦ g y - b)) z = fderiv ℝ (fderiv ℝ g) z :=
+  singular_shift_hessian hg b
+
+assert_no_sorry continuous_singularExp_of_local
+assert_no_sorry continuous_singularExp_of_upperSemicontinuous
+assert_no_sorry isClosed_singularSet
+assert_no_sorry singularExp_shift
+assert_no_sorry singular_normalization
+assert_no_sorry singular_normalized_weight
+assert_no_sorry singular_shift_integrable
+assert_no_sorry singular_shift_hessian
+#print axioms continuous_singularExp_of_local
+#print axioms continuous_singularExp_of_upperSemicontinuous
+#print axioms isClosed_singularSet
+#print axioms singularExp_shift
+#print axioms singular_normalization
+#print axioms singular_normalized_weight
+#print axioms singular_shift_integrable
+#print axioms singular_shift_hessian

@@ -1,0 +1,24 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open Set KAWA
+open scoped Manifold ContDiff
+
+example {n : ℕ} {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    [ChartedSpace (Fin n → ℂ) X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+    {b : ℝ → ↥(closedForms n X)} (μ : PositiveVolume n X)
+    (u v : ℝ → C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯) (S : ℝ) :
+    ContinuousOn (fun p : X × ℝ ↦ u p.2 p.1) (univ ×ˢ Ico 0 S) →
+    ContinuousOn (fun p : X × ℝ ↦ v p.2 p.1) (univ ×ˢ Ico 0 S) →
+    u 0 = v 0 →
+    (∀ t ∈ Ioo (0 : ℝ) S, IsKahler (b t + ddC n X (u t))) →
+    (∀ t ∈ Ioo (0 : ℝ) S, IsKahler (b t + ddC n X (v t))) →
+    (∀ t ∈ Ioo (0 : ℝ) S, ∀ x : X,
+      HasDerivWithinAt (fun r ↦ u r x) (kahlerLog (b t + ddC n X (u t)) μ x) (Iio t) t) →
+    (∀ t ∈ Ioo (0 : ℝ) S, ∀ x : X,
+      HasDerivWithinAt (fun r ↦ v r x) (kahlerLog (b t + ddC n X (v t)) μ x) (Iio t) t) →
+    ∀ t ∈ Ico 0 S, u t = v t :=
+  parabolic_potential_unique (B := b) (φ := u) (ψ := v) μ
+
+assert_no_sorry KAWA.parabolic_potential_unique
+#print axioms KAWA.parabolic_potential_unique

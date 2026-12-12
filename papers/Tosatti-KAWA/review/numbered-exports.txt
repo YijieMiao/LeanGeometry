@@ -1,0 +1,54 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+#check KAWA.nef_iff
+assert_no_sorry KAWA.nef_iff
+#print axioms KAWA.nef_iff
+#check KAWA.nef_add_kahler
+assert_no_sorry KAWA.nef_add_kahler
+#print axioms KAWA.nef_add_kahler
+#check KAWA.solvesKRF_iff_interval_potential
+assert_no_sorry KAWA.solvesKRF_iff_interval_potential
+#print axioms KAWA.solvesKRF_iff_interval_potential
+#check KAWA.solvesKRF_unique
+assert_no_sorry KAWA.solvesKRF_unique
+#print axioms KAWA.solvesKRF_unique
+#check KAWA.initial_potential_bound
+assert_no_sorry KAWA.initial_potential_bound
+#print axioms KAWA.initial_potential_bound
+#check KAWA.initial_speed_bound
+assert_no_sorry KAWA.initial_speed_bound
+#print axioms KAWA.initial_speed_bound
+#check KAWA.uniform_potential_and_speed
+assert_no_sorry KAWA.uniform_potential_and_speed
+#print axioms KAWA.uniform_potential_and_speed
+#check KAWA.scalar_finite_time_upper
+assert_no_sorry KAWA.scalar_finite_time_upper
+#print axioms KAWA.scalar_finite_time_upper
+#check KAWA.initial_finite_time_upper
+assert_no_sorry KAWA.initial_finite_time_upper
+#print axioms KAWA.initial_finite_time_upper
+#check KAWA.hilbertSchmidt_estimate
+assert_no_sorry KAWA.hilbertSchmidt_estimate
+#print axioms KAWA.hilbertSchmidt_estimate
+#check KAWA.initial_trace_bound
+assert_no_sorry KAWA.initial_trace_bound
+#print axioms KAWA.initial_trace_bound
+#check KAWA.initial_metric_equivalence
+assert_no_sorry KAWA.initial_metric_equivalence
+#print axioms KAWA.initial_metric_equivalence
+#check KAWA.scalar_singular_speed_volume
+assert_no_sorry KAWA.scalar_singular_speed_volume
+#print axioms KAWA.scalar_singular_speed_volume
+#check KAWA.scalar_singular_trace
+assert_no_sorry KAWA.scalar_singular_trace
+#print axioms KAWA.scalar_singular_trace
+#check KAWA.scalar_singular_potential
+assert_no_sorry KAWA.scalar_singular_potential
+#print axioms KAWA.scalar_singular_potential
+#check KAWA.holomorphic_submersion_coordinates
+assert_no_sorry KAWA.holomorphic_submersion_coordinates
+#print axioms KAWA.holomorphic_submersion_coordinates
+#check KAWA.fiber_adjunction
+assert_no_sorry KAWA.fiber_adjunction
+#print axioms KAWA.fiber_adjunction

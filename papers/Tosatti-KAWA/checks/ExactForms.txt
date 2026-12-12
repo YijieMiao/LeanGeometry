@@ -1,0 +1,63 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA
+open scoped Manifold ContDiff
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Fin n → ℂ) M]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω M]
+local notation "V" => (Fin n → ℂ)
+
+-- A global primitive is smooth and obeys the cotangent overlap rule.
+example (w : Chart n M → V → (V [⋀^Fin 1]→L[ℝ] ℝ)) :
+    w ∈ smoothOneForms n M ↔
+      (∀ e z, z ∉ e.val.target → w e z = 0) ∧
+      (∀ e z, z ∈ e.val.target → ContDiffAt ℝ ∞ (w e) z) ∧
+      (∀ e f z, z ∈ e.val.target → e.val.symm z ∈ f.val.source →
+        ∀ v : Fin 1 → V, w e z v = w f (f.val (e.val.symm z))
+          (fderiv ℂ (f.val ∘ e.val.symm) z ∘ v)) :=
+  Iff.rfl
+
+-- Exactness is the ordinary exterior derivative condition on one global primitive.
+example (a : ↥(closedForms n M)) :
+    IsExactForm a ↔ ∃ w : ↥(smoothOneForms n M),
+      ∀ e z, z ∈ e.val.target → a.val e z = extDeriv (w.val e) z :=
+  Iff.rfl
+
+example (w : ↥(smoothOneForms n M)) (e : Chart n M) {z : V} (hz : z ∈ e.val.target) :
+    (exteriorDerivative n M w).val e z = extDeriv (w.val e) z :=
+  exteriorDerivative_apply w e hz
+
+example (φ : C^∞⟮𝓘(ℝ, V), M; 𝓘(ℝ, ℝ), ℝ⟯) :
+    ∃ w : ↥(smoothOneForms n M), ∀ e z, z ∈ e.val.target →
+      (ddC n M φ).val e z = extDeriv (w.val e) z :=
+  isExactForm_ddC φ
+
+example (a b : ↥(closedForms n M)) (c : ℝ) (ha : IsExactForm a) (hb : IsExactForm b) :
+    IsExactForm (a + c • b) :=
+  ha.add (hb.smul c)
+
+example (a b : ↥(closedForms n M)) (h : classOf n M a = classOf n M b) :
+    IsExactForm a ↔ IsExactForm b :=
+  isExactForm_iff_of_class_eq h
+
+example (a : ↥(closedForms n M)) :
+    h11ToDeRham n M (classOf n M a) = 0 ↔ IsExactForm a :=
+  h11ToDeRham_eq_zero_iff a
+
+noncomputable example : H11 n M →ₗ[ℝ] deRhamH2 n M :=
+  h11ToDeRham n M
+
+example : (ddC n M).range ≤ exactForms n M := ddC_range_le_exactForms n M
+
+-- Characterize the missing existence direction without assuming or claiming it.
+example : Function.Injective (h11ToDeRham n M) ↔
+    ∀ a : ↥(closedForms n M), IsExactForm a →
+      ∃ φ : C^∞⟮𝓘(ℝ, V), M; 𝓘(ℝ, ℝ), ℝ⟯, a = ddC n M φ :=
+  h11ToDeRham_injective_iff n M
+
+assert_no_sorry KAWA.IsExactForm
+assert_no_sorry KAWA.isExactForm_ddC
+assert_no_sorry KAWA.h11ToDeRham_injective_iff
+#print axioms KAWA.IsExactForm
+#print axioms KAWA.isExactForm_ddC
+#print axioms KAWA.h11ToDeRham_injective_iff

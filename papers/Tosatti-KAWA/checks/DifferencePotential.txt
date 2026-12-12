@@ -1,0 +1,46 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+open scoped ComplexOrder MatrixOrder
+variable {χ : ↥(closedForms n X)} {ε S : ℝ} {u : X → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example {B : ℝ → ↥(closedForms n X)} {φ₁ φ₂ : ℝ → FunR} (Ω : PositiveVolume n X)
+    (h₁ : ∀ t ∈ Ico 0 T, IsKahler (B t + ddC n X (φ₁ t)))
+    (h₂ : ∀ t ∈ Ico 0 T, IsKahler (B t + ddC n X (φ₂ t)))
+    (hd₁ : ∀ t ∈ Ico 0 T, ∀ x : X, HasDerivWithinAt (fun s ↦ φ₁ s x)
+      (kahlerLog (B t + ddC n X (φ₁ t)) Ω x) (Ico 0 T) t)
+    (hd₂ : ∀ t ∈ Ico 0 T, ∀ x : X, HasDerivWithinAt (fun s ↦ φ₂ s x)
+      (kahlerLog (B t + ddC n X (φ₂ t)) Ω x) (Ico 0 T) t) :
+    let ψ := fun s ↦ φ₂ s - φ₁ s
+    let a := fun s ↦ B s + ddC n X (φ₁ s)
+    ∀ t (ht : t ∈ Ico 0 T), IsKahler (a t + ddC n X (ψ t)) ∧
+      ∀ x : X, HasDerivWithinAt (fun s ↦ ψ s x)
+        (kahlerLog (a t + ddC n X (ψ t)) (kahlerVolume (a t) (h₁ t ht)) x)
+          (Ico 0 T) t :=
+  potential_difference_heat Ω h₁ h₂ hd₁ hd₂
+
+example {B : ℝ → ↥(closedForms n X)} {φ₁ φ₂ : ℝ → FunR} (Ω : PositiveVolume n X)
+    (hc₁ : ContinuousOn (fun p : X × ℝ ↦ φ₁ p.2 p.1) (univ ×ˢ Ico 0 T))
+    (hc₂ : ContinuousOn (fun p : X × ℝ ↦ φ₂ p.2 p.1) (univ ×ˢ Ico 0 T))
+    (hi : φ₁ 0 = φ₂ 0)
+    (h₁ : ∀ t ∈ Ico 0 T, IsKahler (B t + ddC n X (φ₁ t)))
+    (h₂ : ∀ t ∈ Ico 0 T, IsKahler (B t + ddC n X (φ₂ t)))
+    (hd₁ : ∀ t ∈ Ico 0 T, ∀ x : X, HasDerivWithinAt (fun s ↦ φ₁ s x)
+      (kahlerLog (B t + ddC n X (φ₁ t)) Ω x) (Ico 0 T) t)
+    (hd₂ : ∀ t ∈ Ico 0 T, ∀ x : X, HasDerivWithinAt (fun s ↦ φ₂ s x)
+      (kahlerLog (B t + ddC n X (φ₂ t)) Ω x) (Ico 0 T) t) :
+    let ψ := fun s x ↦ φ₂ s x - φ₁ s x
+    ∀ ε : ℝ, 0 < ε → ∀ S ∈ Ioo 0 T, ∀ t ∈ Icc 0 S, ∀ x : X,
+      |ψ t x| ≤ ε * t ∧ (ψ t x - ε * t = 0 ↔ t = 0) ∧ (ψ t x + ε * t = 0 ↔ t = 0) :=
+  potential_difference_extrema Ω hc₁ hc₂ hi h₁ h₂ hd₁ hd₂

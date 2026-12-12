@@ -1,0 +1,43 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA Set Filter
+open scoped Topology Manifold ContDiff Matrix.Norms.Elementwise
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Fin n → ℂ) M]
+local notation "V" => (Fin n → ℂ)
+variable {w : ℝ → ↥(closedForms n M)} {T : ℝ}
+
+example : SmoothMetricFamily w T ↔ ∀ (e : Chart n M) t z, t ∈ Ico 0 T → z ∈ e.val.target →
+    ∃ G : ℝ × V → Matrix (Fin n) (Fin n) ℂ,
+      ContDiffAt ℝ ∞ G (t,z) ∧
+      (fun p ↦ metricMatrix (w p.1) e p.2) =ᶠ[𝓝[Ico 0 T ×ˢ e.val.target] (t,z)] G :=
+  Iff.rfl
+
+variable [IsManifold 𝓘(ℂ, Fin n → ℂ) ω M] [CompactSpace M] [T2Space M]
+  (h : SmoothMetricFamily w T) (hw : ∀ t ∈ Ico 0 T, IsKahler (w t))
+  (Ω : PositiveVolume n M)
+
+include h hw
+example (e : Chart n M) (k : ℕ) :
+    ContinuousOn (fun p : ℝ × V ↦
+      iteratedFDeriv ℝ k (fun y ↦ kahlerLog (w p.1) Ω (e.val.symm y)) p.2)
+      (Ico 0 T ×ˢ e.val.target) :=
+  h.continuousOn_iteratedFDeriv_kahlerLog hw Ω e k
+
+example : ContinuousOn (fun p : M × ℝ ↦ kahlerLog (w p.2) Ω p.1)
+    (univ ×ˢ Ico 0 T) :=
+  h.continuousOn_kahlerLog hw Ω
+
+example (e : Chart n M) (k : ℕ) :
+    Continuous (fun p : ↥(Ico 0 T) × ↥(e.val.target) ↦
+      iteratedFDeriv ℝ k
+        (fun y ↦ volumeLogRatio (kahlerVolume (w p.1.val) (hw _ p.1.property)) Ω (e.val.symm y))
+        p.2.val) :=
+  h.continuous_iteratedFDeriv_volumeLogRatio hw Ω e k
+
+assert_no_sorry KAWA.SmoothMetricFamily
+assert_no_sorry KAWA.SmoothMetricFamily.continuousOn_iteratedFDeriv_kahlerLog
+assert_no_sorry KAWA.SmoothMetricFamily.continuousOn_kahlerLog
+#print axioms KAWA.SmoothMetricFamily
+#print axioms KAWA.SmoothMetricFamily.continuousOn_iteratedFDeriv_kahlerLog
+#print axioms KAWA.SmoothMetricFamily.continuousOn_kahlerLog

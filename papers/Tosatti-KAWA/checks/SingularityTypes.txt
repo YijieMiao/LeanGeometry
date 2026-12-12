@@ -1,0 +1,45 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open Matrix KAWA Filter Set
+open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise Kronecker ComplexOrder ENNReal
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T : ℝ}
+
+example : IsTypeI w₀ w T ↔ IsKahlerRicciFlow w₀ w T ∧ 0 < T ∧
+    ENNReal.ofReal T = flowTime w₀ ∧
+    (⨆ t ∈ Ico 0 T, ⨆ x : X, (((T - t) * riemannNorm (w t) x : ℝ) : EReal)) < ⊤ := Iff.rfl
+
+example : IsTypeIIa w₀ w T ↔ IsKahlerRicciFlow w₀ w T ∧ 0 < T ∧
+    ENNReal.ofReal T = flowTime w₀ ∧
+    (⨆ t ∈ Ico 0 T, ⨆ x : X, (((T - t) * riemannNorm (w t) x : ℝ) : EReal)) = ⊤ := Iff.rfl
+
+example : IsTypeIII w₀ w ↔ IsKahlerRicciFlowOn w₀ w ⊤ ∧
+    (⨆ t ∈ Ici (0 : ℝ), ⨆ x : X, ((t * riemannNorm (w t) x : ℝ) : EReal)) < ⊤ := Iff.rfl
+
+example : IsTypeIIb w₀ w ↔ IsKahlerRicciFlowOn w₀ w ⊤ ∧
+    (⨆ t ∈ Ici (0 : ℝ), ⨆ x : X, ((t * riemannNorm (w t) x : ℝ) : EReal)) = ⊤ := Iff.rfl
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) :
+    IsTypeIII w₀ w ↔ ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : X,
+      riemannNorm (Real.exp (-t) • w (Real.exp t - 1)) x ≤ C :=
+  isTypeIII_iff_normalized_bound hw
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) :
+    IsTypeIIb w₀ w ↔ ¬ ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : X,
+      riemannNorm (Real.exp (-t) • w (Real.exp t - 1)) x ≤ C :=
+  isTypeIIb_iff_not_normalized_bound hw
+
+assert_no_sorry IsTypeI
+assert_no_sorry IsTypeIIa
+assert_no_sorry IsTypeIII
+assert_no_sorry IsTypeIIb
+assert_no_sorry isTypeIII_iff_normalized_bound
+assert_no_sorry isTypeIIb_iff_not_normalized_bound
+#print axioms IsTypeI
+#print axioms IsTypeIIa
+#print axioms IsTypeIII
+#print axioms IsTypeIIb
+#print axioms isTypeIII_iff_normalized_bound
+#print axioms isTypeIIb_iff_not_normalized_bound

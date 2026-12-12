@@ -1,0 +1,43 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+example (h₀ : IsKahler w₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : X, ∃ (e : Chart n X) (z : V(n)),
+      z ∈ e.val.target ∧ e.val.symm z = x ∧
+      ∀ (b : ↥(closedForms n X)) (hb : IsKahler b),
+        (traceTensorSquare (metricMatrix w₀ e z) (metricMatrix b e z)
+          (relativeMetricDerivative w₀ b e z)).re - metricTrace h₀ (ricciForm b hb) x -
+            C * metricTrace h₀ b x * metricTrace hb w₀ x ≤
+              complexLaplacian hb (metricTrace h₀ b) x :=
+  trace_laplacian_lower h₀
+
+example (h₀ : IsKahler w₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : X, ∃ (e : Chart n X) (z : V(n)),
+      z ∈ e.val.target ∧ e.val.symm z = x ∧
+      ∀ (T : ℝ) (w : ℝ → ↥(closedForms n X)) (hw : IsKahlerRicciFlow w₀ w T),
+        ∀ t (ht : t ∈ Ico 0 T),
+          let hp := hw.2.2.choose t ht
+          derivWithin (fun s ↦ metricTrace h₀ (w s) x) (Ico 0 T) t -
+            complexLaplacian hp (metricTrace h₀ (w t)) x ≤
+              C * metricTrace h₀ (w t) x * metricTrace hp w₀ x -
+              (traceTensorSquare (metricMatrix w₀ e z) (metricMatrix (w t) e z)
+                (relativeMetricDerivative w₀ (w t) e z)).re :=
+  trace_heat h₀
+
+example [NeZero n] (h₀ : IsKahler w₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ) (w : ℝ → ↥(closedForms n X)) (hw : IsKahlerRicciFlow w₀ w T),
+      ∀ t (ht : t ∈ Ioo 0 T), ∀ x : X,
+        let hp := hw.2.2.choose t ⟨ht.1.le, ht.2⟩
+        deriv (fun s ↦ Real.log (metricTrace h₀ (w s) x)) t -
+          complexLaplacian hp (logMetricTrace h₀ hp) x ≤ C * metricTrace hp w₀ x :=
+  log_trace_heat h₀

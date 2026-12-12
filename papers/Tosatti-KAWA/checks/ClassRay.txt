@@ -1,0 +1,25 @@
+import LeanWorkspace.KAWA
+open KAWA
+open scoped Manifold ContDiff ENNReal
+variable (n : ℕ) (X : Type*) [TopologicalSpace X] [T2Space X] [CompactSpace X]
+  [ChartedSpace (Fin n → ℂ) X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+
+example (w : ↥(closedForms n X)) (hw : IsKahler w) (c : H11 n X) :
+    let Q := KAWA.classOf n X
+    let T := sSup (ENNReal.ofReal '' {t : ℝ | 0 < t ∧
+      Q w - (2 * Real.pi * t) • c ∈ kahlerCone n X})
+    0 < T ∧
+    (∀ t : ℝ, 0 ≤ t → (Q w - (2 * Real.pi * t) • c ∈ kahlerCone n X ↔
+      ENNReal.ofReal t < T)) ∧
+    (T = ⊤ ↔ IsNef n X (-c)) :=
+  KAWA.classTime_spec n X w hw c
+
+example (w : ↥(closedForms n X)) (hw : IsKahler w) (c : H11 n X)
+    (r : ℝ) (hr : 0 < r) (hlt : ENNReal.ofReal r < classTime n X w c) :
+    ∃ η : ↥(closedForms n X), IsKahler η ∧
+      KAWA.classOf n X η = KAWA.classOf n X w - (2 * Real.pi * r) • c ∧
+      KAWA.classOf n X (r⁻¹ • (η - w)) = -(2 * Real.pi) • c ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) r,
+        w + t • (r⁻¹ • (η - w)) = r⁻¹ • ((r - t) • w + t • η) ∧
+        IsKahler (w + t • (r⁻¹ • (η - w))) :=
+  KAWA.positive_background n X w hw c r hr hlt

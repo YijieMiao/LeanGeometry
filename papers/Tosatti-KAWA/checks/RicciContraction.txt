@@ -1,0 +1,30 @@
+import LeanWorkspace.KAWA
+open KAWA
+open Matrix Complex Filter
+open scoped Matrix.Norms.Elementwise ComplexOrder
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+
+local notation "Mat(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [CompactSpace X] [T2Space X]
+variable {w b : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target)
+    (i j : Fin n) :
+    (∑ k, ∑ l, (metricMatrix w e z)⁻¹ k l * loweredCurvature w e z i j l k) =
+      -wirtinger (fun y ↦ wirtingerBar
+        (fun p ↦ (Real.log (metricMatrix w e p).det.re : ℂ)) y (Pi.single j 1))
+        z (Pi.single i 1) := by
+  rw [← ricciTensor_contraction, ricciTensor_log_det hw e hz]
+
+example (hw : IsKahler w) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target) :
+    metricMatrix (ricciForm w hw) e z = ricciTensor w e z :=
+  ricciForm_matrix hw e hz
+
+example (hw : IsKahler w) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target) (u v : V(n)) :
+    ((ricciForm w hw).val e z ![u,v] : ℂ) =
+      I * (∑ i, ∑ j, ricciTensor w e z j i * (u i * star (v j) - v i * star (u j))) :=
+  ricciForm_curvature_eval hw e hz u v

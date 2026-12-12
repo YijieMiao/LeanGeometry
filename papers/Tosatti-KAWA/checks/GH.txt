@@ -1,0 +1,20 @@
+import LeanWorkspace.KAWA
+open scoped NNReal
+open Filter Topology GromovHausdorff
+universe u v
+example (M : Type u) (B : Type v) [MetricSpace M] [MetricSpace B]
+    [CompactSpace M] [CompactSpace B] (r : Set.Ioi (0 : ℝ)) :
+    KAWA.GHClose M B r ↔ ∃ (p : M → B) (s : B → M),
+      (∀ a b, |dist a b - dist (p a) (p b)| ≤ r.val) ∧
+      (∀ c d, |dist c d - dist (s c) (s d)| ≤ r.val) ∧
+      (∀ a, dist a (s (p a)) ≤ r.val) ∧ (∀ b, dist b (p (s b)) ≤ r.val) := Iff.rfl
+
+example (M : ℝ≥0 → Type u) (B : Type v) [∀ t, MetricSpace (M t)] [MetricSpace B]
+    [∀ t, CompactSpace (M t)] [CompactSpace B] :
+    KAWA.GHConverges M B ↔ ∀ ε : Set.Ioi (0 : ℝ), ∃ T : ℝ≥0,
+      ∀ t ≥ T, KAWA.GHClose (M t) B ε := Iff.rfl
+
+example (M : ℝ≥0 → Type u) (B : Type v) [∀ t, MetricSpace (M t)] [MetricSpace B]
+    [∀ t, CompactSpace (M t)] [CompactSpace B] [∀ t, Nonempty (M t)] [Nonempty B] :
+    KAWA.GHConverges M B ↔ Tendsto (fun t => ghDist (M t) B) atTop (𝓝 0) :=
+  KAWA.ghConverges_iff_tendsto M B

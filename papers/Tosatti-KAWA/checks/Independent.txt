@@ -1,0 +1,79 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open scoped Matrix.Norms.Frobenius ComplexOrder NNReal
+universe u v
+
+example : ∀ n : ℕ, ∃ c : ℝ, 0 < c ∧
+    ∀ B : Matrix (Fin n) (Fin n) ℂ, B.PosDef →
+    ∀ r : ℝ, 0 < r → r < 1 →
+      Matrix.trace B ≤ Complex.ofReal (n + r : ℝ) →
+      Complex.ofReal (1 - r) ≤ Matrix.det B →
+      ‖B - (1 : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 ≤ c * r :=
+  KAWA.hilbertSchmidt_estimate
+
+-- Compare both complex-order bounds with the ordinary real inequalities.
+example (n : ℕ) (B : Matrix (Fin n) (Fin n) ℂ) (h : B.PosDef) (r : ℝ) :
+    (B.trace ≤ Complex.ofReal (n + r : ℝ) ∧ Complex.ofReal (1 - r) ≤ B.det) ↔
+    (B.trace.re ≤ n + r ∧ 1 - r ≤ B.det.re) := by
+  rw [h.isHermitian.trace_eq_sum_eigenvalues, h.isHermitian.det_eq_prod_eigenvalues,
+    ← RCLike.ofReal_sum, ← RCLike.ofReal_prod]
+  rw [Complex.le_def, Complex.le_def]
+  exact ⟨fun z ↦ ⟨z.1.1, z.2.1⟩, fun z ↦ ⟨⟨z.1, rfl⟩, ⟨z.2, rfl⟩⟩⟩
+
+example (n : ℕ) (B : Matrix (Fin n) (Fin n) ℂ) :
+    ‖B - 1‖ = (∑ i, ∑ j, ‖(B - 1) i j‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) :=
+  Matrix.frobenius_norm_def (B - 1)
+
+example : ∀ n : ℕ, ∃ c : ℝ, 0 < c ∧
+    ∀ B : Matrix (Fin n) (Fin n) ℂ, B.PosDef →
+    ∀ r : ℝ, 0 < r → r < 1 →
+      B.trace.re ≤ n + r → 1 - r ≤ B.det.re →
+      ‖B - 1‖ ^ 2 ≤ c * r := by
+  intro n
+  obtain ⟨c, hc, est⟩ := KAWA.hilbertSchmidt_estimate n
+  refine ⟨c, hc, ?_⟩
+  intro B h r hr h1 ht hd
+  apply est B h r hr h1
+  · rw [Complex.le_def]
+    refine ⟨ht, ?_⟩
+    rw [h.isHermitian.trace_eq_sum_eigenvalues, ← RCLike.ofReal_sum]
+    rfl
+  · rw [Complex.le_def]
+    refine ⟨hd, ?_⟩
+    rw [h.isHermitian.det_eq_prod_eigenvalues, ← RCLike.ofReal_prod]
+    rfl
+
+example : ∀ (M : Type u) (N : Type v) [MetricSpace M] [MetricSpace N]
+    [CompactSpace M] [CompactSpace N], Set.Ioi (0 : ℝ) → Prop :=
+  @KAWA.GHClose
+
+example (M : Type u) (N : Type v) [MetricSpace M] [MetricSpace N]
+    [CompactSpace M] [CompactSpace N] (r : ℝ) (hr : 0 < r) :
+    KAWA.GHClose M N ⟨r, hr⟩ ↔
+      ∃ (f : M → N) (g : N → M),
+        (∀ a b : M, |dist a b - dist (f a) (f b)| ≤ r) ∧
+        (∀ a b : N, |dist a b - dist (g a) (g b)| ≤ r) ∧
+        (∀ a : M, dist a (g (f a)) ≤ r) ∧
+        (∀ b : N, dist b (f (g b)) ≤ r) := Iff.rfl
+
+example : ∀ (M : ℝ≥0 → Type u) (N : Type v) [∀ s, MetricSpace (M s)] [MetricSpace N]
+    [∀ s, CompactSpace (M s)] [CompactSpace N], Prop :=
+  @KAWA.GHConverges
+
+example (M : ℝ≥0 → Type u) (N : Type v) [∀ s, MetricSpace (M s)] [MetricSpace N]
+    [∀ s, CompactSpace (M s)] [CompactSpace N] :
+    KAWA.GHConverges M N ↔
+      ∀ r : Set.Ioi (0 : ℝ), ∃ S : ℝ≥0, ∀ s : ℝ≥0, S ≤ s →
+        ∃ (f : M s → N) (g : N → M s),
+          (∀ a b : M s, |dist a b - dist (f a) (f b)| ≤ r.val) ∧
+          (∀ a b : N, |dist a b - dist (g a) (g b)| ≤ r.val) ∧
+          (∀ a : M s, dist a (g (f a)) ≤ r.val) ∧
+          (∀ b : N, dist b (f (g b)) ≤ r.val) := Iff.rfl
+
+assert_no_sorry KAWA.hilbertSchmidt_estimate
+assert_no_sorry KAWA.GHClose
+assert_no_sorry KAWA.GHConverges
+#print axioms KAWA.hilbertSchmidt_estimate
+#print axioms KAWA.GHClose
+#print axioms KAWA.GHConverges

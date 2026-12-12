@@ -1,0 +1,16 @@
+import LeanWorkspace.KAWA
+
+open KAWA
+open scoped Manifold ContDiff
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [CompactSpace X] [T2Space X] {w : ↥(closedForms n X)}
+
+example (hw : IsKahler w) {a : ℝ} (ha : 0 < a) (x : X) :
+    volumeLogRatio (kahlerVolume (a • w) (hw.smul ha)) (kahlerVolume w hw) x =
+      (n : ℝ) * Real.log a :=
+  kahlerVolume_log_ratio_smul hw ha x
+
+example (hw : IsKahler w) {a : ℝ} (ha : 0 < a) :
+    ricciForm (a • w) (hw.smul ha) = ricciForm w hw :=
+  ricciForm_smul hw ha

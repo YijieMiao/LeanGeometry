@@ -1,0 +1,75 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Matrix
+open scoped Manifold ContDiff Matrix.Norms.Elementwise ComplexOrder
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [CompactSpace X] [T2Space X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+  {w : ↥(closedForms n X)} (hw : IsKahler w) (e f : Chart n X)
+  {z : Fin n → ℂ} (hz : z ∈ e.val.target) (hx : e.val.symm z ∈ f.val.source)
+
+include hw hz in
+example : (metricMatrix w e z).PosDef ∧
+    (∀ u v : Fin n → ℂ, w.val e z ![u,v] =
+      2 * (star u ⬝ᵥ (metricMatrix w e z *ᵥ v)).im) ∧
+    ContDiffAt ℝ ∞ (metricMatrix w e) z :=
+  ⟨metricMatrix_posDef hw e hz, metricMatrix_eval w e hz, metricMatrix_smooth w e hz⟩
+
+include hz hx in
+example :
+    let D := LinearMap.toMatrix' (fderiv ℂ (f.val ∘ e.val.symm) z).toLinearMap
+    metricMatrix w e z = Dᴴ * metricMatrix w f (f.val (e.val.symm z)) * D :=
+  metricMatrix_change w e f hz hx
+
+include hw hz hx in
+example :
+    let J := (LinearMap.toMatrix' (fderiv ℂ (f.val ∘ e.val.symm) z).toLinearMap).det
+    0 < (metricMatrix w e z).det.re ∧
+    ContDiffAt ℝ ∞ (fun y ↦ (metricMatrix w e y).det.re) z ∧
+    ContDiffAt ℝ ∞ (fun y ↦ Real.log (metricMatrix w e y).det.re) z ∧
+    (metricMatrix w e z).det.re =
+      Complex.normSq J * (metricMatrix w f (f.val (e.val.symm z))).det.re ∧
+    Real.log (metricMatrix w e z).det.re =
+      Real.log (Complex.normSq J) +
+      Real.log (metricMatrix w f (f.val (e.val.symm z))).det.re :=
+  ⟨metricMatrix_det_pos hw e hz, metricMatrix_det_smooth hw e hz,
+    metricMatrix_log_det_smooth hw e hz, metricMatrix_det_change hw e f hz hx,
+    metricMatrix_log_det_change hw e f hz hx⟩
+
+assert_no_sorry KAWA.metricMatrix
+#print axioms KAWA.metricMatrix
+assert_no_sorry KAWA.metricMatrix_eq_of_eval
+#print axioms KAWA.metricMatrix_eq_of_eval
+assert_no_sorry KAWA.metricMatrix_isHermitian
+#print axioms KAWA.metricMatrix_isHermitian
+assert_no_sorry KAWA.metricMatrix_eval
+#print axioms KAWA.metricMatrix_eval
+assert_no_sorry KAWA.metricMatrix_printed
+#print axioms KAWA.metricMatrix_printed
+assert_no_sorry KAWA.metricMatrix_entry_smooth
+#print axioms KAWA.metricMatrix_entry_smooth
+assert_no_sorry KAWA.metricMatrix_smooth
+#print axioms KAWA.metricMatrix_smooth
+assert_no_sorry KAWA.metricMatrix_change
+#print axioms KAWA.metricMatrix_change
+assert_no_sorry KAWA.metricMatrix_det_contDiffAt
+#print axioms KAWA.metricMatrix_det_contDiffAt
+assert_no_sorry KAWA.metricMatrix_det_change_complex
+#print axioms KAWA.metricMatrix_det_change_complex
+assert_no_sorry KAWA.metricMatrix_posDef
+#print axioms KAWA.metricMatrix_posDef
+assert_no_sorry KAWA.metricMatrix_det_pos
+#print axioms KAWA.metricMatrix_det_pos
+assert_no_sorry KAWA.metricMatrix_det_real
+#print axioms KAWA.metricMatrix_det_real
+assert_no_sorry KAWA.metricMatrix_det_smooth
+#print axioms KAWA.metricMatrix_det_smooth
+assert_no_sorry KAWA.metricMatrix_det_change
+#print axioms KAWA.metricMatrix_det_change
+assert_no_sorry KAWA.metricMatrix_log_det_smooth
+#print axioms KAWA.metricMatrix_log_det_smooth
+assert_no_sorry KAWA.metricMatrix_log_det_change
+#print axioms KAWA.metricMatrix_log_det_change
+assert_no_sorry KAWA.metricMatrix_log_ratio_change
+#print axioms KAWA.metricMatrix_log_ratio_change

@@ -1,0 +1,48 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set
+open scoped ContDiff
+
+section
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  (f : ℝ → E → F) {a b : ℝ} {U : Set E}
+  (hU : IsOpen U) (hf : ∀ t ∈ uIcc a b, ContDiffOn ℝ ∞ (f t) U)
+  (hc : ∀ k : ℕ, ContinuousOn (fun p : ℝ × E ↦ iteratedFDeriv ℝ k (f p.1) p.2)
+    (uIcc a b ×ˢ U))
+
+include hU hf hc
+
+example : ContDiffOn ℝ ∞ (fun x ↦ ∫ t in a..b, f t x) U :=
+  KAWA.contDiffOn_parameterIntegral f hU hf hc
+
+example {x : E} (hx : x ∈ U) :
+    fderiv ℝ (fun y ↦ ∫ t in a..b, f t y) x = ∫ t in a..b, fderiv ℝ (f t) x :=
+  KAWA.fderiv_parameterIntegral f hU hf hc hx
+
+example (k : ℕ) {x : E} (hx : x ∈ U) :
+    iteratedFDeriv ℝ k (fun y ↦ ∫ t in a..b, f t y) x =
+      ∫ t in a..b, iteratedFDeriv ℝ k (f t) x :=
+  KAWA.iteratedFDeriv_parameterIntegral f hU hf hc k hx
+
+end
+
+example {n : ℕ} (f : ℝ → (Fin n → ℂ) → ℝ) {a b : ℝ} {U : Set (Fin n → ℂ)}
+    (hU : IsOpen U) (hf : ∀ t ∈ uIcc a b, ContDiffOn ℝ ∞ (f t) U)
+    (hc : ∀ k : ℕ, ContinuousOn (fun p : ℝ × (Fin n → ℂ) ↦ iteratedFDeriv ℝ k (f p.1) p.2)
+      (uIcc a b ×ˢ U))
+    {x : Fin n → ℂ} (hx : x ∈ U) :
+    extDeriv (fun y ↦ dC (Fin n) (fderiv ℝ (fun z ↦ ∫ t in a..b, f t z) y)) x =
+      ∫ t in a..b, extDeriv (fun y ↦ dC (Fin n) (fderiv ℝ (f t) y)) x :=
+  KAWA.extDeriv_dC_parameterIntegral f hU hf hc hx
+
+assert_no_sorry KAWA.contDiffOn_parameterIntegral
+assert_no_sorry KAWA.fderiv_parameterIntegral
+assert_no_sorry KAWA.iteratedFDeriv_parameterIntegral
+assert_no_sorry KAWA.extDeriv_dC_parameterIntegral
+#print axioms KAWA.contDiffOn_parameterIntegral
+#print axioms KAWA.fderiv_parameterIntegral
+#print axioms KAWA.iteratedFDeriv_parameterIntegral
+#print axioms KAWA.extDeriv_dC_parameterIntegral

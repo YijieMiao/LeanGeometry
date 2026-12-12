@@ -1,0 +1,70 @@
+import KAWANegative
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology ComplexOrder MatrixOrder
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ : ↥(closedForms n X)}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (h₀ : IsKahler w₀)
+    (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X) :
+    ∃ (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (L : X → ℝ),
+      IsKahler χ ∧ classOf n X χ = -(2 * Real.pi) • firstChernClass w₀ h₀ ∧
+      ricciVolume Ω = -χ ∧ UpperSemicontinuous L ∧
+      ∀ (a₀ : ↥(closedForms n X)), IsKahler a₀ →
+        (∀ t : ℝ, 0 ≤ t → IsKahler (Real.exp (-t) • a₀ + (1 - Real.exp (-t)) • χ)) ∧
+        ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), IsNormalizedFlow a₀ w →
+          (∀ t : ℝ, 0 ≤ t → ∀ (e : Chart n X) z, z ∈ e.val.target → ∀ v : V(n),
+            C⁻¹ * a₀.val e z ![v, Complex.I • v] ≤ (w t).val e z ![v, Complex.I • v] ∧
+            (w t).val e z ![v, Complex.I • v] ≤ C * a₀.val e z ![v, Complex.I • v]) ∧
+          ∃ φ : ℝ → FunR, φ 0 = 0 ∧
+            (∀ T : ℝ, 0 < T →
+              SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+              ∀ t ∈ Ico 0 T,
+                w t = Real.exp (-t) • a₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+                IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+                  (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) ∧
+            ∀ x : X, Tendsto (fun t ↦ φ t x) atTop (𝓝 (L x)) :=
+  negative_class_potentials h₀ hneg
+
+assert_no_sorry negative_class_potentials
+#print axioms negative_class_potentials
+
+example {χ : ↥(closedForms n X)}
+    (h₀ : IsKahler w₀) (hη : IsKahler χ)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) :
+    ∃ A B : ℝ, 0 < A ∧ 0 < B ∧
+      ∀ (w : ℝ → ↥(closedForms n X)) (φ : ℝ → FunR), φ 0 = 0 →
+      (∀ T : ℝ, 0 < T →
+        SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+        ∀ t ∈ Ico 0 T,
+          w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+          IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+            (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t) →
+      ∃ L : X → ℝ, Continuous L ∧ TendstoUniformly (fun t x ↦ φ t x) L atTop ∧
+        ∀ t : ℝ, 0 ≤ t → ∀ x : X,
+          -(A * (2+t) * Real.exp (-t)) ≤ φ t x - L x ∧
+          φ t x - L x ≤ (3*A+B*t) * Real.exp (-t) :=
+  negative_uniform_convergence h₀ hη Ω hχ
+
+assert_no_sorry negative_uniform_convergence
+#print axioms negative_uniform_convergence
+
+example (h₀ : IsKahler w₀)
+    (hneg : -firstChernClass w₀ h₀ ∈ kahlerCone n X) :
+    ∃ (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (L : X → ℝ),
+      IsKahler χ ∧ classOf n X χ = -(2 * Real.pi) • firstChernClass w₀ h₀ ∧
+      ricciVolume Ω = -χ ∧ Continuous L ∧
+      ∀ (a₀ : ↥(closedForms n X)), IsKahler a₀ →
+      ∀ (w : ℝ → ↥(closedForms n X)), IsKahlerRicciFlowOn a₀ w ⊤ →
+      ∃ Φ : ℝ → FunR,
+        (∀ s : ℝ, 0 < s → s⁻¹ • w s = s⁻¹ • a₀ + χ + ddC n X (Φ s)) ∧
+        TendstoUniformly (fun s x ↦ Φ s x) L atTop :=
+  negative_uniform_rescaled h₀ hneg
+
+assert_no_sorry negative_uniform_rescaled
+#print axioms negative_uniform_rescaled

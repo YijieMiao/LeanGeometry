@@ -1,0 +1,30 @@
+import LeanWorkspace.KAWA
+
+open KAWA Set
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [T2Space X] [CompactSpace X]
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+variable {T : ℝ} {w : ℝ → ↥(closedForms n X)} {w₀ χ : ↥(closedForms n X)}
+
+example (hw : IsKahlerRicciFlow w₀ w T) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (t : ℝ) (ht : t ∈ Ico 0 T) (x : X) :
+    let hp := hw.2.2.choose t ht
+    let φ := flowPotential hw.1 hw.2.2.choose Ω
+    derivWithin (fun s ↦ φ s x) (Ico 0 T) t - complexLaplacian hp (φ t) x =
+      kahlerLog (w t) Ω x - (n : ℝ) + metricTrace hp (w₀ + t • χ) x :=
+  potential_heat hw Ω hχ t ht x
+
+example (hw : IsKahlerRicciFlow w₀ w T) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (t : ℝ) (ht : t ∈ Ico 0 T) (S : ℝ) (x : X) :
+    let hp := hw.2.2.choose t ht
+    let φ := flowPotential hw.1 hw.2.2.choose Ω
+    let ψ := volumeLogRatio (kahlerVolume (w t) hp) Ω
+    (derivWithin (fun s ↦ s * kahlerLog (w s) Ω x - φ s x - (n : ℝ) * s)
+      (Ico 0 T) t - complexLaplacian hp (t • ψ - φ t) x = -metricTrace hp w₀ x) ∧
+    (derivWithin (fun s ↦ (S - s) * kahlerLog (w s) Ω x + φ s x + (n : ℝ) * s)
+      (Ico 0 T) t - complexLaplacian hp ((S - t) • ψ + φ t) x = metricTrace hp (w₀ + S • χ) x) :=
+  combined_heat hw Ω hχ t ht S x

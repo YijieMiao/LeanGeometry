@@ -1,0 +1,21 @@
+import LeanWorkspace.KAWA
+
+open KAWA Set
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [T2Space X] [CompactSpace X]
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+variable {T : ℝ} {w : ℝ → ↥(closedForms n X)} {w₀ χ : ↥(closedForms n X)}
+
+example {S : ℝ} (hT : 0 < T) (hTS : T < S)
+    (hB : ∀ t ∈ Ico 0 S, IsKahler (w₀ + t • χ)) (Ω : PositiveVolume n X) :
+    ∃ C : ℝ, 0 < C ∧ ∀ φ : ℝ → FunR,
+      ContinuousOn (fun p : X × ℝ ↦ φ p.2 p.1) (univ ×ˢ Ico 0 T) →
+      φ 0 = 0 → (∀ t ∈ Ioo 0 T, IsKahler (w₀ + t • χ + ddC n X (φ t))) →
+      (∀ t ∈ Ioo 0 T, ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+        (kahlerLog (w₀ + t • χ + ddC n X (φ t)) Ω x) (Iio t) t) →
+      ∀ t ∈ Ico 0 T, ∀ x : X, |φ t x| ≤ C :=
+  potential_bound hT hTS hB Ω

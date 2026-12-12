@@ -1,0 +1,38 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA
+open scoped Matrix.Norms.Elementwise ContDiff Manifold
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  (w : ↥(closedForms n X)) (e : Chart n X) (z : Fin n → ℂ) (hz : z ∈ e.val.target)
+
+include hz
+
+example (i j l : Fin n) :
+    wirtinger (metricMatrix w e) z (Pi.single i 1) l j =
+      wirtinger (metricMatrix w e) z (Pi.single j 1) l i :=
+  metricMatrix_wirtinger_symm w e hz i j l
+
+example [CompactSpace X] [T2Space X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+    (hw : IsKahler w) (i j k : Fin n) :
+    chernSymbol w e z i k j = chernSymbol w e z j k i :=
+  chernSymbol_symm hw e hz i j k
+
+example [CompactSpace X] [T2Space X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+    (hw : IsKahler w) (i j k l : Fin n) :
+    chernCurvature w e z k l j i = chernCurvature w e z i l j k :=
+  chernCurvature_symm hw e hz i j k l
+
+example [CompactSpace X] [T2Space X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+    (hw : IsKahler w) (i j k l : Fin n) :
+    loweredCurvature w e z k l j i = loweredCurvature w e z i l j k :=
+  loweredCurvature_symm hw e hz i j k l
+
+assert_no_sorry KAWA.metricMatrix_wirtinger_symm
+#print axioms KAWA.metricMatrix_wirtinger_symm
+assert_no_sorry KAWA.chernSymbol_symm
+#print axioms KAWA.chernSymbol_symm
+assert_no_sorry KAWA.chernCurvature_symm
+#print axioms KAWA.chernCurvature_symm
+assert_no_sorry KAWA.loweredCurvature_symm
+#print axioms KAWA.loweredCurvature_symm

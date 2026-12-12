@@ -1,0 +1,26 @@
+import LeanWorkspace.KAWA
+
+open KAWA
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+
+open Set
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+variable {T : ℝ} {f : X × ℝ → ℝ}
+example (hs : ∀ t ∈ Ico 0 T, ContMDiff 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (fun x ↦ f (x,t)))
+    (hc : ∀ (e : Chart n X) (k : ℕ), ContinuousOn (fun p : ℝ × V(n) ↦
+      iteratedFDeriv ℝ k (fun y ↦ f (e.val.symm y, p.1)) p.2) (Ico 0 T ×ˢ e.val.target))
+    (t : ℝ) (ht : t ∈ Ico 0 T) (e : Chart n X) (z : V(n)) (hz : z ∈ e.val.target) :
+    (ddC n X (spatialPrimitive hs hc t)).val e z =
+      ∫ s in (0 : ℝ)..t, extDeriv (fun u ↦ dC (Fin n)
+        (fderiv ℝ (fun y ↦ f (e.val.symm y, s)) u)) z :=
+  spatialPrimitive_ddC hs hc t ht e z hz
+
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (u g : ℝ → E) (hg : ContinuousOn g (Ico 0 T)) :
+    (∀ t ∈ Ico 0 T, HasDerivWithinAt u (g t) (Ico 0 T) t) ↔
+      ∀ t ∈ Ico 0 T, u t - u 0 = ∫ s in (0 : ℝ)..t, g s :=
+  hasDerivWithinAt_ico_iff u g hg

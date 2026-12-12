@@ -1,0 +1,19 @@
+import LeanWorkspace.KAWA
+
+open KAWA Set
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [T2Space X] [CompactSpace X]
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+variable {T : ℝ} {w : ℝ → ↥(closedForms n X)} {w₀ χ : ↥(closedForms n X)}
+
+example (hw : SmoothMetricFamily w T) (hp : ∀ t ∈ Ico 0 T, IsKahler (w t))
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) (hT : 0 < T) :
+    (w 0 = w₀ ∧ ∀ t (ht : t ∈ Ico 0 T), ∀ (e : Chart n X) z, z ∈ e.val.target →
+      HasDerivWithinAt (fun s ↦ (w s).val e z)
+        (-(ricciForm (w t) (hp t ht)).val e z) (Ico 0 T) t) ↔
+    ∀ t ∈ Ico 0 T, w t = w₀ + t • χ + ddC n X (flowPotential hw hp Ω t) :=
+  flow_equation_iff_integral hw hp Ω hχ hT

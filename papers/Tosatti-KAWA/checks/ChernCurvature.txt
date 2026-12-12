@@ -1,0 +1,25 @@
+import LeanWorkspace.KAWA
+open KAWA
+open Matrix Complex Filter
+open scoped Matrix.Norms.Elementwise ComplexOrder
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+
+local notation "Mat(" m ")" => Matrix (Fin m) (Fin m) ℂ
+
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [CompactSpace X] [T2Space X]
+variable {w b : ↥(closedForms n X)}
+example (w : ↥(closedForms n X)) (e : Chart n X) (z : V(n))
+    (i j : Fin n) :
+    ricciTensor w e z j i = ∑ k, ∑ l,
+      (metricMatrix w e z)⁻¹ k l * loweredCurvature w e z i j l k :=
+  ricciTensor_contraction w e z i j
+
+example (hw : IsKahler w) (e : Chart n X) {z : V(n)} (hz : z ∈ e.val.target)
+    (i j : Fin n) :
+    ricciTensor w e z j i =
+      -(wirtingerBar (fun y ↦ chernSymbol w e y i) z (Pi.single j 1)).trace :=
+  ricciTensor_trace hw e hz i j

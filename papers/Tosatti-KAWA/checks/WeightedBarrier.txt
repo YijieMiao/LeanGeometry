@@ -1,0 +1,63 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Matrix Filter Set
+open scoped Manifold ContDiff ComplexOrder MatrixOrder Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ χ : ↥(closedForms n X)} {ψ : X → ℝ} {U : Set X} {T ε ν : ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (hν : 1 < ν) :
+    let H := (1 : Matrix (Fin 1) (Fin 1) ℂ)
+    let A := H
+    let ε : ℝ := 1
+    let P := (0 : Matrix (Fin 1) (Fin 1) ℂ)
+    let R := (ν - 1)⁻¹ • H
+    H.PosDef ∧ A.PosDef ∧ 0 < ε ∧ P.IsHermitian ∧ R.IsHermitian ∧
+      ε • H ≤ A + P ∧ (-(ν * ε)) • H ≤ A + R ∧
+      ¬ ((ν ^ 2 * ε) • H ≤ A + (ν • P + (1 - ν) • R)) ∧
+      ¬ ((ν ^ 2 * ε / 2) • H ≤ A + (ν • P + (1 - ν) • R)) :=
+  printed_weighted_matrix_counterexample hν
+
+example {m : ℕ} {H A P R : Matrix (Fin m) (Fin m) ℂ}
+    (hν : 0 < ν) (hν' : ν ≤ 1)
+    (hP : ε • H ≤ A + P) (hR : (-(ν * ε)) • H ≤ A + R) :
+    (ν ^ 2 * ε) • H ≤ A + (ν • P + (1 - ν) • R) :=
+  weighted_matrix_lower hν hν' hP hR
+
+example (h₀ : IsKahler w₀)
+    (hnef : IsNef n X (classOf n X (w₀ + T • χ))) (hε : 0 < ε)
+    (hψ : ∀ x ∈ U, ContMDiffAt 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ ψ x)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ U →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + T • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ (ψ ∘ e.val.symm)) z))
+    (hν : 0 < ν) :
+    let μ := min 1 ν
+    ∃ ρ : FunR, IsKahler (w₀ + T • χ + ddC n X ρ + (μ * ε) • w₀) ∧
+      let f := fun x ↦ μ * ψ x + (1 - μ) * ρ x
+      (∀ x ∈ U, ContMDiffAt 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ f x) ∧
+      (∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ U →
+        (μ ^ 2 * ε) • metricMatrix w₀ e z ≤ metricMatrix (w₀ + T • χ) e z +
+          leviMatrix (fderiv ℝ (fderiv ℝ (f ∘ e.val.symm)) z)) ∧
+      ∃ δ : ℝ, 0 < δ ∧ ∀ S ∈ Icc (T - δ) (T + δ),
+        ∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ U →
+          (μ ^ 2 * ε / 2) • metricMatrix w₀ e z ≤ metricMatrix (w₀ + S • χ) e z +
+            leviMatrix (fderiv ℝ (fderiv ℝ (f ∘ e.val.symm)) z) :=
+  weighted_barrier_of_nef h₀ hnef hε hψ hbar hν
+
+example (hψ : ∀ x ∈ U, ψ x ≤ 0) (ρ : FunR) (C : ℝ) :
+    ∃ D : ℝ, 0 < D ∧ ∀ x ∈ U, ∀ a : ℝ,
+      min 1 ν * ψ x + (1 - min 1 ν) * ρ x - C ≤ a → ν * ψ x - D ≤ a :=
+  weighted_barrier_recover (ν := ν) hψ ρ C
+
+assert_no_sorry printed_weighted_matrix_counterexample
+assert_no_sorry weighted_matrix_lower
+assert_no_sorry weighted_barrier_of_nef
+assert_no_sorry weighted_barrier_recover
+#print axioms printed_weighted_matrix_counterexample
+#print axioms weighted_matrix_lower
+#print axioms weighted_barrier_of_nef
+#print axioms weighted_barrier_recover

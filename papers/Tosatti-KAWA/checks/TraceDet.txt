@@ -1,0 +1,30 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open scoped ComplexOrder
+
+-- KAWA p. 41, TeX 1357. H is the reference metric, G is the moving metric.
+example : ∀ n : ℕ, 0 < n →
+    ∀ H G : Matrix (Fin n) (Fin n) ℂ, H.PosDef → G.PosDef →
+      Matrix.trace (H⁻¹ * G) ≤
+        Matrix.trace (G⁻¹ * H) ^ (n - 1) / (Nat.factorial (n - 1) : ℂ) * (G.det / H.det) :=
+  KAWA.relative_trace_det
+
+-- TeX 1359, keeping the first power as printed.
+example :
+    let a : Fin 3 → ℝ := fun _ ↦ 1
+    (∀ i, 0 < a i) ∧ ¬ (∑ i, a i) ≤ 1 / (Nat.factorial (3 - 1) : ℝ) *
+      (∑ i, 1 / a i) * (∏ j, a j) :=
+  KAWA.trace_scalar_printed_counterexample
+
+-- The exponent n - 1 from TeX 1357 restores the scalar reduction in all dimensions.
+example : ∀ n : ℕ, 0 < n → ∀ a : Fin n → ℝ, (∀ i, 0 < a i) →
+    (∑ i, a i) ≤ 1 / (Nat.factorial (n - 1) : ℝ) *
+      (∑ i, 1 / a i) ^ (n - 1) * (∏ j, a j) :=
+  KAWA.trace_scalar_corrected
+
+assert_no_sorry KAWA.relative_trace_det
+assert_no_sorry KAWA.trace_scalar_printed_counterexample
+assert_no_sorry KAWA.trace_scalar_corrected
+#print axioms KAWA.relative_trace_det
+#print axioms KAWA.trace_scalar_printed_counterexample
+#print axioms KAWA.trace_scalar_corrected

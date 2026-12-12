@@ -1,0 +1,21 @@
+import LeanWorkspace.KAWA
+
+open KAWA Set
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [T2Space X] [CompactSpace X]
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+variable {T : ℝ} {w : ℝ → ↥(closedForms n X)} {w₀ χ : ↥(closedForms n X)}
+
+example (h₀ : IsKahler w₀) (hpos : 0 < flowTime w₀)
+    (hgap : flowTime w₀ < classTime n X w₀ (firstChernClass w₀ h₀)) :
+    let T := (flowTime w₀).toReal
+    ∃ (S : ℝ) (χ : ↥(closedForms n X)) (Ω : PositiveVolume n X) (C : ℝ),
+      T < S ∧ ENNReal.ofReal S < classTime n X w₀ (firstChernClass w₀ h₀) ∧
+      (∀ t ∈ Icc 0 S, IsKahler (w₀ + t • χ)) ∧ ricciVolume Ω = -χ ∧ 0 < C ∧
+      ∀ (w : ℝ → ↥(closedForms n X)) (hw : IsKahlerRicciFlow w₀ w T),
+        ∀ t ∈ Ico 0 T, ∀ x : X, |flowPotential hw.1 hw.2.2.choose Ω t x| ≤ C :=
+  initial_potential_bound h₀ hpos hgap

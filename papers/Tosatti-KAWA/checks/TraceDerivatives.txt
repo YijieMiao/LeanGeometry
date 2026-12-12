@@ -1,0 +1,38 @@
+import LeanWorkspace.KAWA
+open KAWA Matrix
+open scoped Matrix.Norms.Elementwise Manifold ContDiff
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+variable {w₀ w : ↥(closedForms n X)}
+
+example (e : Chart n X) (z : Fin n → ℂ) (k : Fin n) :
+    relativeMetricDerivative w₀ w e z k =
+      wirtinger (metricMatrix w e) z (Pi.single k 1) - metricMatrix w e z * chernSymbol w₀ e z k :=
+  rfl
+
+variable [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [CompactSpace X] [T2Space X]
+
+example (h₀ : IsKahler w₀) (hw : IsKahler w) (e : Chart n X)
+    {z : Fin n → ℂ} (hz : z ∈ e.val.target) (k : Fin n) :
+    wirtinger (fun y ↦ ((metricMatrix w₀ e y)⁻¹ * metricMatrix w e y).trace) z (Pi.single k 1) =
+      ((metricMatrix w₀ e z)⁻¹ * relativeMetricDerivative w₀ w e z k).trace :=
+  wirtinger_relative_trace h₀ hw e hz k
+
+example (h₀ : IsKahler w₀) (hw : IsKahler w) (e : Chart n X)
+    {z : Fin n → ℂ} (hz : z ∈ e.val.target) (k l : Fin n) :
+    wirtingerBar (fun y ↦ wirtinger
+      (fun u ↦ ((metricMatrix w₀ e u)⁻¹ * metricMatrix w e u).trace) y (Pi.single k 1))
+      z (Pi.single l 1) =
+      ((metricMatrix w₀ e z)⁻¹ * ((relativeMetricDerivative w₀ w e z l)ᴴ *
+        (metricMatrix w e z)⁻¹ * relativeMetricDerivative w₀ w e z k)).trace -
+      ((metricMatrix w₀ e z)⁻¹ * loweredCurvature w e z k l).trace +
+      ((metricMatrix w₀ e z)⁻¹ * metricMatrix w e z * (metricMatrix w₀ e z)⁻¹ *
+        loweredCurvature w₀ e z k l).trace :=
+  wirtingerBar_wirtinger_relative_trace h₀ hw e hz k l
+
+example (h₀ : IsKahler w₀) (hw : IsKahler w) (e : Chart n X)
+    {z : Fin n → ℂ} (hz : z ∈ e.val.target) (k l : Fin n) :
+    wirtingerBar (fun y ↦ relativeMetricDerivative w₀ w e y k) z (Pi.single l 1) =
+      wirtingerBar (metricMatrix w e) z (Pi.single l 1) * (metricMatrix w e z)⁻¹ *
+        relativeMetricDerivative w₀ w e z k - loweredCurvature w e z k l +
+      metricMatrix w e z * (metricMatrix w₀ e z)⁻¹ * loweredCurvature w₀ e z k l :=
+  wirtingerBar_relativeMetricDerivative h₀ hw e hz k l

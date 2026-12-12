@@ -1,0 +1,63 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped Matrix.Norms.Elementwise Manifold ContDiff Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+example (hw : IsKahlerRicciFlow w₀ w T) (ht : t ∈ Ioo 0 T)
+    (hp : IsKahler (w t)) (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target) :
+    HasDerivAt (fun s ↦ -leviMatrix (fderiv ℝ
+      (fderiv ℝ (fun y ↦ Real.log (metricMatrix (w s) e y).det.re)) z))
+      (metricMatrix (ddC n X (scalarCurvature (w t) hp)) e z) t :=
+  hw.hasDerivAt_ricciMatrix ht hp e hz
+
+example (hw : IsKahlerRicciFlow w₀ w T) :
+    ∃ R : X × ℝ → ℝ, ContinuousOn R (univ ×ˢ Ico 0 T) ∧
+      (∀ r (hr : r ∈ Ico 0 T) (x : X), R (x,r) = scalarCurvature (w r) (hw.2.2.choose r hr) x) ∧
+      ∀ r (hr : r ∈ Ioo 0 T) (e : Chart n X) z, z ∈ e.val.target →
+        let h := hw.2.2.choose r ⟨hr.1.le, hr.2⟩
+        let g := metricMatrix (w r) e z
+        let b := metricMatrix (ricciForm (w r) h) e z
+        0 ≤ (g⁻¹ * b * g⁻¹ * b).trace.re ∧
+        HasDerivAt (fun s ↦ R (e.val.symm z,s)) ((g⁻¹ * b * g⁻¹ * b).trace.re +
+          complexLaplacian h (scalarCurvature (w r) h) (e.val.symm z)) r :=
+  hw.scalar_heat
+
+example (hw : IsKahlerRicciFlow w₀ w T) (h₀ : IsKahler w₀) {m : ℝ}
+    (hm : ∀ x, m ≤ scalarCurvature w₀ h₀ x)
+    (ht : t ∈ Ico 0 T) (hp : IsKahler (w t)) (x : X) :
+    m ≤ scalarCurvature (w t) hp x :=
+  hw.scalar_lower h₀ hm ht hp x
+
+example (hw : IsKahlerRicciFlow w₀ w T) (h₀ : IsKahler w₀)
+    (ht : t ∈ Ico 0 T) (hp : IsKahler (w t)) :
+    (⨅ x : X, scalarCurvature w₀ h₀ x) ≤ ⨅ x : X, scalarCurvature (w t) hp x :=
+  hw.scalar_inf_le h₀ ht hp
+
+example (h₀ : IsKahler w₀) :
+    ∃ C : ℝ, 0 < C ∧ -C ≤ (⨅ x : X, scalarCurvature w₀ h₀ x) ∧
+      ∀ (S : ℝ) (v : ℝ → ↥(closedForms n X)) (hv : IsKahlerRicciFlow w₀ v S)
+        s (hs : s ∈ Ico 0 S), (⨅ x : X, scalarCurvature w₀ h₀ x) ≤
+        ⨅ x : X, scalarCurvature (v s) (hv.2.2.choose s hs) x :=
+  initial_scalar_bound h₀
+
+assert_no_sorry hasDerivAt_fderiv_space
+assert_no_sorry LocallySmoothOnProduct.interior
+assert_no_sorry LocallySmoothOnProduct.hasDerivAt_hessian
+assert_no_sorry IsKahlerRicciFlow.hasDerivAt_ricciMatrix
+assert_no_sorry IsKahlerRicciFlow.scalar_heat
+assert_no_sorry IsKahlerRicciFlow.scalar_lower
+assert_no_sorry IsKahlerRicciFlow.scalar_inf_le
+assert_no_sorry initial_scalar_bound
+#print axioms hasDerivAt_fderiv_space
+#print axioms LocallySmoothOnProduct.interior
+#print axioms LocallySmoothOnProduct.hasDerivAt_hessian
+#print axioms IsKahlerRicciFlow.hasDerivAt_ricciMatrix
+#print axioms IsKahlerRicciFlow.scalar_heat
+#print axioms IsKahlerRicciFlow.scalar_lower
+#print axioms IsKahlerRicciFlow.scalar_inf_le
+#print axioms initial_scalar_bound

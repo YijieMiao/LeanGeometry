@@ -1,0 +1,37 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open scoped Manifold ContDiff
+open KAWA
+
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X] [ChartedSpace E X]
+  [IsManifold 𝓘(ℂ, E) ω X] (V : Set X)
+
+example : IsAnalyticSubvariety E V ↔
+    IsClosed V ∧ ∀ x ∈ V, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
+      ∃ N : ℕ, 0 < N ∧ ∃ f : Fin N → X → ℂ,
+        (∀ j, MDifferentiableOn 𝓘(ℂ, E) 𝓘(ℂ, ℂ) (f j) U) ∧
+        V ∩ U = {y ∈ U | ∀ j, f j y = 0} :=
+  Iff.rfl
+
+example : IsIrreducibleAnalyticSubvariety E V ↔
+    IsAnalyticSubvariety E V ∧
+      ¬ ∃ A B : Set X, IsAnalyticSubvariety E A ∧ IsAnalyticSubvariety E B ∧
+        A ≠ V ∧ B ≠ V ∧ V = A ∪ B :=
+  Iff.rfl
+
+example : IsAnalyticSubvariety E V → IsCompact V :=
+  IsAnalyticSubvariety.isCompact
+
+example {ι : Type*} [Finite ι] (W : ι → Set X) (h : ∀ i, IsAnalyticSubvariety E (W i)) :
+    IsAnalyticSubvariety E (⋃ i, W i) ∧ IsAnalyticSubvariety E (⋂ i, W i) :=
+  ⟨IsAnalyticSubvariety.iUnion h, IsAnalyticSubvariety.iInter h⟩
+
+example : IsIrreducibleAnalyticSubvariety E (∅ : Set X) :=
+  IsIrreducibleAnalyticSubvariety.empty
+
+assert_no_sorry KAWA.IsAnalyticSubvariety
+assert_no_sorry KAWA.IsIrreducibleAnalyticSubvariety
+#print axioms KAWA.IsAnalyticSubvariety
+#print axioms KAWA.IsIrreducibleAnalyticSubvariety

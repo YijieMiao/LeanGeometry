@@ -1,0 +1,38 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+local notation "M(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ b : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t : ℝ}
+
+open scoped ComplexOrder MatrixOrder
+variable {χ : ↥(closedForms n X)} {ε S : ℝ} {u : X → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (hw : IsKahlerRicciFlowOn w₀ w ⊤) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) :
+    ∃ φ : ℝ → FunR, φ 0 = 0 ∧ ∀ T : ℝ, 0 < T →
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+      ∀ t ∈ Ico 0 T, w t = w₀ + t • χ + ddC n X (φ t) ∧ IsKahler (w t) ∧
+        ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x) (kahlerLog (w t) Ω x) (Ico 0 T) t :=
+  long_flow_potential hw Ω hχ
+
+example (hb : IsKahler b) {a : ℝ} (ha : 0 < a) (Ω : PositiveVolume n X) (x : X) :
+    kahlerLog (a • b) Ω x = kahlerLog b Ω x + n * Real.log a :=
+  kahlerLog_smul hb ha Ω x
+
+example (a c : ℝ) (g : FunR) :
+    ddC n X (a • g + ContMDiffMap.const c) = a • ddC n X g :=
+  ddC_affine a c g
+
+example {φ : ℝ → FunR} {a c g : ℝ → ℝ}
+    (hφ : SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) S)
+    (ha : ∀ t ∈ Ico 0 T, ContDiffAt ℝ ∞ a t) (hc : ∀ t ∈ Ico 0 T, ContDiffAt ℝ ∞ c t)
+    (hg : ∀ t ∈ Ico 0 T, ContDiffAt ℝ ∞ g t) (hm : MapsTo g (Ico 0 T) (Ico 0 S)) :
+    SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ a p.2 * φ (g p.2) p.1 + c p.2) T :=
+  smooth_scalar_change_time hφ ha hc hg hm

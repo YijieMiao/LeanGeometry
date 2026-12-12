@@ -1,0 +1,47 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open scoped ContDiff Manifold
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w b w₀ χ : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (hb : IsKahler b) (x : X) : 0 ≤ metricTrace hw b x :=
+  metricTrace_nonneg hw hb x
+
+example [NeZero n] (hw : IsKahler w) (hb : IsKahler b) (x : X) : 0 < metricTrace hw b x :=
+  metricTrace_pos hw hb x
+
+example (hw : IsKahler w) (c : ℝ) :
+    complexLaplacian hw (ContMDiffMap.const c) = 0 :=
+  complexLaplacian_const hw c
+
+example (hp : IsKahler b)
+    (φ : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯) (t : ℝ)
+    (he : b = w₀ + t • χ + ddC n X φ) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (x : X) :
+    t * (-scalarCurvature b hp x) - (n : ℝ) -
+      complexLaplacian hp (t • volumeLogRatio (kahlerVolume b hp) Ω - φ) x =
+      -metricTrace hp w₀ x :=
+  heat_first hp φ t he Ω hχ x
+
+example (hp : IsKahler b)
+    (φ : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯) (t : ℝ)
+    (he : b = w₀ + t • χ + ddC n X φ) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (S : ℝ) (x : X) :
+    (S - t) * (-scalarCurvature b hp x) + (n : ℝ) -
+      complexLaplacian hp ((S - t) • volumeLogRatio (kahlerVolume b hp) Ω + φ) x =
+      metricTrace hp (w₀ + S • χ) x :=
+  heat_second hp φ t he Ω hχ S x
+
+assert_no_sorry KAWA.metricTrace_nonneg
+#print axioms KAWA.metricTrace_nonneg
+assert_no_sorry KAWA.metricTrace_pos
+#print axioms KAWA.metricTrace_pos
+assert_no_sorry KAWA.complexLaplacian_const
+#print axioms KAWA.complexLaplacian_const
+assert_no_sorry KAWA.heat_first
+#print axioms KAWA.heat_first
+assert_no_sorry KAWA.heat_second
+#print axioms KAWA.heat_second

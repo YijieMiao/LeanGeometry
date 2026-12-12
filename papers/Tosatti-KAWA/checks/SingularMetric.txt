@@ -1,0 +1,29 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set
+open scoped ContDiff Manifold Topology ComplexOrder MatrixOrder
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ χ : ↥(closedForms n X)} {T ε : ℝ} {u : X → ℝ} {K : Set X}
+
+example (hT : 0 < T) (h₀ : IsKahler w₀)
+    (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    (hu : Continuous u) (hn : ∀ x, 0 ≤ u x) (hb : ∀ x, u x ≤ 1)
+    (hreg : ∀ x, 0 < u x → ContMDiffAt 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ (Real.log ∘ u) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → 0 < u (e.val.symm z) →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + T • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((Real.log ∘ u) ∘ e.val.symm)) z))
+    (hK : IsCompact K) (hKU : K ⊆ {x | 0 < u x}) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), IsKahlerRicciFlow w₀ w T →
+      ∀ t ∈ Ico 0 T, ∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ K →
+        ∀ v : Fin n → ℂ,
+          C⁻¹ * w₀.val e z ![v, Complex.I • v] ≤ (w t).val e z ![v, Complex.I • v] ∧
+          (w t).val e z ![v, Complex.I • v] ≤ C * w₀.val e z ![v, Complex.I • v] :=
+  singular_metric_on_compact hT h₀ Ω hχ hu hn hb hreg hε hbar hK hKU
+
+assert_no_sorry singular_metric_on_compact
+#print axioms singular_metric_on_compact

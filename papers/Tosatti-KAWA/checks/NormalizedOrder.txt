@@ -1,0 +1,81 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology ComplexOrder MatrixOrder
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+variable {w₀ b₀ χ : ↥(closedForms n X)} {w b v : ℝ → ↥(closedForms n X)}
+
+example {φ ψ : ℝ → FunR} (Ω : PositiveVolume n X)
+    (hle : ∀ (e : Chart n X) z, z ∈ e.val.target → metricMatrix w₀ e z ≤ metricMatrix b₀ e z)
+    (hi : φ 0 = 0)
+    (H : ∀ T : ℝ, 0 < T →
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+      ∀ t ∈ Ico 0 T,
+        w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+        IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+          (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t)
+    (hj : ψ 0 = 0)
+    (G : ∀ T : ℝ, 0 < T →
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ ψ p.2 p.1) T ∧
+      ∀ t ∈ Ico 0 T,
+        b t = Real.exp (-t) • b₀ + (1 - Real.exp (-t)) • χ + ddC n X (ψ t) ∧
+        IsKahler (b t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ ψ s x)
+          (kahlerLog (b t) Ω x - ψ t x) (Ico 0 T) t) :
+    ∀ t : ℝ, 0 ≤ t → ∀ x : X, (φ t x : ℝ) ≤ ψ t x :=
+  normalized_potential_mono Ω hle hi H hj G
+
+example {φ ψ ξ : ℝ → FunR} (Ω : PositiveVolume n X)
+    (hi : φ 0 = 0)
+    (H : ∀ T : ℝ, 0 < T →
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+      ∀ t ∈ Ico 0 T,
+        w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+        IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+          (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t)
+    (hj : ψ 0 = 0)
+    (G : ∀ T : ℝ, 0 < T →
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ ψ p.2 p.1) T ∧
+      ∀ t ∈ Ico 0 T,
+        b t = Real.exp (-t) • b₀ + (1 - Real.exp (-t)) • χ + ddC n X (ψ t) ∧
+        IsKahler (b t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ ψ s x)
+          (kahlerLog (b t) Ω x - ψ t x) (Ico 0 T) t)
+    (hk : ξ 0 = 0)
+    (K : ∀ T : ℝ, 0 < T →
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ ξ p.2 p.1) T ∧
+      ∀ t ∈ Ico 0 T,
+        v t = Real.exp (-t) • (w₀ + b₀) + (1 - Real.exp (-t)) • χ + ddC n X (ξ t) ∧
+        IsKahler (v t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ ξ s x)
+          (kahlerLog (v t) Ω x - ξ t x) (Ico 0 T) t) :
+    ∀ t : ℝ, 0 ≤ t → ∀ x : X, (φ t x : ℝ) ≤ ξ t x ∧ (ψ t x : ℝ) ≤ ξ t x :=
+  normalized_potential_sum Ω hi H hj G hk K
+
+example {φ ψ : ℝ → FunR} (Ω : PositiveVolume n X)
+    (hi : φ 0 = 0)
+    (H : ∀ T : ℝ, 0 < T →
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T ∧
+      ∀ t ∈ Ico 0 T,
+        w t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (φ t) ∧
+        IsKahler (w t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+          (kahlerLog (w t) Ω x - φ t x) (Ico 0 T) t)
+    (hj : ψ 0 = 0)
+    (G : ∀ T : ℝ, 0 < T →
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ ψ p.2 p.1) T ∧
+      ∀ t ∈ Ico 0 T,
+        b t = Real.exp (-t) • w₀ + (1 - Real.exp (-t)) • χ + ddC n X (ψ t) ∧
+        IsKahler (b t) ∧ ∀ x : X, HasDerivWithinAt (fun s ↦ ψ s x)
+          (kahlerLog (b t) Ω x - ψ t x) (Ico 0 T) t) :
+    ∀ t : ℝ, 0 ≤ t → φ t = ψ t :=
+  normalized_potential_unique Ω hi H hj G
+
+assert_no_sorry KAWA.normalized_potential_mono
+assert_no_sorry KAWA.normalized_potential_sum
+assert_no_sorry KAWA.normalized_potential_unique
+#print axioms KAWA.normalized_potential_mono
+#print axioms KAWA.normalized_potential_sum
+#print axioms KAWA.normalized_potential_unique

@@ -1,0 +1,54 @@
+import LeanWorkspace.KAWA
+
+open KAWA Set
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [T2Space X] [CompactSpace X]
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+variable {T : ℝ} {w : ℝ → ↥(closedForms n X)} {w₀ χ : ↥(closedForms n X)}
+
+example (h₀ : IsKahler w₀) (hT : 0 < T) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (φ : ℝ → FunR),
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T → φ 0 = 0 →
+      (∀ t ∈ Ico 0 T, IsKahler (w₀ + t • χ + ddC n X (φ t)) ∧
+        ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+          (kahlerLog (w₀ + t • χ + ddC n X (φ t)) Ω x) (Ico 0 T) t) →
+      ∀ t ∈ Ico 0 T, ∀ x : X,
+        φ t x ≤ C ∧ derivWithin (fun s ↦ φ s x) (Ico 0 T) t ≤ C :=
+  scalar_finite_time_upper h₀ hT Ω hχ
+
+example (h₀ : IsKahler w₀) (hpos : 0 < flowTime w₀) (hfin : flowTime w₀ ≠ ⊤) :
+    let T := (flowTime w₀).toReal
+    let Ω := kahlerVolume w₀ h₀
+    let χ := -ricciForm w₀ h₀
+    ∃ C : ℝ, 0 < C ∧ ∀ (φ : ℝ → FunR),
+      SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T → φ 0 = 0 →
+      (∀ t ∈ Ico 0 T, IsKahler (w₀ + t • χ + ddC n X (φ t)) ∧
+        ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+          (kahlerLog (w₀ + t • χ + ddC n X (φ t)) Ω x) (Ico 0 T) t) →
+      ∀ t ∈ Ico 0 T, ∀ x : X,
+        φ t x ≤ C ∧ derivWithin (fun s ↦ φ s x) (Ico 0 T) t ≤ C :=
+  initial_finite_time_upper h₀ hpos hfin
+
+example (h₀ : IsKahler w₀)
+    (h413 : ∀ α : ↥(closedForms n X), IsNef n X (classOf n X α) →
+      (∃ r : ℝ, 0 < r ∧ classOf n X α + r • firstChernClass w₀ h₀ ∈ kahlerCone n X) →
+        BoundedApprox w₀ α)
+    (hT : 0 < T) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ)
+    (φ : ℝ → FunR) (hf : SmoothScalarFamily (n := n) (fun p : X × ℝ ↦ φ p.2 p.1) T)
+    (hi : φ 0 = 0)
+    (he : ∀ t ∈ Ico 0 T, IsKahler (w₀ + t • χ + ddC n X (φ t)) ∧
+      ∀ x : X, HasDerivWithinAt (fun s ↦ φ s x)
+        (kahlerLog (w₀ + t • χ + ddC n X (φ t)) Ω x) (Ico 0 T) t) :
+    ∃ C : ℝ, 0 < C ∧ ∀ t ∈ Ico 0 T, ∀ x : X, -C ≤ φ t x :=
+  scalar_lower_of_conjecture413 h₀ h413 hT Ω hχ φ hf hi he
+
+example (h₀ : IsKahler w₀) (hT : 0 < T)
+    (hw : IsKahlerRicciFlow w₀ w T) (Ω : PositiveVolume n X) (hχ : ricciVolume Ω = -χ) :
+    IsNef n X (classOf n X (w₀ + T • χ)) ∧
+    classOf n X (w₀ + T • χ) + (2 * Real.pi * T) • firstChernClass w₀ h₀ = classOf n X w₀ :=
+  flow_endpoint_nef h₀ hT hw Ω hχ

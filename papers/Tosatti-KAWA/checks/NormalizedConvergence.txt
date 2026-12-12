@@ -1,0 +1,47 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Set Filter
+open scoped Topology
+
+example {φ d : ℝ → ℝ} {b C : ℝ} (hC : 0 ≤ C)
+    (hd : ∀ T : ℝ, 0 < T → ∀ t ∈ Ico 0 T, HasDerivWithinAt φ (d t) (Ico 0 T) t)
+    (hu : ∀ t : ℝ, 0 ≤ t → d t ≤ C * (1+t) * Real.exp (-t))
+    (hl : ∀ t : ℝ, 0 ≤ t → b-C ≤ φ t + d t) :
+    ∃ L : ℝ, Tendsto φ atTop (𝓝 L) ∧ b-C ≤ L ∧
+      ∀ t : ℝ, 0 ≤ t → L ≤ φ t + C * (2+t) * Real.exp (-t) :=
+  normalized_potential_tendsto hC hd hu hl
+
+example {X : Type*} [TopologicalSpace X] {φ d : ℝ → X → ℝ} {b : X → ℝ} {C : ℝ}
+    (hC : 0 ≤ C) (hc : ∀ t : ℝ, 0 ≤ t → Continuous (φ t))
+    (hd : ∀ T : ℝ, 0 < T → ∀ t ∈ Ico 0 T, ∀ x : X,
+      HasDerivWithinAt (fun s ↦ φ s x) (d t x) (Ico 0 T) t)
+    (hu : ∀ t : ℝ, 0 ≤ t → ∀ x : X, d t x ≤ C * (1+t) * Real.exp (-t))
+    (hl : ∀ t : ℝ, 0 ≤ t → ∀ x : X, b x-C ≤ φ t x + d t x) :
+    ∃ L : X → ℝ, UpperSemicontinuous L ∧ ∀ x : X,
+      Tendsto (fun t ↦ φ t x) atTop (𝓝 (L x)) ∧ b x-C ≤ L x ∧
+      ∀ t : ℝ, 0 ≤ t → L x ≤ φ t x + C * (2+t) * Real.exp (-t) :=
+  normalized_potential_limit hC hc hd hu hl
+
+example {φ d : ℝ → ℝ} {L : ℝ}
+    (hd : ∀ T : ℝ, 0 < T → ∀ t ∈ Ico 0 T, HasDerivWithinAt φ (d t) (Ico 0 T) t)
+    (hl : Tendsto φ atTop (𝓝 L)) :
+    ∃ seq : ℕ → ℝ, (∀ k : ℕ, seq k ∈ Ioo (k : ℝ) ((k : ℝ)+1)) ∧
+      Tendsto seq atTop atTop ∧ Tendsto (fun k ↦ d (seq k)) atTop (𝓝 0) :=
+  normalized_speed_zero_sequence hd hl
+
+example {φ d : ℝ → ℝ} {C : ℝ}
+    (hd : ∀ T : ℝ, 0 < T → ∀ t ∈ Ico 0 T, HasDerivWithinAt φ (d t) (Ico 0 T) t)
+    (hu : ∀ t : ℝ, 1 ≤ t → d t ≤ C * t * Real.exp (-t)) :
+    AntitoneOn (fun t ↦ φ t + C * (1+t) * Real.exp (-t)) (Ici 1) :=
+  normalized_potential_antitone hd hu
+
+assert_no_sorry normalized_potential_tendsto
+assert_no_sorry normalized_potential_limit
+assert_no_sorry normalized_speed_zero_sequence
+assert_no_sorry normalized_potential_antitone
+
+#print axioms normalized_potential_tendsto
+#print axioms normalized_potential_limit
+#print axioms normalized_speed_zero_sequence
+#print axioms normalized_potential_antitone

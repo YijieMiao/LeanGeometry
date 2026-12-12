@@ -1,0 +1,30 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open scoped Manifold ContDiff
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [CompactSpace X]
+
+example (φ ψ : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯)
+    (h : ddC n X φ = ddC n X ψ) (x : X) :
+    ∃ c : ℝ, ∀ y ∈ connectedComponent x, φ y = ψ y + c :=
+  KAWA.potential_unique_on_component φ ψ h x
+
+example [PreconnectedSpace X] (φ ψ : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯)
+    (h : ddC n X φ = ddC n X ψ) :
+    ∃ c : ℝ, ∀ y : X, φ y = ψ y + c :=
+  KAWA.potential_unique φ ψ h
+
+example :
+    (∀ φ ψ : C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯,
+      ddC n X φ = ddC n X ψ → ∃ c : ℝ, ∀ y : X, φ y = ψ y + c) ↔ PreconnectedSpace X :=
+  KAWA.potential_unique_iff_preconnected n X
+
+assert_no_sorry KAWA.potential_unique_on_component
+assert_no_sorry KAWA.potential_unique
+assert_no_sorry KAWA.potential_unique_iff_preconnected
+#print axioms KAWA.potential_unique_on_component
+#print axioms KAWA.potential_unique
+#print axioms KAWA.potential_unique_iff_preconnected

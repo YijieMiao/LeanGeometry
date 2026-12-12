@@ -1,0 +1,47 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Matrix
+open scoped ComplexOrder MatrixOrder
+variable {n : ℕ} [NeZero n] {G₀ G : Matrix (Fin n) (Fin n) ℂ}
+  (h₀ : G₀.PosDef) (hG : G.PosDef) (A : Fin n → Matrix (Fin n) (Fin n) ℂ)
+
+example : traceTensorSquare G₀ G A =
+    ∑ k, ∑ l, ∑ i, ∑ j, ∑ q, ∑ p, G₀⁻¹ i j * G⁻¹ k l * G⁻¹ p q *
+      A k q i * star (A l p j) :=
+  traceTensorSquare_indices G₀ G A
+
+include h₀ hG in
+example (Y : Matrix (Fin n) (Fin n) ℂ) (c : ℂ) :
+    (G₀⁻¹ * (Yᴴ * G⁻¹ * (c • G))).trace = c * star (G₀⁻¹ * Y).trace :=
+  trace_square_cross h₀ hG Y c
+
+include h₀ hG in
+example :
+    let D := fun k ↦ (G₀⁻¹ * A k).trace
+    let S := (G₀⁻¹ * G).trace
+    traceTensorSquare G₀ G (fun k ↦ A k - (D k / S) • G) =
+      traceTensorSquare G₀ G A - (∑ k, ∑ l, G⁻¹ k l * D k * star (D l)) / S :=
+  trace_square_identity h₀ hG A
+
+include h₀ hG in
+example :
+    0 ≤ (∑ k, ∑ l, ∑ i, ∑ j, ∑ q, ∑ p, G₀⁻¹ i j * G⁻¹ k l * G⁻¹ p q *
+        A k q i * star (A l p j)) -
+      (∑ k, ∑ l, G⁻¹ k l * (G₀⁻¹ * A k).trace * star (G₀⁻¹ * A l).trace) /
+        (G₀⁻¹ * G).trace := by
+  rw [← traceTensorSquare_indices]
+  exact trace_square_nonneg h₀ hG A
+
+assert_no_sorry KAWA.traceTensorSquare
+#print axioms KAWA.traceTensorSquare
+assert_no_sorry KAWA.traceTensorSquare_indices
+#print axioms KAWA.traceTensorSquare_indices
+assert_no_sorry KAWA.traceTensorSquare_nonneg
+#print axioms KAWA.traceTensorSquare_nonneg
+assert_no_sorry KAWA.trace_square_cross
+#print axioms KAWA.trace_square_cross
+assert_no_sorry KAWA.trace_square_identity
+#print axioms KAWA.trace_square_identity
+assert_no_sorry KAWA.trace_square_nonneg
+#print axioms KAWA.trace_square_nonneg

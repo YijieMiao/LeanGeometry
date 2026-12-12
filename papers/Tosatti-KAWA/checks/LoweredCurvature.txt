@@ -1,0 +1,23 @@
+import LeanWorkspace.KAWA
+open KAWA
+open Matrix Complex Filter
+open scoped Matrix.Norms.Elementwise ComplexOrder
+open scoped ContDiff Manifold Topology
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+
+local notation "Mat(" m ")" => Matrix (Fin m) (Fin m) ℂ
+variable [IsManifold 𝓘(ℂ, V(n)) ω X]
+variable [CompactSpace X] [T2Space X]
+variable {w b : ↥(closedForms n X)}
+
+example (hw : IsKahler w) (e : Chart n X)
+    {z : V(n)} (hz : z ∈ e.val.target) (i j k l : Fin n) :
+    loweredCurvature w e z k l j i =
+      -wirtinger (fun y ↦ wirtingerBar (fun p ↦ metricMatrix w e p j i) y (Pi.single l 1))
+        z (Pi.single k 1) +
+      ∑ p, ∑ q, (metricMatrix w e z)⁻¹ p q *
+        wirtinger (fun y ↦ metricMatrix w e y q i) z (Pi.single k 1) *
+        wirtingerBar (fun y ↦ metricMatrix w e y j p) z (Pi.single l 1) :=
+  loweredCurvature_formula hw e hz i j k l

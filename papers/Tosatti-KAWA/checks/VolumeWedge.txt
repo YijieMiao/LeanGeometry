@@ -1,0 +1,50 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA Equiv Matrix
+open scoped Manifold ContDiff
+variable {n : ℕ}
+
+example (G : Matrix (Fin n) (Fin n) ℂ) :
+    (∑ τ : Perm (Fin n), ∑ σ : Perm (Fin n),
+      (Perm.sign τ : ℤ) * ((Perm.sign σ : ℤ) * ∏ i, G (σ i) (τ i))) =
+      (n.factorial : ℂ) * G.det :=
+  topWedgeCoeff_self G
+
+example (k : Fin n) (A G : Matrix (Fin n) (Fin n) ℂ) (hG : G.det ≠ 0) :
+    (n : ℂ) * topWedgeCoeff (fun i ↦ if i = k then A else G) =
+      (G⁻¹ * A).trace * topWedgeCoeff (fun _ ↦ G) :=
+  topWedgeCoeff_mixed k A G hG
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [T2Space X] [CompactSpace X] [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X]
+  {w : ↥(closedForms n X)} (hw : IsKahler w) (e : Chart n X)
+  {z : Fin n → ℂ} (hz : z ∈ e.val.target)
+
+include hz in
+example :
+    ((kahlerVolume w hw).density e z : ℂ) =
+      ∑ τ : Perm (Fin n), ∑ σ : Perm (Fin n), (Perm.sign τ : ℤ) *
+        ((Perm.sign σ : ℤ) * ∏ i, (metricMatrix w e z)ᵀ (σ i) (τ i)) :=
+  kahlerVolume_density_eq_topWedgeCoeff hw e hz
+
+include hz in
+example (hn : 0 < n) {a : RawForm n X} (ha : IsReal11 a) :
+    (n : ℂ) * topWedgeCoeff (fun i ↦
+      if i = ⟨0, hn⟩ then (formMatrix a e z)ᵀ else (metricMatrix w e z)ᵀ) =
+      (realFormTrace hw ha (e.val.symm z) : ℂ) *
+        topWedgeCoeff (fun _ ↦ (metricMatrix w e z)ᵀ) :=
+  wedgeTrace hn hw ha e hz
+
+assert_no_sorry KAWA.topWedgeCoeff
+#print axioms KAWA.topWedgeCoeff
+assert_no_sorry KAWA.topWedgeCoeff_self
+#print axioms KAWA.topWedgeCoeff_self
+assert_no_sorry KAWA.topWedgeCoeff_mixed_adjugate
+#print axioms KAWA.topWedgeCoeff_mixed_adjugate
+assert_no_sorry KAWA.topWedgeCoeff_mixed
+#print axioms KAWA.topWedgeCoeff_mixed
+assert_no_sorry KAWA.kahlerVolume_density_eq_topWedgeCoeff
+#print axioms KAWA.kahlerVolume_density_eq_topWedgeCoeff
+assert_no_sorry KAWA.wedgeTrace
+#print axioms KAWA.wedgeTrace

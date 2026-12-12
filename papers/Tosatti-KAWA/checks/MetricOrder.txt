@@ -1,0 +1,23 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA Matrix
+open scoped ContDiff Manifold ComplexOrder MatrixOrder
+
+variable {n : ℕ}
+
+example {A G : Matrix (Fin n) (Fin n) ℂ} (hG : G.PosDef) (hA : A.PosSemidef) :
+    A ≤ (G⁻¹ * A).trace • G :=
+  matrix_le_trace_mul hG hA
+
+example {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+    [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+    {w₀ w : ↥(closedForms n X)} (h₀ : IsKahler w₀) (hw : IsKahler w)
+    (e : Chart n X) {z : Fin n → ℂ} (hz : z ∈ e.val.target) (v : Fin n → ℂ) :
+    w.val e z ![v, Complex.I • v] ≤
+      metricTrace h₀ w (e.val.symm z) * w₀.val e z ![v, Complex.I • v] :=
+  metric_le_trace_mul h₀ hw e hz v
+
+assert_no_sorry KAWA.matrix_le_trace_mul
+#print axioms KAWA.matrix_le_trace_mul
+assert_no_sorry KAWA.metric_le_trace_mul
+#print axioms KAWA.metric_le_trace_mul

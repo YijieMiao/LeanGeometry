@@ -105,3 +105,9 @@ Huang 已确认冻结以下三条完整 Lean 声明，包括隐式参数和类�
 | 公理 | 从根入口对 28 项声明分别运行 `assert_no_sorry` 与 `#print axioms`。三库的六个端点各自只含 `propext`、`Classical.choice`、`Quot.sound`，其他声明的输出也在允许的集合内。 |
 
 可进一步研究二维参数曲面质量与像集 Hausdorff 面积之间的公式。TauCeti 的外在平均曲率与 varifold 第一变分仍待兼容的模块版本和单独验证；Gaussian Poincaré 的固定欧氏测度估计与 Huisken 的移动诱导面积具有不同前提。
+
+## Tosatti 的 KAWA 讲义
+
+[独立子包](../papers/Tosatti-KAWA/)保留原来的 Lean 4.36.0 工具链及 KAWA 命名空间。其测试与根库的 Lean 4.35.0 构建分开运行。讲义[逐条清单](../papers/Tosatti-KAWA/docs/Checklist.md)记录 52 项编号证明性命题中的 14 项已有完整证明。另有 18 项部分完成，20 项尚未完成。定义、猜想和未编号步骤单列。
+
+[公理记录](../papers/Tosatti-KAWA/docs/axioms.tsv)和[引用关系](../papers/Tosatti-KAWA/docs/edges.tsv)覆盖公共入口及负第一陈类补充模块。每条声明的类型可由相应文件复核。详见[独立测试](../papers/Tosatti-KAWA/checks/)和[勘误审阅](../papers/Tosatti-KAWA/docs/Errata.md)。后续先处理引理 2.1 的全局势、定理 3.5 的短时存在、定理 3.11 的高阶估计，再接入定理 3.1 的延拓。

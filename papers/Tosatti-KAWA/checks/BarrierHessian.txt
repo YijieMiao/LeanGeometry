@@ -1,0 +1,73 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+
+open KAWA
+open Matrix Filter Set
+open scoped Manifold ContDiff ComplexOrder MatrixOrder Topology
+
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold 𝓘(ℂ, Fin n → ℂ) ω X] [T2Space X] [CompactSpace X]
+  {w₀ χ b : ↥(closedForms n X)} {ψ : X → ℝ} {U : Set X} {T S ε : ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, Fin n → ℂ), X; 𝓘(ℝ, ℝ), ℝ⟯
+
+example (h₀ : IsKahler w₀) (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ U →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + T • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ (ψ ∘ e.val.symm)) z)) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ S ∈ Icc (T - δ) (T + δ),
+      ∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ U →
+        (ε / 2) • metricMatrix w₀ e z ≤ metricMatrix (w₀ + S • χ) e z +
+          leviMatrix (fderiv ℝ (fderiv ℝ (ψ ∘ e.val.symm)) z) :=
+  barrier_hessian_stable h₀ hε hbar
+
+example (hb : IsKahler b) {x : X} (hx : x ∈ U)
+    (hψ : ContMDiffAt 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ ψ x)
+    (F : FunR) (hm : IsLocalMin (fun y ↦ F y - ψ y) x)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ U →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + S • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ (ψ ∘ e.val.symm)) z)) :
+    ε * metricTrace hb w₀ x ≤ metricTrace hb (w₀ + S • χ) x + complexLaplacian hb F x :=
+  barrier_trace_lower_at_min hb hx hψ F hm hbar
+
+example (hb : IsKahler b) {x : X} (hx : x ∈ U)
+    (hψ : ContMDiffAt 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, ℝ) ∞ ψ x)
+    (F : FunR) (hm : IsLocalMin (fun y ↦ F y - ψ y) x)
+    (h₀ : IsKahler w₀) (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ U →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + S • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ (ψ ∘ e.val.symm)) z)) :
+    0 ≤ metricTrace hb (w₀ + S • χ) x + complexLaplacian hb F x :=
+  barrier_trace_at_min hb hx hψ F hm h₀ hε hbar
+
+example (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → e.val.symm z ∈ U →
+      ε • metricMatrix w₀ e z ≤ metricMatrix (w₀ + T • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ (ψ ∘ e.val.symm)) z))
+    (S : ℝ) (e : Chart n X) {z : Fin n → ℂ}
+    (hz : z ∈ e.val.target) (hu : e.val.symm z ∈ U) :
+    ε • metricMatrix w₀ e z + (S - T) • metricMatrix χ e z ≤
+      metricMatrix (w₀ + S • χ) e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ (ψ ∘ e.val.symm)) z) :=
+  barrier_hessian_corrected hbar S e hz hu
+
+example :
+    let H := (1 : Matrix (Fin 1) (Fin 1) ℂ)
+    let A := ((1 : ℝ) / 2) • H
+    let T : ℝ := 1
+    let ε : ℝ := 1 / 2
+    H.PosDef ∧ A.PosDef ∧ 0 < T ∧ 0 < ε ∧ ε • H ≤ A + 0 ∧
+      ∀ δ : ℝ, 0 < δ → ∃ s ∈ Icc (T - δ) (T + δ),
+        ¬ (((T - s) / T) • (H - A) + (s / T * ε) • H ≤
+          ((T - s) / T) • (H + 0) + (s / T) • (A + 0)) :=
+  printed_barrier_matrix_counterexample
+
+assert_no_sorry barrier_hessian_stable
+assert_no_sorry barrier_trace_lower_at_min
+assert_no_sorry barrier_trace_at_min
+assert_no_sorry barrier_hessian_corrected
+assert_no_sorry printed_barrier_matrix_counterexample
+
+#print axioms barrier_hessian_stable
+#print axioms barrier_trace_lower_at_min
+#print axioms barrier_trace_at_min
+#print axioms barrier_hessian_corrected
+#print axioms printed_barrier_matrix_counterexample

@@ -1,0 +1,40 @@
+import LeanWorkspace.KAWA
+import Mathlib.Util.AssertNoSorry
+open KAWA Set Filter
+open scoped Matrix.Norms.Elementwise ContDiff Manifold Topology ComplexOrder MatrixOrder
+
+local notation "V(" m ")" => (Fin m → ℂ)
+variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace V(n) X]
+  [IsManifold 𝓘(ℂ, V(n)) ω X] [T2Space X] [CompactSpace X]
+  {w₀ χ : ↥(closedForms n X)} {w : ℝ → ↥(closedForms n X)} {T t ε : ℝ}
+  {u : X → ℝ}
+local notation "FunR" => C^∞⟮𝓘(ℝ, V(n)), X; 𝓘(ℝ, ℝ), ℝ⟯
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (hu : Continuous u) (hn : ∀ x, 0 ≤ u x)
+    (hb : ∀ x, u x ≤ 1)
+    (hreg : ∀ x, 0 < u x → ContMDiffAt 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (Real.log ∘ u) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → 0 < u (e.val.symm z) →
+      ε • metricMatrix w₀ e z ≤ metricMatrix χ e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((Real.log ∘ u) ∘ e.val.symm)) z)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), IsNormalizedFlow w₀ w →
+      ∀ t : ℝ, 0 ≤ t → ∀ x : X, 0 < u x → metricTrace h₀ (w t) x ≤ C * Real.exp (-C * Real.log (u x)) :=
+  normalized_weight_trace h₀ Ω hχ hu hn hb hreg hε hbar
+example (h₀ : IsKahler w₀) (Ω : PositiveVolume n X)
+    (hχ : ricciVolume Ω = -χ) (ψ : X → WithBot ℝ) (hψ : UpperSemicontinuous ψ)
+    (hneg : ∀ x, ψ x ≤ 0)
+    (hs : ∀ x, ψ x ≠ ⊥ → ContinuousAt ψ x ∧
+      ContMDiffAt 𝓘(ℝ, V(n)) 𝓘(ℝ, ℝ) ∞ (fun y ↦ (ψ y).unbotD 0) x)
+    (hε : 0 < ε)
+    (hbar : ∀ (e : Chart n X) z, z ∈ e.val.target → ψ (e.val.symm z) ≠ ⊥ →
+      ε • metricMatrix w₀ e z ≤ metricMatrix χ e z +
+        leviMatrix (fderiv ℝ (fderiv ℝ ((fun y ↦ (ψ y).unbotD 0) ∘ e.val.symm)) z)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (w : ℝ → ↥(closedForms n X)), IsNormalizedFlow w₀ w →
+      ∀ t : ℝ, 0 ≤ t → ∀ x : X, ψ x ≠ ⊥ →
+        metricTrace h₀ (w t) x ≤ C * Real.exp (-C * (ψ x).unbotD 0) :=
+  normalized_trace h₀ Ω hχ ψ hψ hneg hs hε hbar
+
+assert_no_sorry normalized_weight_trace
+assert_no_sorry normalized_trace
+#print axioms normalized_weight_trace
+#print axioms normalized_trace
