@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+mkdir -p "$1"
+out="$(cd "$1" && pwd)"
+old="$(cd "$2" && pwd)"
+test -f "$old/MaximalTime.olean"
+dg="$PWD/external/differential-geometry/.lake/build/lib/lean/DifferentialGeometry"
+test -d "$dg"
+mkdir -p "$out/DifferentialGeometry"
+cp -R "$dg/." "$out/DifferentialGeometry/"
+cp -R "$old/DifferentialGeometry/." "$out/DifferentialGeometry/"
+export LEAN_PATH="$out:$old:$LEAN_PATH"
+python3 -Bu "$here/build.py" "$out"
+bash "$here/public.sh" "$out"
+tail -1 "$out/ExamplesAudit.log"

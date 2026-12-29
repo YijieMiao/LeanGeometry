@@ -4,6 +4,10 @@
 
 [Integration and elliptic equations](QinBridge/) · [Independent review of the main statements](docs/IndependentReview.md) · [Limit mass review](docs/MassAudit.md) · [Verification report](docs/Verification.md) · [Recent proofs and outstanding hypotheses](docs/NewResults.md)
 
+The tables here track the root library. The [supplementary research clients](../../examples/kawa/README.md)
+have their own [cumulative index](../../examples/kawa/Index.md) and build.
+The supplementary count already includes the library entries.
+
 This project studies the Kähler–Ricci flow on compact Kähler manifolds. The lectures contain 52 numbered claims requiring proof. Of these, 15 are proved as stated and 1 has a counterexample on a disconnected manifold and a complete correction. The claims proved as stated are 2.2, 2.3, 3.3, 3.4, 3.7, 3.8, 3.9, 3.10, 4.6, 4.10, 4.11, 4.15, 5.6, 5.18 and 6.4. Lemma 2.1 also has a complete proof under the usual connectedness convention. It counts only in the counterexample and correction column. The checklist reflects the project's mathematical review and Lean checks. The author of the lectures has yet to confirm it.
 
 | Scope | Total | Original claim proved | Definition implemented | Counterexample and correction proved | Partial | Incomplete |

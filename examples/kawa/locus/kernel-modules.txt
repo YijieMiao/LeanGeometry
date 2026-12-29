@@ -1,0 +1,7 @@
+ENoIsolated
+EPullNef
+ENoIsolatedClient
+EPullNefClient
+EResolvedCurrent
+EResolvedCurrentClient
+KAWALocus
