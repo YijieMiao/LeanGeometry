@@ -613,8 +613,8 @@ Partial
 - [`LeanGeometry.holderGraph.exists_of_pointwise`](../../LeanGeometry/Analysis/PDE/HolderLimit.lean#L22)
 - [`LeanGeometry.holderGraph.exists_half`](../../LeanGeometry/Analysis/PDE/HolderLimit.lean#L45)
 - [`LeanGeometry.holderGraph.tendsto_half`](../../LeanGeometry/Analysis/PDE/HolderLimit.lean#L54)
-- [`KAWA.potential_half`](../../LeanGeometry/KahlerRicciFlow/PotentialExponent.lean#L62)
-- [`KAWA.potential_upgrade`](../../LeanGeometry/KahlerRicciFlow/PotentialExponent.lean#L108)
+- [`KAWA.potential_half`](../../LeanGeometry/KahlerRicciFlow/PotentialExponent.lean#L71)
+- [`KAWA.potential_upgrade`](../../LeanGeometry/KahlerRicciFlow/PotentialExponent.lean#L117)
 
 ## U3.operator · Definition · [p. 14](https://arxiv.org/pdf/1508.04823v5#page=14)
 
