@@ -42,14 +42,23 @@ private theorem repack (u : ↥D(α)) (w : ↥G(β))
       (∀ p, v.val.2.1.val.1 p = u.val.2.1.val.1 p) ∧ v.val.2.2.2.1 = u.val.2.2.2.1 := by
   let q : PotentialData s e K U β :=
     (u.val.1, w, u.val.2.2.1, u.val.2.2.2.1, fun i j ↦ (r i j, m i j))
+  -- Use id_eq to reduce each jet projection against the identity. Comparing
+  -- nested projections at different exponents directly is costly in kernel replay.
+  have hval : q.1 = u.val.1 := rfl
+  have hfirst : q.2.2.1 = u.val.2.2.1 := id_eq _
+  have hsecond : q.2.2.2.1 = u.val.2.2.2.1 := id_eq _
   have h : q ∈ D(β) := by
-    refine ⟨fun x ↦ ⟨(u.property.1 x).1, fun t ↦ ?_⟩, u.property.2.1, fun p i j ↦ ?_⟩
+    refine ⟨fun x ↦ ⟨(u.property.1 x).1, fun t ↦ ?_⟩, ?_, fun p i j ↦ ?_⟩
     · dsimp only [q]
       rw [hw]
       exact (u.property.1 x).2 t
-    · exact ⟨(hr i j p).trans (u.property.2.2 p i j).1,
+    · intro i t z hz
+      rw [hfirst, hsecond]
+      exact u.property.2.1 i t z hz
+    · rw [hsecond]
+      exact ⟨(hr i j p).trans (u.property.2.2 p i j).1,
         (hm i j p).trans (u.property.2.2 p i j).2⟩
-  exact ⟨⟨q,h⟩,rfl,hw,rfl⟩
+  exact ⟨⟨q, h⟩, hval, hw, hsecond⟩
 
 private theorem half_power (r t α : ℝ) :
     (r ^ 2 + |t|) ^ (α / 2) = ((r ^ 2 + |t|) ^ (α / 2 / 2)) ^ 2 := by
